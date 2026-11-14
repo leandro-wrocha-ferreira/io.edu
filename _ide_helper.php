@@ -70,6 +70,15 @@ class CI_Controller {}
  */
 class CI_Model {}
 
+/**
+ * @property CI_DB_mysqli_driver      $db
+ * @property CI_DB_forge              $dbforge
+ * @property CI_Config                $config
+ * @property CI_Loader                $load
+ * @property CI_Lang                  $lang
+ */
+class CI_Migration {}
+
 // --------------------------------------------------------------------------
 // CI Core Class Stubs (resolve @property types without loading system/)
 // --------------------------------------------------------------------------
@@ -91,7 +100,6 @@ class CI_Javascript {}
 class CI_Lang {}
 class CI_Loader {}
 class CI_Log {}
-class CI_Migration {}
 class CI_Output {}
 class CI_Pagination {}
 class CI_Profiler {}

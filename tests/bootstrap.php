@@ -1,7 +1,11 @@
 <?php
 
-defined('FCPATH') OR define('FCPATH', realpath(__DIR__ . '/..') . '/');
-defined('BASEPATH') OR define('BASEPATH', FCPATH . 'system/');
-defined('APPPATH') OR define('APPPATH', FCPATH . 'application/');
+/**
+ * Global test bootstrap.
+ *
+ * Loads Unit and Feature test configurations so that running
+ * `vendor/bin/phpunit` runs the complete test suite.
+ */
 
-require_once FCPATH . 'vendor/autoload.php';
+require_once __DIR__ . '/unit.php';
+require_once __DIR__ . '/feature.php';
