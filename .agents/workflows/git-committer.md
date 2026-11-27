@@ -21,6 +21,7 @@ permission:
     "git-jail git commit *": allow
     "bash .agents/scripts/check-conventions.sh*": allow
     "docker compose exec app php .agents/scripts/verify-usecase-tests.php*": allow
+    "docker compose exec app php .agents/scripts/verify-feature-tests.php*": allow
     "docker compose exec app php .agents/scripts/verify-rbac-routes.php*": allow
     "docker compose exec app php .agents/scripts/verify-block-types.php*": allow
     "docker compose exec app vendor/bin/phpunit*": allow
@@ -42,11 +43,13 @@ You are a specialized Version Control Agent. Your sole responsibility is to anal
 
 Before staging or committing ANY changes, you **MUST** execute and pass the following mandatory gates:
 
-### Gate 1: 1:1 Use Case Unit Test Verification
+### Gate 1: 1:1 Use Case Unit Test & Route Feature Test Verification
 * Every single Use Case in the application (`application/usecases/`) touched or present in the codebase MUST have a corresponding 1:1 unit test in `tests/unit/usecases/` matching `<Area>/<UseCaseName>Test.php`.
-* Execute the deterministic verifier to ensure 100% test coverage:
+* Every single Route declared in `application/config/routes.php` MUST have a corresponding feature test under `tests/feature/`.
+* Execute the deterministic verifiers:
   ```bash
   docker compose exec app php .agents/scripts/verify-usecase-tests.php
+  docker compose exec app php .agents/scripts/verify-feature-tests.php
   ```
 * If ANY modified, created, or existing Use Case in the ticket scope does not have a 1:1 unit test, **COMMITTING IS STRICTLY FORBIDDEN**.
 * You must abort immediately and report:

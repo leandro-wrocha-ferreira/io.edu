@@ -57,6 +57,7 @@
 		"test:feature": "vendor/bin/phpunit --bootstrap tests/feature.php tests/feature/",
 		"test:run:migrate": "CI_ENV=testing php index.php migrations migrate",
 		"test:usecases": "php .agents/scripts/verify-usecase-tests.php",
+		"test:routes": "php .agents/scripts/verify-feature-tests.php",
 		"test:coverage": [
 			"@putenv XDEBUG_MODE=coverage",
 			"phpunit --color=always --coverage-text --configuration phpunit.xml"

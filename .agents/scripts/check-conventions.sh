@@ -68,6 +68,7 @@ for file in $FILES; do
 	if [[ "$file" == *"vendor/"* ]] || [[ "$file" == *"system/"* ]] || \
 	   [[ "$file" == *"application/logs/"* ]] || [[ "$file" == *"application/cache/"* ]] || \
 	   [[ "$file" == *"application/migrations/"* ]] || \
+	   [[ "$file" == *"tests/feature/support/replacers/"* ]] || \
 	   [[ "$file" == *"config/user_agents.php"* ]] || [[ "$file" == *"config/mimes.php"* ]] || \
 	   [[ "$file" == *"config/smileys.php"* ]] || [[ "$file" == *"config/doctypes.php"* ]] || \
 	   [[ "$file" == *"config/foreign_chars.php"* ]] || [[ "$file" == *"config/memcached.php"* ]]; then
@@ -262,6 +263,13 @@ if [ "$#" -eq 0 ] || [ "$1" == "--all" ]; then
 	# Use Cases 1:1 Test Verifier
 	if [ -f ".agents/scripts/verify-usecase-tests.php" ]; then
 		if ! $PHP_CMD .agents/scripts/verify-usecase-tests.php; then
+			TOTAL_VIOLATIONS=$((TOTAL_VIOLATIONS + 1))
+		fi
+	fi
+
+	# Feature Test Route Coverage Verifier
+	if [ -f ".agents/scripts/verify-feature-tests.php" ]; then
+		if ! $PHP_CMD .agents/scripts/verify-feature-tests.php; then
 			TOTAL_VIOLATIONS=$((TOTAL_VIOLATIONS + 1))
 		fi
 	fi

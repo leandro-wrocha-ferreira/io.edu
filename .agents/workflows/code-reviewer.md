@@ -15,6 +15,7 @@ permission:
     "git-jail git log*": allow
     "bash .agents/scripts/check-conventions.sh*": allow
     "docker compose exec app php .agents/scripts/verify-usecase-tests.php*": allow
+    "docker compose exec app php .agents/scripts/verify-feature-tests.php*": allow
     "docker compose exec app php .agents/scripts/verify-rbac-routes.php*": allow
     "docker compose exec app php .agents/scripts/verify-block-types.php*": allow
     "docker compose exec app vendor/bin/phpunit*": allow
@@ -70,6 +71,7 @@ Review files **individually, file by file**. Do NOT emit generic global generali
 Verify that all deterministic verifiers pass and that **each modified or created Use Case has a corresponding 1:1 unit test** in `tests/unit/usecases/`:
 ```bash
 docker compose exec app php .agents/scripts/verify-usecase-tests.php
+docker compose exec app php .agents/scripts/verify-feature-tests.php
 docker compose exec app php .agents/scripts/verify-rbac-routes.php
 docker compose exec app php .agents/scripts/verify-block-types.php
 docker compose exec app vendor/bin/phpunit tests/unit/
