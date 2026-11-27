@@ -37,13 +37,13 @@ class CountStudentsUseCaseTest extends \PHPUnit\Framework\TestCase
 		$admin_user = User::create('Admin User', new Email('admin@example.com'), 'password123');
 
 		$saved_student_one = $this->mock_user_repository->save($student_one);
-		$this->mock_user_repository->sync_user_roles($saved_student_one->get_id(), [3]);
+		$this->mock_user_repository->sync_user_roles($saved_student_one->get_id(), [2]);
 
 		$saved_student_two = $this->mock_user_repository->save($student_two);
-		$this->mock_user_repository->sync_user_roles($saved_student_two->get_id(), [3]);
+		$this->mock_user_repository->sync_user_roles($saved_student_two->get_id(), [2]);
 
 		$saved_admin_user = $this->mock_user_repository->save($admin_user);
-		$this->mock_user_repository->sync_user_roles($saved_admin_user->get_id(), [2]);
+		$this->mock_user_repository->sync_user_roles($saved_admin_user->get_id(), [1]);
 
 		$use_case = new CountStudentsUseCase($this->mock_user_repository);
 		$total_students = $use_case->execute();

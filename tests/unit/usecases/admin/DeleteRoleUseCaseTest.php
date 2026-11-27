@@ -31,7 +31,7 @@ class DeleteRoleUseCaseTest extends \PHPUnit\Framework\TestCase
 	 *
 	 * @return void
 	 */
-	public function test_delete_role_success()
+	public function test_delete_role_success(): void
 	{
 		$role = Role::create('Tutor', 'tutor');
 		$role = $this->mock_role_repository->save($role);
@@ -47,7 +47,7 @@ class DeleteRoleUseCaseTest extends \PHPUnit\Framework\TestCase
 	 *
 	 * @return void
 	 */
-	public function test_delete_role_not_found_throws_exception()
+	public function test_delete_role_not_found_throws_exception(): void
 	{
 		$use_case = new DeleteRoleUseCase($this->mock_role_repository);
 
@@ -58,20 +58,20 @@ class DeleteRoleUseCaseTest extends \PHPUnit\Framework\TestCase
 	}
 
 	/**
-	 * Test deleting AdminMaster role throws ConflictException.
+	 * Test deleting Admin role throws ConflictException.
 	 *
 	 * @return void
 	 */
-	public function test_delete_admin_master_throws_conflict_exception()
+	public function test_delete_admin_role_throws_conflict_exception(): void
 	{
-		$admin_master = Role::create('Admin Master', 'admin-master');
-		$admin_master = $this->mock_role_repository->save($admin_master);
+		$admin_role = Role::create('Admin', 'admin');
+		$admin_role = $this->mock_role_repository->save($admin_role);
 
 		$use_case = new DeleteRoleUseCase($this->mock_role_repository);
 
 		$this->expectException(ConflictException::class);
 		$this->expectExceptionMessage('Default system roles cannot be deleted');
 
-		$use_case->execute($admin_master->get_id());
+		$use_case->execute($admin_role->get_id());
 	}
 }

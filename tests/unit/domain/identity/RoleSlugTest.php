@@ -41,6 +41,6 @@ class RoleSlugTest extends TestCase
 		$this->assertTrue(RoleSlug::is_valid('admin'));
 		$this->assertTrue(RoleSlug::is_valid('student'));
 		$this->assertFalse(RoleSlug::is_valid('invalid'));
-		$this->assertFalse(RoleSlug::is_valid('admin-master'));
+		$this->assertFalse(RoleSlug::is_valid('guest'));
 	}
 }

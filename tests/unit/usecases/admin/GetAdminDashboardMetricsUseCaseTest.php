@@ -44,16 +44,15 @@ class GetAdminDashboardMetricsUseCaseTest extends \PHPUnit\Framework\TestCase
 		$admin_one = User::create('Admin One', new Email('admin1@example.com'), 'password123');
 
 		$saved_student_one = $this->mock_user_repository->save($student_one);
-		$this->mock_user_repository->sync_user_roles($saved_student_one->get_id(), [3]);
+		$this->mock_user_repository->sync_user_roles($saved_student_one->get_id(), [2]);
 
 		$saved_student_two = $this->mock_user_repository->save($student_two);
-		$this->mock_user_repository->sync_user_roles($saved_student_two->get_id(), [3]);
+		$this->mock_user_repository->sync_user_roles($saved_student_two->get_id(), [2]);
 
 		$saved_admin_one = $this->mock_user_repository->save($admin_one);
-		$this->mock_user_repository->sync_user_roles($saved_admin_one->get_id(), [2]);
+		$this->mock_user_repository->sync_user_roles($saved_admin_one->get_id(), [1]);
 
 		// Create roles
-		$this->mock_role_repository->save(Role::create('AdminMaster', 'admin-master', 'Master'));
 		$this->mock_role_repository->save(Role::create('Admin', 'admin', 'Admin'));
 		$this->mock_role_repository->save(Role::create('Student', 'student', 'Student'));
 
@@ -64,7 +63,7 @@ class GetAdminDashboardMetricsUseCaseTest extends \PHPUnit\Framework\TestCase
 		$this->assertEquals(2, $metrics['total_students']);
 		$this->assertEquals(1, $metrics['total_admins']);
 		$this->assertEquals(3, $metrics['total_users']);
-		$this->assertEquals(3, $metrics['total_roles']);
+		$this->assertEquals(2, $metrics['total_roles']);
 	}
 
 	/**

@@ -22,9 +22,8 @@ class MockUserRepository implements UserRepositoryInterface
 
 	/** @var array<int, string> Map of role_id => role_slug */
 	private array $role_slug_map = [
-		1 => 'admin-master',
-		2 => 'admin',
-		3 => 'student',
+		1 => 'admin',
+		2 => 'student',
 	];
 
 	/**

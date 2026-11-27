@@ -25,7 +25,7 @@ class ExceptionTranslationTest extends TestCase
 		$this->assertEquals('Role not found.', $lang['exception_role_not_found']);
 		$this->assertEquals('Email is already in use.', $lang['exception_email_in_use']);
 		$this->assertEquals('Default system roles cannot be deleted.', $lang['exception_default_roles_cannot_be_deleted']);
-		$this->assertEquals('The AdminMaster role is protected and cannot be modified.', $lang['exception_admin_master_protected']);
+		$this->assertEquals('The Admin role is protected and cannot be modified.', $lang['exception_admin_role_protected']);
 		$this->assertEquals('You cannot alter the status of your own user.', $lang['exception_cannot_alter_own_status']);
 		$this->assertEquals('You cannot delete your own user.', $lang['exception_cannot_delete_own_user']);
 		$this->assertEquals('You cannot edit your own user on this screen.', $lang['exception_cannot_edit_own_user']);
@@ -55,7 +55,7 @@ class ExceptionTranslationTest extends TestCase
 		$this->assertEquals('Perfil não encontrado.', $lang['exception_role_not_found']);
 		$this->assertEquals('E-mail já está em uso.', $lang['exception_email_in_use']);
 		$this->assertEquals('Perfis padrão do sistema não podem ser excluídos.', $lang['exception_default_roles_cannot_be_deleted']);
-		$this->assertEquals('O perfil AdminMaster é protegido e não pode ser alterado.', $lang['exception_admin_master_protected']);
+		$this->assertEquals('O perfil Admin é protegido e não pode ser alterado.', $lang['exception_admin_role_protected']);
 		$this->assertEquals('Você não pode alterar o status do seu próprio usuário.', $lang['exception_cannot_alter_own_status']);
 		$this->assertEquals('Você não pode excluir o seu próprio usuário.', $lang['exception_cannot_delete_own_user']);
 		$this->assertEquals('Você não pode editar ou alterar as configurações do seu próprio usuário nesta tela.', $lang['exception_cannot_edit_own_user']);

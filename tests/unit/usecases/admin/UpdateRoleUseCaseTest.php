@@ -55,7 +55,7 @@ class UpdateRoleUseCaseTest extends \PHPUnit\Framework\TestCase
 	 *
 	 * @return void
 	 */
-	public function test_update_role_not_found_throws_exception()
+	public function test_update_role_not_found_throws_exception(): void
 	{
 		$use_case = new UpdateRoleUseCase($this->mock_role_repository, $this->mock_permission_repository);
 
@@ -66,20 +66,20 @@ class UpdateRoleUseCaseTest extends \PHPUnit\Framework\TestCase
 	}
 
 	/**
-	 * Test updating AdminMaster role throws ConflictException.
+	 * Test updating Admin role throws ConflictException.
 	 *
 	 * @return void
 	 */
-	public function test_update_admin_master_throws_conflict_exception()
+	public function test_update_admin_role_throws_conflict_exception(): void
 	{
-		$admin_master = Role::create('Admin Master', 'admin-master');
-		$admin_master = $this->mock_role_repository->save($admin_master);
+		$admin_role = Role::create('Admin', 'admin');
+		$admin_role = $this->mock_role_repository->save($admin_role);
 
 		$use_case = new UpdateRoleUseCase($this->mock_role_repository, $this->mock_permission_repository);
 
 		$this->expectException(ConflictException::class);
-		$this->expectExceptionMessage('The AdminMaster role is protected and cannot be modified');
+		$this->expectExceptionMessage('The Admin role is protected and cannot be modified');
 
-		$use_case->execute($admin_master->get_id(), 'New Master', 'new-master');
+		$use_case->execute($admin_role->get_id(), 'New Admin', 'new-admin');
 	}
 }
