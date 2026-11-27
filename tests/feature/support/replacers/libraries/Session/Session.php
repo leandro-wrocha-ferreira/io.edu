@@ -162,6 +162,12 @@ class CI_Session {
             ci3_debug("SESSION STARTED. ID: " . session_id() . " (Controller: " . (class_exists('CI_Controller', false) ? 'YES' : 'NO') . ", Instance: " . (isset($CI) ? 'YES' : 'NO') . ")");
         }
 
+		if (class_exists('tests\feature\support\CI3State', false) && !empty(\tests\feature\support\CI3State::$session_data)) {
+			foreach (\tests\feature\support\CI3State::$session_data as $key => $val) {
+				$_SESSION[$key] = $val;
+			}
+		}
+
 		if ((empty($_SERVER['HTTP_X_REQUESTED_WITH']) OR strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) !== 'xmlhttprequest')
 			&& ($regenerate_time = config_item('sess_time_to_update')) > 0
 		)
@@ -592,7 +598,10 @@ class CI_Session {
 
 	public function sess_destroy()
 	{
-		session_destroy();
+		$_SESSION = [];
+		if (session_status() === PHP_SESSION_ACTIVE) {
+			session_destroy();
+		}
 	}
 
 	public function sess_regenerate($destroy = FALSE)

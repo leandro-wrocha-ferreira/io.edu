@@ -67,6 +67,7 @@ class CI3Connector
 
 		// 1. Setup Environment and Superglobals
 		$this->setupEnvironment($method, $uri, $parameters, $headers);
+		CI3State::$session_data = $this->session;
 
 		$cwd_backup = getcwd();
 		if (defined('FCPATH') && is_dir(FCPATH)) {
@@ -82,12 +83,15 @@ class CI3Connector
 		try {
 			CI3Bootstrap::run();
 			$content = ob_get_clean();
+			if (CI3State::$last_status_code !== null) {
+				$status_code = CI3State::$last_status_code;
+			}
 		} catch (CI3Show404Exception $exception) {
 			$status_code = 404;
 			$content = ob_get_clean();
 		} catch (CI3ShowErrorException $exception) {
 			$status_code = $exception->getCode() ?: 500;
-			$content = ob_get_clean();
+			$content = "[CI3 ERROR] " . $exception->getMessage() . "\n" . ob_get_clean();
 		} catch (CI3ExitException $exception) {
 			$status_code = $exception->getCode() ?: 200;
 			$content = ob_get_clean();
@@ -182,7 +186,10 @@ class CI3Connector
 
 		// Inject HTTP Headers
 		foreach ($headers as $key => $val) {
-			$server_key = 'HTTP_' . strtoupper(str_replace('-', '_', $key));
+			$normalized = strtoupper(str_replace('-', '_', $key));
+			$server_key = (strpos($normalized, 'HTTP_') === 0 || in_array($normalized, ['CONTENT_TYPE', 'CONTENT_LENGTH'], true))
+				? $normalized
+				: 'HTTP_' . $normalized;
 			$_SERVER[$server_key] = $val;
 		}
 
@@ -198,16 +205,17 @@ class CI3Connector
 	 */
 	protected function syncSession(): void
 	{
+		if (isset($_SESSION) && is_array($_SESSION)) {
+			$this->session = $_SESSION;
+			return;
+		}
+
 		if (function_exists('get_instance')) {
 			$CI =& get_instance();
 			if ($CI && isset($CI->session) && method_exists($CI->session, 'all_userdata')) {
 				$this->session = (array) $CI->session->all_userdata();
 				return;
 			}
-		}
-
-		if (isset($_SESSION) && is_array($_SESSION)) {
-			$this->session = $_SESSION;
 		}
 	}
 

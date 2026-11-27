@@ -13,6 +13,9 @@ class CI3State
 	/** @var array */
 	public static array $mocks = [];
 
+	/** @var array */
+	public static array $session_data = [];
+
 	/** @var object|null */
 	public static ?object $shared_db = null;
 
@@ -24,6 +27,9 @@ class CI3State
 
 	/** @var \Throwable|null */
 	public static ?\Throwable $last_exception = null;
+
+	/** @var int|null */
+	public static ?int $last_status_code = null;
 
 	/** @var array<callable> */
 	public static array $reset_handlers = [];
@@ -40,7 +46,9 @@ class CI3State
 	public static function reset(): void
 	{
 		self::$logs = [];
+		self::$session_data = [];
 		self::$last_exception = null;
+		self::$last_status_code = null;
 		self::$disable_hooks = false;
 	}
 

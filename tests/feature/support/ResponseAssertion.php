@@ -131,6 +131,48 @@ class ResponseAssertion
 	}
 
 	/**
+	 * Decode response content as JSON array.
+	 *
+	 * @return array
+	 */
+	public function decodeJson(): array
+	{
+		$decoded = json_decode($this->content, true);
+		Assert::assertIsArray($decoded, "Failed asserting that response content is valid JSON: \n" . $this->content);
+		return $decoded;
+	}
+
+	/**
+	 * Decode response content as JSON array (alias for decodeJson).
+	 *
+	 * @return array
+	 */
+	public function json(): array
+	{
+		return $this->decodeJson();
+	}
+
+	/**
+	 * Assert that the response is valid JSON and optionally contains subset.
+	 *
+	 * @param array|null $subset
+	 * @return self
+	 */
+	public function assertJson(?array $subset = null): self
+	{
+		$decoded = $this->decodeJson();
+
+		if ($subset !== null) {
+			foreach ($subset as $key => $value) {
+				Assert::assertArrayHasKey($key, $decoded, "Failed asserting that JSON contains key '{$key}'.");
+				Assert::assertEquals($value, $decoded[$key], "Failed asserting that JSON key '{$key}' matches expected value.");
+			}
+		}
+
+		return $this;
+	}
+
+	/**
 	 * Assert that a session key exists (and optionally equals expected value).
 	 *
 	 * @param string $key

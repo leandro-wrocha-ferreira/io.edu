@@ -495,12 +495,9 @@ class CI_Input {
 
 	public function request_headers($xss_clean = FALSE)
 	{
-		if ( ! empty($this->headers))
-		{
-			return $this->_fetch_from_array($this->headers, NULL, $xss_clean);
-		}
+		$this->headers = [];
 
-		if (function_exists('apache_request_headers'))
+		if (function_exists('apache_request_headers') && !is_cli())
 		{
 			$this->headers = apache_request_headers();
 		}
@@ -523,14 +520,13 @@ class CI_Input {
 
 	public function get_request_header($index, $xss_clean = FALSE)
 	{
-		static $headers;
-		if ( ! isset($headers))
+		$this->headers = [];
+		$this->request_headers();
+
+		$headers = [];
+		foreach ($this->headers as $key => $value)
 		{
-			empty($this->headers) && $this->request_headers();
-			foreach ($this->headers as $key => $value)
-			{
-				$headers[strtolower($key)] = $value;
-			}
+			$headers[strtolower($key)] = $value;
 		}
 
 		$index = strtolower($index);

@@ -296,6 +296,43 @@ if (!function_exists('config_item')) {
 	}
 }
 
+if (!function_exists('set_status_header')) {
+	function set_status_header($code = 200, $text = '')
+	{
+		$trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 4);
+		$in_middleware_403 = false;
+		foreach ($trace as $frame) {
+			if (($frame['function'] ?? '') === '_render_403') {
+				$in_middleware_403 = true;
+				break;
+			}
+		}
+
+		// Intercept Middleware::_render_403() before its native `exit;` terminates the PHPUnit process.
+		if ($in_middleware_403) {
+			if (class_exists(CI3State::class)) {
+				CI3State::$last_status_code = 403;
+			}
+			include APPPATH . 'views/errors/html/error_403.php';
+			throw new CI3ExitException("Forbidden 403", 403);
+		}
+
+		if (empty($code) || !is_numeric($code)) {
+			show_error('Status codes must be numeric', 500);
+		}
+
+		is_int($code) || $code = (int) $code;
+
+		if (class_exists(CI3State::class)) {
+			CI3State::$last_status_code = (int) $code;
+		}
+
+		if (!headers_sent()) {
+			http_response_code($code);
+		}
+	}
+}
+
 if (!function_exists('redirect')) {
 	function redirect($uri = '', $method = 'auto', $code = NULL)
 	{

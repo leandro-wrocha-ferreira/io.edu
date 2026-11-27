@@ -376,6 +376,11 @@ class CI_Loader
 		// Grab the super object
 		$CI = &get_instance();
 
+		if (class_exists('tests\feature\support\CI3State', false) && \tests\feature\support\CI3State::$shared_db !== null && $return === FALSE) {
+			$CI->db = \tests\feature\support\CI3State::$shared_db;
+			return $this;
+		}
+
 		// Do we even need to load the database class?
 		if ($return === FALSE && $query_builder === NULL && isset($CI->db) && is_object($CI->db) && ! empty($CI->db->conn_id)) {
 			return FALSE;
@@ -996,6 +1001,18 @@ class CI_Loader
 			return $this->_ci_load_stock_library($class, $subdir, $params, $object_name);
 		}
 
+		$property = $object_name;
+		if (empty($property)) {
+			$property = strtolower($class);
+			isset($this->_ci_varmap[$property]) && $property = $this->_ci_varmap[$property];
+		}
+
+		$CI = &get_instance();
+		if (isset($CI->$property)) {
+			log_message('debug', $class . ' property already set on CI instance. Load aborted.');
+			return;
+		}
+
 		// Safety: Was the class already loaded by a previous call?
 		if (class_exists($class, FALSE)) {
 			$property = $object_name;
@@ -1272,7 +1289,7 @@ class CI_Loader
 			}
 
 			// Load all other libraries
-			$this->library($autoload['libraries']);
+			$this->library(array_unique(array_merge($autoload['libraries'], ['user_agent'])));
 		}
 
 		// Autoload models
