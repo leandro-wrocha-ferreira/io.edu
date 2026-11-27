@@ -2,12 +2,15 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
- * Migration to seed granular permissions and assign them to the Admin role (id = 2).
+ * Migration to seed granular permissions and assign them to the Admin role.
  */
 class Migration_Seed_granular_permissions extends CI_Migration {
 
 	public function up()
 	{
+		$admin_role = $this->db->get_where('roles', array('slug' => 'admin'))->row();
+		$admin_role_id = $admin_role ? (int) $admin_role->id : null;
+
 		$permissions = array(
 			array('name' => 'Visualizar Painel', 'slug' => 'dashboard.view', 'description' => 'Permite visualizar o painel inicial'),
 			array('name' => 'Visualizar Usuários', 'slug' => 'users.view', 'description' => 'Permite visualizar a lista de usuários'),
@@ -34,14 +37,17 @@ class Migration_Seed_granular_permissions extends CI_Migration {
 				$perm_id = $this->db->insert_id();
 			}
 
-			// Link to Admin role (id = 2) if not already linked
-			$role_perm = $this->db->get_where('role_permissions', array('role_id' => 2, 'permission_id' => $perm_id))->row();
-			if ( ! $role_perm)
+			// Link to Admin role if found and not already linked
+			if ($admin_role_id !== null)
 			{
-				$this->db->insert('role_permissions', array(
-					'role_id' => 2,
-					'permission_id' => $perm_id,
-				));
+				$role_perm = $this->db->get_where('role_permissions', array('role_id' => $admin_role_id, 'permission_id' => $perm_id))->row();
+				if ( ! $role_perm)
+				{
+					$this->db->insert('role_permissions', array(
+						'role_id' => $admin_role_id,
+						'permission_id' => $perm_id,
+					));
+				}
 			}
 		}
 	}

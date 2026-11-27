@@ -41,7 +41,7 @@ class DeleteRoleUseCase
 			throw new NotFoundException("Role not found");
 		}
 
-		if ($role->get_slug() === 'admin-master' || in_array($role->get_slug(), RoleSlug::ALL, true)) {
+		if (in_array($role->get_slug(), RoleSlug::ALL, true)) {
 			throw new ConflictException("Default system roles cannot be deleted");
 		}
 

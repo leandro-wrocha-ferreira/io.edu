@@ -5,6 +5,9 @@ class Migration_Seed_course_and_category_permissions extends CI_Migration
 {
 	public function up()
 	{
+		$admin_role = $this->db->get_where('roles', ['slug' => 'admin'])->row();
+		$admin_role_id = $admin_role ? (int) $admin_role->id : null;
+
 		$permissions = [
 			['name' => 'Visualizar Cursos', 'slug' => 'courses.view', 'description' => 'Permite visualizar o catálogo de cursos'],
 			['name' => 'Criar Curso', 'slug' => 'courses.create', 'description' => 'Permite cadastrar novos cursos'],
@@ -25,17 +28,19 @@ class Migration_Seed_course_and_category_permissions extends CI_Migration
 				$perm_id = $this->db->insert_id();
 			}
 
-			// Link to Admin role (id = 2) if not already linked
-			$role_perm = $this->db->get_where('role_permissions', [
-				'role_id' => 2,
-				'permission_id' => $perm_id,
-			])->row();
-
-			if (!$role_perm) {
-				$this->db->insert('role_permissions', [
-					'role_id' => 2,
+			// Link to Admin role if found and not already linked
+			if ($admin_role_id !== null) {
+				$role_perm = $this->db->get_where('role_permissions', [
+					'role_id' => $admin_role_id,
 					'permission_id' => $perm_id,
-				]);
+				])->row();
+
+				if (!$role_perm) {
+					$this->db->insert('role_permissions', [
+						'role_id' => $admin_role_id,
+						'permission_id' => $perm_id,
+					]);
+				}
 			}
 		}
 	}

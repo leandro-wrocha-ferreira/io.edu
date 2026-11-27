@@ -9,8 +9,8 @@ use app\factories\ModelFactory;
 /**
  * Authentication and RBAC Middleware
  *
- * Checks if the user is authenticated, grants total bypass to admin-master,
- * and verifies granular permissions directly from the database for admin users.
+ * Checks if the user is authenticated, grants total bypass to admin,
+ * and verifies granular permissions directly from the database for non-admin users.
  *
  * Hook registered in post_controller_constructor.
  */
@@ -119,8 +119,8 @@ class Middleware
 		$user_role = $CI->session->userdata('user_role');
 		$user_id = (int) $CI->session->userdata('user_id');
 
-		// Admin-master has total unrestricted access to everything
-		if ($user_role === 'admin-master') {
+		// Admin has total unrestricted access to everything
+		if ($user_role === RoleSlug::ADMIN) {
 			return;
 		}
 
@@ -143,7 +143,7 @@ class Middleware
 				}
 			}
 		} elseif ($primary_segment === 'aluno') {
-			if ($user_role !== RoleSlug::STUDENT && $user_role !== RoleSlug::ADMIN && $user_role !== 'admin-master') {
+			if ($user_role !== RoleSlug::STUDENT && $user_role !== RoleSlug::ADMIN) {
 				$this->_render_403();
 			}
 		}

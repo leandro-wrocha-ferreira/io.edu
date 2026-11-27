@@ -30,16 +30,6 @@ class Role_model extends MY_Model implements RoleRepositoryInterface
 	}
 
 	/**
-	 * Explicit filter to exclude admin-master role from queries.
-	 *
-	 * @return void
-	 */
-	public function apply_exclude_admin_master(): void
-	{
-		$this->db->where('roles.slug !=', 'admin-master');
-	}
-
-	/**
 	 * Find all roles.
 	 *
 	 * @return array<Role> List of hydrated Role entities

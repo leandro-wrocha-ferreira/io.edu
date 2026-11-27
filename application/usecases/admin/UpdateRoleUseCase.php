@@ -3,6 +3,7 @@
 namespace app\usecases\admin;
 
 use app\domain\authorization\repositories\PermissionRepositoryInterface;
+use app\domain\identity\constants\RoleSlug;
 use app\domain\identity\Role;
 use app\domain\identity\repositories\RoleRepositoryInterface;
 use app\domain\exceptions\ConflictException;
@@ -53,8 +54,8 @@ class UpdateRoleUseCase
 			throw new NotFoundException("Role not found");
 		}
 
-		if ($role->get_slug() === 'admin-master') {
-			throw new ConflictException("The AdminMaster role is protected and cannot be modified");
+		if ($role->get_slug() === RoleSlug::ADMIN) {
+			throw new ConflictException("The Admin role is protected and cannot be modified");
 		}
 
 		$role->set_name($name);
