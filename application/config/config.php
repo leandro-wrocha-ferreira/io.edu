@@ -23,7 +23,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-$config['base_url'] = getenv('BASE_URL') ?: (('http://' . ($_SERVER['SERVER_NAME'] ?? 'localhost') . ':' . ($_SERVER['SERVER_PORT'] ?? '80')) . '/');
+$forwarded_host = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? '';
+$request_host = $forwarded_host !== '' ? $forwarded_host : ($_SERVER['HTTP_HOST'] ?? '');
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+	|| (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+$request_scheme = $is_https ? 'https' : 'http';
+
+if (ENVIRONMENT === 'development' && $request_host !== '' && ($forwarded_host !== '' || stripos($request_host, 'ngrok') !== false)) {
+	$config['base_url'] = $request_scheme . '://' . $request_host . '/';
+} else {
+	$config['base_url'] = getenv('BASE_URL') ?: ($request_scheme . '://' . ($request_host !== '' ? $request_host : 'localhost') . '/');
+}
 
 /*
 |--------------------------------------------------------------------------
