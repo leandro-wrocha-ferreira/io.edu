@@ -106,8 +106,7 @@ class Payment_configurations extends MY_Controller
 
 			$data[] = [
 				'id' => $configuration->get_id(),
-				'name' => '<div><strong>' . html_escape($configuration->get_name()) . '</strong>'
-					. ($configuration->get_description() ? '<br><small class="text-muted">' . html_escape($configuration->get_description()) . '</small>' : '') . '</div>',
+				'name' => '<div><strong>' . html_escape($configuration->get_name()) . '</strong></div>',
 				'provider' => '<div class="d-flex align-items-center gap-2"><span>' . html_escape($provider_name) . '</span>' . $env_badge . '</div>',
 				'methods' => $methods_html,
 				'status' => $status_badge,
@@ -136,7 +135,6 @@ class Payment_configurations extends MY_Controller
 			$this->form_validation->set_rules('environment', 'Ambiente', 'required|in_list[sandbox,production]');
 			$this->form_validation->set_rules('api_key', 'Chave de API / Token', 'required|trim');
 			$this->form_validation->set_rules('webhook_secret', 'Segredo de Webhook', 'trim|max_length[255]');
-			$this->form_validation->set_rules('description', 'Descrição', 'trim|max_length[255]');
 			$this->form_validation->set_rules('allowed_methods[]', 'Métodos de Cobrança Permitidos', 'required', [
 				'required' => 'Selecione ao menos um método de pagamento permitido.',
 			]);
@@ -160,7 +158,7 @@ class Payment_configurations extends MY_Controller
 					$this->input->post('api_key'),
 					$allowed_methods,
 					$this->input->post('webhook_secret') ?: null,
-					$this->input->post('description') ?: null,
+					null,
 					$this->input->post('is_active') === '1'
 				);
 
@@ -196,7 +194,6 @@ class Payment_configurations extends MY_Controller
 			$this->form_validation->set_rules('name', 'Nome da Configuração', 'required|trim|min_length[2]|max_length[150]');
 			$this->form_validation->set_rules('environment', 'Ambiente', 'required|in_list[sandbox,production]');
 			$this->form_validation->set_rules('webhook_secret', 'Segredo de Webhook', 'trim|max_length[255]');
-			$this->form_validation->set_rules('description', 'Descrição', 'trim|max_length[255]');
 			$this->form_validation->set_rules('allowed_methods[]', 'Métodos de Cobrança Permitidos', 'required', [
 				'required' => 'Selecione ao menos um método de pagamento permitido.',
 			]);
@@ -228,7 +225,7 @@ class Payment_configurations extends MY_Controller
 					$allowed_methods,
 					$clean_api_key,
 					$this->input->post('webhook_secret') ?: null,
-					$this->input->post('description') ?: null,
+					null,
 					$this->input->post('is_active') === '1'
 				);
 

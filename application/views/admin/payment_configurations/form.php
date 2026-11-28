@@ -71,7 +71,7 @@ if ($this->input->method() === 'post') {
 				</div>
 
 				<div class="row g-3">
-					<div class="col-md-6 edu-form-field">
+					<div class="col-12 edu-form-field">
 						<label class="edu-form-label edu-label-required" for="config-name">Nome do Perfil de Faturamento</label>
 						<input type="text"
 						       class="form-control edu-form-control"
@@ -117,18 +117,6 @@ if ($this->input->method() === 'post') {
 							<option value="sandbox" <?= $selected_env === 'sandbox' ? 'selected' : '' ?>>Sandbox / Testes (Homologação)</option>
 						</select>
 						<span class="edu-form-hint">Certifique-se de usar a chave de API correspondente ao ambiente.</span>
-					</div>
-
-					<div class="col-md-6 edu-form-field">
-						<label class="edu-form-label" for="config-description">Descrição / Notas Internas</label>
-						<input type="text"
-						       class="form-control edu-form-control"
-						       id="config-description"
-						       name="description"
-						       value="<?= html_escape(set_value('description', $is_edit ? $config->get_description() : '')) ?>"
-						       placeholder="Ex: Conta vinculada à filial de São Paulo."
-						       maxlength="255">
-						<span class="edu-form-hint">Informação de uso interno da sua equipe financeira.</span>
 					</div>
 				</div>
 			</div>
