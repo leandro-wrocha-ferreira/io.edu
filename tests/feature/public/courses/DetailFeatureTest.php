@@ -23,7 +23,6 @@ class DetailFeatureTest extends FeatureTestCase
 		if (!$category) {
 			$category_id = $this->haveInDatabase('categories', [
 				'name' => 'Categoria Landing ' . time(),
-				'slug' => 'cat-landing-' . time(),
 				'status' => 'active',
 				'created_at' => date('Y-m-d H:i:s'),
 				'updated_at' => date('Y-m-d H:i:s'),

@@ -24,8 +24,8 @@ class ListCategoriesUseCaseTest extends TestCase
 
 	public function test_list_all_categories(): void
 	{
-		$this->category_repository->create(Category::create('Cat 1', 'cat-1', CategoryStatus::ACTIVE));
-		$this->category_repository->create(Category::create('Cat 2', 'cat-2', CategoryStatus::INACTIVE));
+		$this->category_repository->create(Category::create('Cat 1', CategoryStatus::ACTIVE));
+		$this->category_repository->create(Category::create('Cat 2', CategoryStatus::INACTIVE));
 
 		$result = $this->use_case->execute(false);
 
@@ -34,8 +34,8 @@ class ListCategoriesUseCaseTest extends TestCase
 
 	public function test_list_only_active_categories(): void
 	{
-		$this->category_repository->create(Category::create('Cat 1', 'cat-1', CategoryStatus::ACTIVE));
-		$this->category_repository->create(Category::create('Cat 2', 'cat-2', CategoryStatus::INACTIVE));
+		$this->category_repository->create(Category::create('Cat 1', CategoryStatus::ACTIVE));
+		$this->category_repository->create(Category::create('Cat 2', CategoryStatus::INACTIVE));
 
 		$result = $this->use_case->execute(true);
 

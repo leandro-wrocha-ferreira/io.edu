@@ -31,7 +31,7 @@ class GetProductByCourseUseCaseTest extends TestCase
 		$this->category_repository = new MockCategoryRepository();
 		$this->use_case = new GetProductByCourseUseCase($this->product_repository);
 
-		$category = $this->category_repository->create(Category::create('Design', 'design'));
+		$category = $this->category_repository->create(Category::create('Design'));
 		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'UI Design', 'ui-design'));
 	}
 

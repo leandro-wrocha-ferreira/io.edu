@@ -20,7 +20,6 @@ class CreateFeatureTest extends FeatureTestCase
 		if (!$category) {
 			return $this->haveInDatabase('categories', [
 				'name' => 'Categoria Curso Teste ' . time(),
-				'slug' => 'cat-curso-' . time(),
 				'status' => 'active',
 				'created_at' => date('Y-m-d H:i:s'),
 				'updated_at' => date('Y-m-d H:i:s'),

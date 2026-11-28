@@ -62,7 +62,7 @@ class UpdateProductCommercialConditionsUseCaseTest extends TestCase
 			$this->cost_center_repository
 		);
 
-		$category = $this->category_repository->create(Category::create('Negócios', 'negocios'));
+		$category = $this->category_repository->create(Category::create('Negócios'));
 		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'Gestão de Projetos', 'gestao-projetos'));
 
 		$this->payment_config = $this->payment_configuration_repository->save(

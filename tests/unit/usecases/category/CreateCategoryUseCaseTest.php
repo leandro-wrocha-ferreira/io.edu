@@ -3,7 +3,6 @@
 namespace tests\unit\usecases\category;
 
 use app\domain\course\constants\CategoryStatus;
-use app\domain\exceptions\ConflictException;
 use app\usecases\category\CreateCategoryUseCase;
 use PHPUnit\Framework\TestCase;
 use tests\unit\mocks\repositories\MockCategoryRepository;
@@ -24,26 +23,19 @@ class CreateCategoryUseCaseTest extends TestCase
 
 	public function test_create_category_success(): void
 	{
-		$category = $this->use_case->execute('Tecnologia', 'tecnologia', CategoryStatus::ACTIVE);
+		$category = $this->use_case->execute('Tecnologia', CategoryStatus::ACTIVE);
 
 		$this->assertSame('Tecnologia', $category->get_name());
-		$this->assertSame('tecnologia', $category->get_slug());
 		$this->assertTrue($category->is_active());
 		$this->assertNotNull($category->get_id());
 	}
 
-	public function test_create_category_auto_generates_slug_when_null(): void
+	public function test_create_inactive_category_success(): void
 	{
-		$category = $this->use_case->execute('Design Gráfico');
+		$category = $this->use_case->execute('Design Gráfico', CategoryStatus::INACTIVE);
 
-		$this->assertSame('design-grafico', $category->get_slug());
-	}
-
-	public function test_create_category_with_duplicate_slug_throws_conflict_exception(): void
-	{
-		$this->use_case->execute('Tecnologia', 'tecnologia');
-
-		$this->expectException(ConflictException::class);
-		$this->use_case->execute('Outra Tecnologia', 'tecnologia');
+		$this->assertSame('Design Gráfico', $category->get_name());
+		$this->assertSame(CategoryStatus::INACTIVE, $category->get_status());
+		$this->assertFalse($category->is_active());
 	}
 }

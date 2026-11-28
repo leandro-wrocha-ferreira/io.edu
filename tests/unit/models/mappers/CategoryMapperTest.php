@@ -17,7 +17,6 @@ class CategoryMapperTest extends TestCase
 		$dto = new CategoryDatabase([
 			'id' => 1,
 			'name' => 'Tecnologia',
-			'slug' => 'tecnologia',
 			'status' => 'active',
 			'created_at' => '2026-10-05 10:00:00',
 			'updated_at' => '2026-10-05 11:00:00',
@@ -29,7 +28,6 @@ class CategoryMapperTest extends TestCase
 		$this->assertInstanceOf(Category::class, $category);
 		$this->assertSame(1, $category->get_id());
 		$this->assertSame('Tecnologia', $category->get_name());
-		$this->assertSame('tecnologia', $category->get_slug());
 		$this->assertSame('active', $category->get_status());
 		$this->assertFalse($category->is_deleted());
 	}
@@ -40,13 +38,11 @@ class CategoryMapperTest extends TestCase
 			[
 				'id' => 1,
 				'name' => 'Tecnologia',
-				'slug' => 'tecnologia',
 				'status' => 'active',
 			],
 			[
 				'id' => 2,
 				'name' => 'Design',
-				'slug' => 'design',
 				'status' => 'inactive',
 			],
 		];
@@ -61,18 +57,16 @@ class CategoryMapperTest extends TestCase
 
 	public function test_to_database_create_and_update(): void
 	{
-		$category = Category::create('Gestão', 'gestao', 'active', 5);
+		$category = Category::create('Gestão', 'active', 5);
 
 		$create_data = CategoryMapper::to_database_create($category);
 		$this->assertSame('Gestão', $create_data['name']);
-		$this->assertSame('gestao', $create_data['slug']);
 		$this->assertSame('active', $create_data['status']);
 		$this->assertArrayNotHasKey('created_at', $create_data);
 		$this->assertArrayNotHasKey('updated_at', $create_data);
 
 		$update_data = CategoryMapper::to_database_update($category);
 		$this->assertSame('Gestão', $update_data['name']);
-		$this->assertSame('gestao', $update_data['slug']);
 		$this->assertSame('active', $update_data['status']);
 		$this->assertNull($update_data['deleted_at']);
 	}

@@ -44,6 +44,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Categoria');
+		$response->assertDontSee('id="category-slug"');
 	}
 
 	/**
@@ -60,6 +61,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Categoria');
+		$response->assertDontSee('id="category-slug"');
 	}
 
 	/**
@@ -76,6 +78,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Categoria');
+		$response->assertDontSee('id="category-slug"');
 	}
 
 	/**
@@ -92,6 +95,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Categoria');
+		$response->assertDontSee('id="category-slug"');
 	}
 
 	/**
@@ -102,15 +106,13 @@ class CreateFeatureTest extends FeatureTestCase
 	public function test_admin_can_create_category_successfully(): void
 	{
 		$name = 'Categoria Teste ' . time();
-		$slug = 'cat-teste-' . time();
 
 		$response = $this->actingAsAdmin()->post('admin/categorias/nova', [
 			'name' => $name,
-			'slug' => $slug,
 			'status' => 'active',
 		]);
 
 		$response->assertRedirect('admin/categorias');
-		$this->seeInDatabase('categories', ['slug' => $slug, 'name' => $name, 'status' => 'active']);
+		$this->seeInDatabase('categories', ['name' => $name, 'status' => 'active']);
 	}
 }

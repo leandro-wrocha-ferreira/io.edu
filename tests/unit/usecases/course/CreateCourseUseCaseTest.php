@@ -47,7 +47,7 @@ class CreateCourseUseCaseTest extends TestCase
 			$this->price_version_repository
 		);
 
-		$this->category = $this->category_repository->create(Category::create('Programação', 'programacao'));
+		$this->category = $this->category_repository->create(Category::create('Programação'));
 	}
 
 	public function test_create_course_success_with_limited_time_access(): void

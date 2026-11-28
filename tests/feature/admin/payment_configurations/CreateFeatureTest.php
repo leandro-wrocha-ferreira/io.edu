@@ -44,6 +44,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Configuração de Pagamento');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -65,6 +66,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Configuração de Pagamento');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -84,6 +86,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Configuração de Pagamento');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -105,6 +108,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Configuração de Pagamento');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -126,6 +130,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Configuração de Pagamento');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -146,6 +151,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Nova Configuração de Pagamento');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -166,7 +172,6 @@ class CreateFeatureTest extends FeatureTestCase
 			'api_key' => 'live_api_key_test_123456789',
 			'webhook_secret' => 'whsec_test_secret_key',
 			'allowed_methods' => ['pix', 'credit_card'],
-			'description' => 'Configuração criada via teste feature',
 			'is_active' => '1',
 		]);
 

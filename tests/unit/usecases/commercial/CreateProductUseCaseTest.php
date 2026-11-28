@@ -59,7 +59,7 @@ class CreateProductUseCaseTest extends TestCase
 			$this->cost_center_repository
 		);
 
-		$category = $this->category_repository->create(Category::create('Tecnologia', 'tecnologia'));
+		$category = $this->category_repository->create(Category::create('Tecnologia'));
 		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'Node.js Avançado', 'nodejs-avancado'));
 
 		$this->payment_config = $this->payment_configuration_repository->save(

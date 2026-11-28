@@ -29,7 +29,7 @@ class DeleteCategoryUseCaseTest extends TestCase
 
 	public function test_delete_category_success(): void
 	{
-		$category = $this->category_repository->create(Category::create('Idiomas', 'idiomas'));
+		$category = $this->category_repository->create(Category::create('Idiomas'));
 
 		$deleted = $this->use_case->execute($category->get_id());
 
@@ -45,7 +45,7 @@ class DeleteCategoryUseCaseTest extends TestCase
 
 	public function test_delete_category_with_linked_courses_throws_conflict_exception(): void
 	{
-		$category = $this->category_repository->create(Category::create('Programação', 'programacao'));
+		$category = $this->category_repository->create(Category::create('Programação'));
 
 		$this->course_repository->create(Course::create(
 			$category->get_id(),

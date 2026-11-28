@@ -75,6 +75,7 @@ class UpdateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Editar Configuração');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -123,6 +124,7 @@ class UpdateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Editar Configuração');
+		$response->assertDontSee('id="config-description"');
 	}
 
 	/**
@@ -170,7 +172,6 @@ class UpdateFeatureTest extends FeatureTestCase
 			'name' => $new_name,
 			'environment' => 'production',
 			'allowed_methods' => ['pix', 'boleto'],
-			'description' => 'Descrição atualizada',
 			'is_active' => '0',
 		]);
 

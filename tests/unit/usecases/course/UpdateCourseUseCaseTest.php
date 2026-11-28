@@ -43,7 +43,7 @@ class UpdateCourseUseCaseTest extends TestCase
 			$this->product_repository
 		);
 
-		$this->category = $this->category_repository->create(Category::create('Programação', 'programacao'));
+		$this->category = $this->category_repository->create(Category::create('Programação'));
 	}
 
 	public function test_update_course_success(): void

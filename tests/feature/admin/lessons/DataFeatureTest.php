@@ -20,7 +20,6 @@ class DataFeatureTest extends FeatureTestCase
 		if (!$category) {
 			$category_id = $this->haveInDatabase('categories', [
 				'name' => 'Categoria Data Les ' . time(),
-				'slug' => 'cat-data-les-' . time(),
 				'status' => 'active',
 				'created_at' => date('Y-m-d H:i:s'),
 				'updated_at' => date('Y-m-d H:i:s'),

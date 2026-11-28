@@ -24,7 +24,7 @@ class GetCategoryUseCaseTest extends TestCase
 
 	public function test_get_category_success(): void
 	{
-		$created = $this->category_repository->create(Category::create('Marketing', 'marketing'));
+		$created = $this->category_repository->create(Category::create('Marketing'));
 
 		$result = $this->use_case->execute($created->get_id());
 

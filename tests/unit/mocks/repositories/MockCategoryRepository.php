@@ -45,22 +45,6 @@ class MockCategoryRepository implements CategoryRepositoryInterface
 	}
 
 	/**
-	 * Find a category by slug.
-	 *
-	 * @param string $slug Unique slug
-	 * @return Category|null
-	 */
-	public function find_by_slug(string $slug): ?Category
-	{
-		foreach ($this->rows as $row) {
-			if ($row['slug'] === $slug && empty($row['deleted_at'])) {
-				return CategoryMapper::to_entity(new CategoryDatabase($row));
-			}
-		}
-		return null;
-	}
-
-	/**
 	 * Find all non-deleted categories.
 	 *
 	 * @return array<Category>
@@ -105,9 +89,7 @@ class MockCategoryRepository implements CategoryRepositoryInterface
 				return false;
 			}
 			if ($search !== '') {
-				$name_match = stripos((string) $row['name'], $search) !== false;
-				$slug_match = stripos((string) $row['slug'], $search) !== false;
-				return $name_match || $slug_match;
+				return stripos((string) $row['name'], $search) !== false;
 			}
 			return true;
 		});

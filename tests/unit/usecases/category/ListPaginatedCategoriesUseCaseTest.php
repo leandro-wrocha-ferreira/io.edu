@@ -23,9 +23,9 @@ class ListPaginatedCategoriesUseCaseTest extends TestCase
 
 	public function test_list_paginated_categories(): void
 	{
-		$this->category_repository->create(Category::create('Alpha', 'alpha'));
-		$this->category_repository->create(Category::create('Beta', 'beta'));
-		$this->category_repository->create(Category::create('Gamma', 'gamma'));
+		$this->category_repository->create(Category::create('Alpha'));
+		$this->category_repository->create(Category::create('Beta'));
+		$this->category_repository->create(Category::create('Gamma'));
 
 		$result = $this->use_case->execute(0, 2, '', 'name', 'ASC');
 
@@ -36,8 +36,8 @@ class ListPaginatedCategoriesUseCaseTest extends TestCase
 
 	public function test_list_paginated_with_search(): void
 	{
-		$this->category_repository->create(Category::create('Tecnologia Web', 'tecnologia-web'));
-		$this->category_repository->create(Category::create('Design UI', 'design-ui'));
+		$this->category_repository->create(Category::create('Tecnologia Web'));
+		$this->category_repository->create(Category::create('Design UI'));
 
 		$result = $this->use_case->execute(0, 10, 'Tecnologia', 'name', 'ASC');
 

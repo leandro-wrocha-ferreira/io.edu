@@ -42,7 +42,6 @@ class UpdateFeatureTest extends FeatureTestCase
 	{
 		$category_id = $this->haveInDatabase('categories', [
 			'name' => 'Categoria Form Edit',
-			'slug' => 'cat_form_edit_' . time(),
 			'status' => 'active',
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
@@ -52,6 +51,7 @@ class UpdateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Editar Categoria');
+		$response->assertDontSee('id="category-slug"');
 	}
 
 	/**
@@ -63,7 +63,6 @@ class UpdateFeatureTest extends FeatureTestCase
 	{
 		$category_id = $this->haveInDatabase('categories', [
 			'name' => 'Categoria Valida Edit',
-			'slug' => 'cat_val_edit_' . time(),
 			'status' => 'active',
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
@@ -87,18 +86,15 @@ class UpdateFeatureTest extends FeatureTestCase
 	{
 		$category_id = $this->haveInDatabase('categories', [
 			'name' => 'Categoria Inicial',
-			'slug' => 'cat_init_' . time(),
 			'status' => 'active',
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);
 
 		$new_name = 'Categoria Atualizada ' . time();
-		$new_slug = 'cat-updated-' . time();
 
 		$response = $this->actingAsAdmin()->post('admin/categorias/editar/' . $category_id, [
 			'name' => $new_name,
-			'slug' => $new_slug,
 			'status' => 'inactive',
 		]);
 

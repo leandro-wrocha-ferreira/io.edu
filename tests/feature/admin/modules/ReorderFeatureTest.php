@@ -20,7 +20,6 @@ class ReorderFeatureTest extends FeatureTestCase
 		if (!$category) {
 			$category_id = $this->haveInDatabase('categories', [
 				'name' => 'Categoria Reorder Mod ' . time(),
-				'slug' => 'cat-reorder-mod-' . time(),
 				'status' => 'active',
 				'created_at' => date('Y-m-d H:i:s'),
 				'updated_at' => date('Y-m-d H:i:s'),

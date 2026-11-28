@@ -53,10 +53,8 @@ class ListFeatureTest extends FeatureTestCase
 	 */
 	public function test_admin_can_fetch_categories_ajax_data(): void
 	{
-		$slug = 'categoria_ajax_' . time();
 		$this->haveInDatabase('categories', [
-			'name' => 'Categoria AJAX',
-			'slug' => $slug,
+			'name' => 'Categoria AJAX ' . time(),
 			'status' => 'active',
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
