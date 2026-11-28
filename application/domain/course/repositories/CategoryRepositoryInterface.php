@@ -18,14 +18,6 @@ interface CategoryRepositoryInterface
 	public function find_by_id(int $id): ?Category;
 
 	/**
-	 * Find a category by its unique slug.
-	 *
-	 * @param string $slug
-	 * @return Category|null
-	 */
-	public function find_by_slug(string $slug): ?Category;
-
-	/**
 	 * Find all non-deleted categories.
 	 *
 	 * @return array<Category>

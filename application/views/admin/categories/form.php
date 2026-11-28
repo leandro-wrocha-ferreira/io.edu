@@ -49,7 +49,7 @@
 					</div>
 					<div>
 						<h2 class="edu-form-section-title">Identificação da Categoria</h2>
-						<p class="edu-form-section-desc">Nome de exibição e identificador amigável na URL do catálogo.</p>
+						<p class="edu-form-section-desc">Nome de exibição e status da categoria no catálogo.</p>
 					</div>
 				</div>
 
@@ -64,17 +64,6 @@
 						       placeholder="Ex: Programação & Desenvolvimento"
 						       required>
 						<span class="edu-form-hint">Nome principal exibido na vitrine e nos filtros de pesquisa.</span>
-					</div>
-
-					<div class="col-md-6 edu-form-field">
-						<label class="edu-form-label" for="category-slug">Slug na URL</label>
-						<input type="text"
-						       class="form-control edu-form-control"
-						       id="category-slug"
-						       name="slug"
-						       value="<?= html_escape(set_value('slug', !empty($category) ? $category->get_slug() : '')) ?>"
-						       placeholder="Ex: programacao-desenvolvimento">
-						<span class="edu-form-hint">Deixe em branco para gerar automaticamente a partir do nome.</span>
 					</div>
 
 					<div class="col-md-6 edu-form-field">

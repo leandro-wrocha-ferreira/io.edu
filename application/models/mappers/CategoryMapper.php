@@ -20,7 +20,6 @@ class CategoryMapper
 	{
 		return Category::create(
 			$row->name,
-			$row->slug,
 			$row->status,
 			$row->id,
 			$row->created_at,
@@ -59,7 +58,6 @@ class CategoryMapper
 	{
 		return [
 			'name' => $category->get_name(),
-			'slug' => $category->get_slug(),
 			'status' => $category->get_status(),
 		];
 	}
@@ -74,7 +72,6 @@ class CategoryMapper
 	{
 		return [
 			'name' => $category->get_name(),
-			'slug' => $category->get_slug(),
 			'status' => $category->get_status(),
 			'deleted_at' => $category->get_deleted_at() ? $category->get_deleted_at()->format('Y-m-d H:i:s') : null,
 		];

@@ -3,7 +3,6 @@
 namespace app\domain\course;
 
 use app\domain\course\constants\CategoryStatus;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\exceptions\ValidationException;
 use DateTime;
 
@@ -25,13 +24,6 @@ final class Category
 	 * @var string
 	 */
 	private string $name;
-
-	/**
-	 * Category slug.
-	 *
-	 * @var string
-	 */
-	private string $slug;
 
 	/**
 	 * Status ('active' or 'inactive').
@@ -65,7 +57,6 @@ final class Category
 	 * Create a category domain entity.
 	 *
 	 * @param string $name Category name
-	 * @param string|null $slug Unique slug (auto-generated from name if null/empty)
 	 * @param string $status Status ('active' or 'inactive')
 	 * @param int|null $id Category ID
 	 * @param DateTime|null $created_at Creation timestamp
@@ -76,7 +67,6 @@ final class Category
 	 */
 	public static function create(
 		string $name,
-		?string $slug = null,
 		string $status = CategoryStatus::ACTIVE,
 		?int $id = null,
 		?DateTime $created_at = null,
@@ -89,11 +79,6 @@ final class Category
 			throw new ValidationException("Category name cannot be empty");
 		}
 
-		$clean_slug = !empty($slug) ? CourseSlug::slugify($slug) : CourseSlug::slugify($trimmed_name);
-		if ($clean_slug === '') {
-			$clean_slug = 'categoria';
-		}
-
 		if (!CategoryStatus::is_valid($status)) {
 			throw new ValidationException("Invalid category status: {$status}");
 		}
@@ -101,7 +86,6 @@ final class Category
 		$category = new self();
 		$category->id = $id;
 		$category->name = $trimmed_name;
-		$category->slug = $clean_slug;
 		$category->status = $status;
 		$category->created_at = $created_at ?? new DateTime();
 		$category->updated_at = $updated_at ?? ($id === null ? new DateTime() : null);
@@ -144,32 +128,6 @@ final class Category
 			throw new ValidationException("Category name cannot be empty");
 		}
 		$this->name = $trimmed;
-	}
-
-	/**
-	 * Get the unique slug.
-	 *
-	 * @return string
-	 */
-	public function get_slug(): string
-	{
-		return $this->slug;
-	}
-
-	/**
-	 * Set the unique slug.
-	 *
-	 * @param string $slug
-	 * @return void
-	 * @throws ValidationException
-	 */
-	public function set_slug(string $slug): void
-	{
-		$clean = CourseSlug::slugify($slug);
-		if ($clean === '') {
-			throw new ValidationException("Category slug cannot be empty");
-		}
-		$this->slug = $clean;
 	}
 
 	/**

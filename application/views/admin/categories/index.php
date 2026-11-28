@@ -39,7 +39,7 @@
 			<div class="edu-toolbar-start">
 				<div class="edu-search-box">
 					<i class="bi bi-search edu-search-icon" aria-hidden="true"></i>
-					<input type="search" class="edu-search-input" id="categories-search-input" placeholder="Buscar categoria por nome ou slug..." aria-label="Buscar categorias">
+					<input type="search" class="edu-search-input" id="categories-search-input" placeholder="Buscar categoria por nome..." aria-label="Buscar categorias">
 				</div>
 			</div>
 			<div class="edu-toolbar-end">
@@ -55,7 +55,6 @@
 					<tr>
 						<th style="width: 80px;">ID</th>
 						<th>Nome da Categoria</th>
-						<th>Slug Amigável</th>
 						<th class="text-center" style="width: 120px;">Status</th>
 						<th style="width: 160px;">Cadastrado em</th>
 						<th class="text-center" style="width: 110px;">Ações</th>

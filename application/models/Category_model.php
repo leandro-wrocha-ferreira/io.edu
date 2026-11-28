@@ -51,27 +51,6 @@ class Category_model extends MY_Model implements CategoryRepositoryInterface
 	}
 
 	/**
-	 * Find a category by its slug.
-	 *
-	 * @param string $slug Unique slug
-	 * @return Category|null
-	 */
-	public function find_by_slug(string $slug): ?Category
-	{
-		$row = $this->db
-			->where('categories.slug', $slug)
-			->where('categories.deleted_at IS NULL', null, false)
-			->get($this->table)
-			->row_array();
-
-		if ($row === null) {
-			return null;
-		}
-
-		return CategoryMapper::to_entity(new CategoryDatabase($row));
-	}
-
-	/**
 	 * Find all non-deleted categories.
 	 *
 	 * @return array<Category>
@@ -118,7 +97,7 @@ class Category_model extends MY_Model implements CategoryRepositoryInterface
 	{
 		$total_filtered = $this->_count_paginated($search);
 
-		$allowed = ['id', 'name', 'slug', 'status', 'created_at'];
+		$allowed = ['id', 'name', 'status', 'created_at'];
 		$col = in_array($order_col, $allowed, true) ? 'categories.' . $order_col : 'categories.name';
 		$dir = strtoupper($order_dir) === 'ASC' ? 'ASC' : 'DESC';
 
@@ -128,10 +107,7 @@ class Category_model extends MY_Model implements CategoryRepositoryInterface
 			->limit($length, $start);
 
 		if ($search !== '') {
-			$this->db->group_start()
-				->like('categories.name', $search)
-				->or_like('categories.slug', $search)
-				->group_end();
+			$this->db->like('categories.name', $search);
 		}
 
 		$rows = $this->db->get($this->table)->result_array();
@@ -220,10 +196,7 @@ class Category_model extends MY_Model implements CategoryRepositoryInterface
 		$this->db->where('categories.deleted_at IS NULL', null, false);
 
 		if ($search !== '') {
-			$this->db->group_start()
-				->like('categories.name', $search)
-				->or_like('categories.slug', $search)
-				->group_end();
+			$this->db->like('categories.name', $search);
 		}
 
 		return $this->db->from($this->table)->count_all_results();

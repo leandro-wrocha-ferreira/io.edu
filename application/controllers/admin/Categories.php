@@ -60,7 +60,7 @@ class Categories extends MY_Controller
 		$order_col_index = is_array($order) && isset($order[0]['column']) ? (int) $order[0]['column'] : 0;
 		$order_dir = is_array($order) && isset($order[0]['dir']) ? $order[0]['dir'] : 'desc';
 
-		$col_map = ['id', 'name', 'slug', 'status', 'created_at'];
+		$col_map = ['id', 'name', 'status', 'created_at'];
 		$order_col = $col_map[$order_col_index] ?? 'name';
 
 		$category_model = ModelFactory::make('category_model');
@@ -85,7 +85,6 @@ class Categories extends MY_Controller
 			$data[] = [
 				'id' => $category->get_id(),
 				'name' => html_escape($category->get_name()),
-				'slug' => '<code>' . html_escape($category->get_slug()) . '</code>',
 				'status' => $status_badge,
 				'created_at' => $category->get_created_at() ? $category->get_created_at()->format('d/m/Y H:i') : '',
 				'actions' => $actions,
@@ -108,7 +107,6 @@ class Categories extends MY_Controller
 	public function create()
 	{
 		$this->form_validation->set_rules('name', 'Nome da Categoria', 'required|trim|min_length[2]|max_length[150]');
-		$this->form_validation->set_rules('slug', 'Slug', 'trim|max_length[180]');
 		$this->form_validation->set_rules('status', 'Status', 'required|trim|in_list[active,inactive]');
 
 		if ($this->form_validation->run() === TRUE) {
@@ -116,7 +114,6 @@ class Categories extends MY_Controller
 			$use_case = new CreateCategoryUseCase($category_model);
 			$use_case->execute(
 				$this->input->post('name'),
-				$this->input->post('slug') ?: null,
 				$this->input->post('status')
 			);
 
@@ -148,7 +145,6 @@ class Categories extends MY_Controller
 		$category = $get_use_case->execute((int) $category_id);
 
 		$this->form_validation->set_rules('name', 'Nome da Categoria', 'required|trim|min_length[2]|max_length[150]');
-		$this->form_validation->set_rules('slug', 'Slug', 'trim|max_length[180]');
 		$this->form_validation->set_rules('status', 'Status', 'required|trim|in_list[active,inactive]');
 
 		if ($this->form_validation->run() === TRUE) {
@@ -156,7 +152,6 @@ class Categories extends MY_Controller
 			$update_use_case->execute(
 				$category->get_id(),
 				$this->input->post('name'),
-				$this->input->post('slug') ?: null,
 				$this->input->post('status')
 			);
 

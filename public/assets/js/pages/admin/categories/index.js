@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
 		columns: [
 			{ data: 'id', width: '80px', className: 'text-muted ps-3' },
 			{ data: 'name', className: 'fw-semibold text-body' },
-			{ data: 'slug' },
 			{ data: 'status', orderable: false, searchable: false, width: '120px', className: 'text-center' },
 			{ data: 'created_at', width: '160px', className: 'text-muted' },
 			{ data: 'actions', orderable: false, searchable: false, width: '110px', className: 'text-center' }
