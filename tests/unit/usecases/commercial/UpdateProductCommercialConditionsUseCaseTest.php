@@ -63,7 +63,7 @@ class UpdateProductCommercialConditionsUseCaseTest extends TestCase
 		);
 
 		$category = $this->category_repository->create(Category::create('Negócios'));
-		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'Gestão de Projetos', 'gestao-projetos'));
+		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'Gestão de Projetos'));
 
 		$this->payment_config = $this->payment_configuration_repository->save(
 			PaymentConfiguration::create('Config Asaas', 1, ['credit_card', 'pix'])
@@ -169,7 +169,9 @@ class UpdateProductCommercialConditionsUseCaseTest extends TestCase
 			3,
 			null,
 			null,
-			['pix']
+			['pix'],
+			$this->payment_config->get_id(),
+			$this->cost_center->get_id()
 		);
 
 		// Second price change to R$ 140,00
@@ -181,7 +183,9 @@ class UpdateProductCommercialConditionsUseCaseTest extends TestCase
 			3,
 			null,
 			null,
-			['pix']
+			['pix'],
+			$this->payment_config->get_id(),
+			$this->cost_center->get_id()
 		);
 
 		$versions = $this->price_version_repository->list_by_product_id($this->product->get_id());
@@ -224,7 +228,18 @@ class UpdateProductCommercialConditionsUseCaseTest extends TestCase
 	public function test_update_non_existing_product_throws_not_found(): void
 	{
 		$this->expectException(NotFoundException::class);
-		$this->use_case->execute(9999, false, 10000);
+		$this->use_case->execute(
+			9999,
+			false,
+			10000,
+			BillingModel::ONE_TIME,
+			1,
+			null,
+			null,
+			['pix'],
+			$this->payment_config->get_id(),
+			$this->cost_center->get_id()
+		);
 	}
 
 	public function test_update_with_inactive_payment_configuration_throws_validation_exception(): void

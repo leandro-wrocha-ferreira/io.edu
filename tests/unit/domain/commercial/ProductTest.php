@@ -114,7 +114,46 @@ class ProductTest extends TestCase
 			null,
 			null,
 			new EnabledPaymentMethods([]), // no payment methods
-			1
+			1,
+			2
+		);
+
+		$this->expectException(ValidationException::class);
+		$product->validate_sales_eligibility();
+	}
+
+	public function test_paid_product_with_payment_config_without_cost_center_throws_exception(): void
+	{
+		$this->expectException(ValidationException::class);
+		$this->expectExceptionMessage('Paid products with a payment configuration require a cost center');
+
+		Product::create(
+			10,
+			false,
+			Price::from_cents(9900),
+			BillingModel::one_time(),
+			InstallmentLimit::single(),
+			null,
+			null,
+			new EnabledPaymentMethods(['pix']),
+			1,
+			null
+		);
+	}
+
+	public function test_sales_eligibility_fails_when_paid_without_cost_center(): void
+	{
+		$product = Product::create(
+			10,
+			false,
+			Price::from_cents(9900),
+			BillingModel::one_time(),
+			InstallmentLimit::single(),
+			null,
+			null,
+			new EnabledPaymentMethods(['pix']),
+			null,
+			null
 		);
 
 		$this->expectException(ValidationException::class);

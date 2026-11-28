@@ -6,7 +6,6 @@ use app\domain\commercial\value_objects\BillingModel;
 use app\domain\course\Category;
 use app\domain\course\value_objects\CourseAccessPeriod;
 use app\domain\course\value_objects\CourseStatus;
-use app\domain\exceptions\ConflictException;
 use app\domain\exceptions\NotFoundException;
 use app\domain\exceptions\ValidationException;
 use app\usecases\course\CreateCourseUseCase;
@@ -55,7 +54,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$course = $this->use_case->execute(
 			$this->category->get_id(),
 			'Curso de PHP 8',
-			'curso-php-8',
 			CourseStatus::DRAFT,
 			CourseAccessPeriod::TYPE_LIMITED_TIME,
 			365,
@@ -74,7 +72,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$this->assertNotNull($course->get_id());
 		$this->assertSame($this->category->get_id(), $course->get_category_id());
 		$this->assertSame('Curso de PHP 8', $course->get_title());
-		$this->assertSame('curso-php-8', (string) $course->get_slug());
 		$this->assertTrue($course->is_draft());
 		$this->assertTrue($course->get_access_period()->is_limited_time());
 		$this->assertSame(365, $course->get_access_period()->get_days());
@@ -97,7 +94,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$course = $this->use_case->execute(
 			$this->category->get_id(),
 			'Curso Vitalício',
-			null,
 			CourseStatus::ACTIVE,
 			CourseAccessPeriod::TYPE_LIFETIME,
 			null
@@ -106,7 +102,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$this->assertTrue($course->is_active());
 		$this->assertTrue($course->get_access_period()->is_lifetime());
 		$this->assertNull($course->get_access_period()->get_days());
-		$this->assertSame('curso-vitalicio', (string) $course->get_slug());
 
 		$product = $this->product_repository->find_by_course_id($course->get_id());
 		$this->assertNotNull($product);
@@ -119,7 +114,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$course = $this->use_case->execute(
 			$this->category->get_id(),
 			'Curso Pago',
-			'curso-pago',
 			CourseStatus::ACTIVE,
 			CourseAccessPeriod::TYPE_LIFETIME,
 			null,
@@ -168,7 +162,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$course = $this->use_case->execute(
 			$this->category->get_id(),
 			'Curso Inativo',
-			'curso-inativo',
 			CourseStatus::INACTIVE
 		);
 
@@ -183,12 +176,38 @@ class CreateCourseUseCaseTest extends TestCase
 		$this->use_case->execute(999, 'Título Sem Categoria');
 	}
 
-	public function test_create_course_with_duplicate_slug_throws_conflict_exception(): void
+	public function test_create_paid_course_without_cost_center_throws_validation_exception(): void
 	{
-		$this->use_case->execute($this->category->get_id(), 'Curso Original', 'slug-duplicado');
-
-		$this->expectException(ConflictException::class);
-		$this->use_case->execute($this->category->get_id(), 'Outro Curso', 'slug-duplicado');
+		$this->expectException(ValidationException::class);
+		$this->expectExceptionMessage('Paid products require an active cost center');
+		$this->use_case->execute(
+			$this->category->get_id(),
+			'Curso Pago Sem Centro',
+			CourseStatus::ACTIVE,
+			CourseAccessPeriod::TYPE_LIFETIME,
+			null,
+			null,
+			null,
+			null,
+			null,
+			0,
+			null,
+			null,
+			null,
+			true,
+			null,
+			80,
+			false,
+			false,
+			19900,
+			BillingModel::ONE_TIME,
+			1,
+			null,
+			null,
+			['pix'],
+			1,
+			null
+		);
 	}
 
 	public function test_create_course_with_sales_enabled_on_draft_throws_validation_exception(): void
@@ -197,7 +216,6 @@ class CreateCourseUseCaseTest extends TestCase
 		$this->use_case->execute(
 			$this->category->get_id(),
 			'Curso Rascunho',
-			'curso-rascunho-venda',
 			CourseStatus::DRAFT,
 			CourseAccessPeriod::TYPE_LIFETIME,
 			null,
@@ -214,27 +232,5 @@ class CreateCourseUseCaseTest extends TestCase
 			80,
 			true // cannot be available for sale if draft
 		);
-	}
-
-	public function test_create_course_with_id_placeholder_slug_replaces_with_course_id(): void
-	{
-		$course = $this->use_case->execute(
-			$this->category->get_id(),
-			'Curso Novo Teste',
-			'[id]-curso-novo-teste'
-		);
-
-		$this->assertSame($course->get_id() . '-curso-novo-teste', (string) $course->get_slug());
-	}
-
-	public function test_create_course_with_literal_id_slug_replaces_with_course_id(): void
-	{
-		$course = $this->use_case->execute(
-			$this->category->get_id(),
-			'Outro Curso Teste',
-			'id-outro-curso-teste'
-		);
-
-		$this->assertSame($course->get_id() . '-outro-curso-teste', (string) $course->get_slug());
 	}
 }

@@ -37,7 +37,6 @@ class DetailFeatureTest extends FeatureTestCase
 		$course_id = $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => $title,
-			'slug' => $slug,
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),
@@ -54,7 +53,7 @@ class DetailFeatureTest extends FeatureTestCase
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);
 
-		$response = $this->get('cursos/detalhes/' . $slug);
+		$response = $this->get('cursos/detalhes/' . $course_id);
 
 		$response->assertOk();
 		$response->assertSee('Desenvolvimento Web Moderno');
@@ -67,7 +66,7 @@ class DetailFeatureTest extends FeatureTestCase
 	 */
 	public function test_course_detail_with_custom_slug_renders_page(): void
 	{
-		$response = $this->get('cursos/detalhes/outro-slug-' . time());
+		$response = $this->get('cursos/detalhes/999');
 
 		$response->assertOk();
 		$response->assertSee('Desenvolvimento Web Moderno');

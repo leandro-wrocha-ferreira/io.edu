@@ -24,8 +24,8 @@ class ListCoursesUseCaseTest extends TestCase
 
 	public function test_list_all_courses(): void
 	{
-		$this->course_repository->create(Course::create(1, 'Curso 1', 'curso-1'));
-		$this->course_repository->create(Course::create(1, 'Curso 2', 'curso-2'));
+		$this->course_repository->create(Course::create(1, 'Curso 1'));
+		$this->course_repository->create(Course::create(1, 'Curso 2'));
 
 		$courses = $this->use_case->execute();
 

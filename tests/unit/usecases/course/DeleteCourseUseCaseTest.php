@@ -27,9 +27,7 @@ class DeleteCourseUseCaseTest extends TestCase
 	{
 		$course = $this->course_repository->create(Course::create(
 			1,
-			'Curso Para Excluir',
-			'curso-excluir'
-		));
+			'Curso Para Excluir'));
 
 		$deleted = $this->use_case->execute($course->get_id());
 

@@ -31,7 +31,6 @@ class ReorderFeatureTest extends FeatureTestCase
 		$course_id = $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => 'Curso Blk Reorder ' . time(),
-			'slug' => 'curso-blk-reorder-' . time() . rand(100, 999),
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),

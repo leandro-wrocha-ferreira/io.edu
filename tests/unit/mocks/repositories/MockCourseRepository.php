@@ -4,7 +4,6 @@ namespace tests\unit\mocks\repositories;
 
 use app\domain\course\Course;
 use app\domain\course\repositories\CourseRepositoryInterface;
-use app\domain\course\value_objects\CourseSlug;
 use app\models\dtos\CourseDatabase;
 use app\models\mappers\CourseMapper;
 
@@ -39,23 +38,6 @@ class MockCourseRepository implements CourseRepositoryInterface
 	{
 		foreach ($this->rows as $row) {
 			if ($row['id'] === $id && empty($row['deleted_at'])) {
-				return CourseMapper::to_entity(new CourseDatabase($row));
-			}
-		}
-		return null;
-	}
-
-	/**
-	 * Find a course by slug.
-	 *
-	 * @param CourseSlug $slug
-	 * @return Course|null
-	 */
-	public function find_by_slug(CourseSlug $slug): ?Course
-	{
-		$slug_str = (string) $slug;
-		foreach ($this->rows as $row) {
-			if ($row['slug'] === $slug_str && empty($row['deleted_at'])) {
 				return CourseMapper::to_entity(new CourseDatabase($row));
 			}
 		}
@@ -109,9 +91,7 @@ class MockCourseRepository implements CourseRepositoryInterface
 				return false;
 			}
 			if ($search !== '') {
-				$title_match = stripos((string) $row['title'], $search) !== false;
-				$slug_match = stripos((string) $row['slug'], $search) !== false;
-				return $title_match || $slug_match;
+				return stripos((string) $row['title'], $search) !== false;
 			}
 			return true;
 		});

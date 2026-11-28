@@ -5,7 +5,6 @@ namespace tests\unit\usecases\course;
 use app\domain\course\Course;
 use app\domain\course\CourseModule;
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\exceptions\NotFoundException;
 use app\usecases\course\CreateCourseModuleUseCase;
@@ -33,7 +32,6 @@ class CreateCourseModuleUseCaseTest extends TestCase
 		$this->course = $this->course_repository->create(Course::create(
 			1,
 			'PHP Avançado',
-			new CourseSlug('php-avancado'),
 			new CourseStatus(CourseStatus::DRAFT),
 			new CourseAccessPeriod(CourseAccessPeriod::TYPE_LIFETIME)
 		));

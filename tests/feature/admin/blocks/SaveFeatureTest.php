@@ -31,7 +31,6 @@ class SaveFeatureTest extends FeatureTestCase
 		$course_id = $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => 'Curso Blk Save ' . time(),
-			'slug' => 'curso-blk-save-' . time() . rand(100, 999),
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),

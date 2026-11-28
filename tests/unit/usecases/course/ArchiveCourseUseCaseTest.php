@@ -27,9 +27,7 @@ class ArchiveCourseUseCaseTest extends TestCase
 	{
 		$course = $this->course_repository->create(Course::create(
 			1,
-			'Curso Ativo',
-			'curso-ativo'
-		));
+			'Curso Ativo'));
 
 		$archived = $this->use_case->execute($course->get_id());
 

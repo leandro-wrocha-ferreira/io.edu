@@ -31,7 +31,6 @@ class ArchiveFeatureTest extends FeatureTestCase
 		$course_id = $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => 'Curso Para Arquivar ' . time(),
-			'slug' => 'curso-archive-' . time() . rand(100, 999),
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),

@@ -5,7 +5,6 @@ namespace tests\unit\usecases\course;
 use app\domain\course\Course;
 use app\domain\course\CourseModule;
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\exceptions\NotFoundException;
 use app\usecases\course\ReorderCourseModulesUseCase;
@@ -35,7 +34,6 @@ class ReorderCourseModulesUseCaseTest extends TestCase
 		$this->course = $this->course_repository->create(Course::create(
 			1,
 			'Curso Reorder',
-			new CourseSlug('curso-reorder'),
 			new CourseStatus(CourseStatus::ACTIVE),
 			new CourseAccessPeriod(CourseAccessPeriod::TYPE_LIFETIME)
 		));

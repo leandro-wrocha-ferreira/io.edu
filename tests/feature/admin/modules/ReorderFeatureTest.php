@@ -31,7 +31,6 @@ class ReorderFeatureTest extends FeatureTestCase
 		return $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => 'Curso Reorder Mod ' . time(),
-			'slug' => 'curso-reorder-mod-' . time() . rand(100, 999),
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),

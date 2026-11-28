@@ -4,7 +4,6 @@ namespace tests\unit\models\mappers;
 
 use app\domain\course\Course;
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\course\value_objects\Workload;
 use app\models\dtos\CourseDatabase;
@@ -22,7 +21,6 @@ class CourseMapperTest extends TestCase
 			'id' => 10,
 			'category_id' => 2,
 			'title' => 'Curso de Clean Code',
-			'slug' => 'curso-clean-code',
 			'short_description' => 'Resumo curto',
 			'description' => 'Ementa do curso',
 			'image' => 'public/uploads/courses/10/image.png',
@@ -48,7 +46,6 @@ class CourseMapperTest extends TestCase
 		$this->assertSame(10, $course->get_id());
 		$this->assertSame(2, $course->get_category_id());
 		$this->assertSame('Curso de Clean Code', $course->get_title());
-		$this->assertSame('curso-clean-code', (string) $course->get_slug());
 		$this->assertSame('Resumo curto', $course->get_short_description());
 		$this->assertSame('Ementa do curso', $course->get_description());
 		$this->assertSame('public/uploads/courses/10/image.png', $course->get_image());
@@ -71,7 +68,6 @@ class CourseMapperTest extends TestCase
 				'id' => 1,
 				'category_id' => 1,
 				'title' => 'Curso 1',
-				'slug' => 'curso-1',
 				'status' => 'draft',
 				'access_period_type' => 'limited_time',
 				'access_days' => 365,
@@ -80,7 +76,6 @@ class CourseMapperTest extends TestCase
 				'id' => 2,
 				'category_id' => 1,
 				'title' => 'Curso 2',
-				'slug' => 'curso-2',
 				'status' => 'active',
 				'access_period_type' => 'lifetime',
 			],
@@ -99,7 +94,6 @@ class CourseMapperTest extends TestCase
 		$course = Course::create(
 			1,
 			'DDD em PHP',
-			new CourseSlug('ddd-em-php'),
 			CourseStatus::active(),
 			CourseAccessPeriod::lifetime(),
 			new Workload(40),
@@ -122,7 +116,6 @@ class CourseMapperTest extends TestCase
 		$create_data = CourseMapper::to_database_create($course);
 		$this->assertSame(1, $create_data['category_id']);
 		$this->assertSame('DDD em PHP', $create_data['title']);
-		$this->assertSame('ddd-em-php', $create_data['slug']);
 		$this->assertSame('active', $create_data['status']);
 		$this->assertSame('lifetime', $create_data['access_period_type']);
 		$this->assertNull($create_data['access_days']);

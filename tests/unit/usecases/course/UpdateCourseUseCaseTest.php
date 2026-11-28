@@ -11,7 +11,6 @@ use app\domain\course\Category;
 use app\domain\course\Course;
 use app\domain\course\value_objects\CourseAccessPeriod;
 use app\domain\course\value_objects\CourseStatus;
-use app\domain\exceptions\ConflictException;
 use app\domain\exceptions\NotFoundException;
 use app\domain\exceptions\ValidationException;
 use app\usecases\course\UpdateCourseUseCase;
@@ -50,15 +49,12 @@ class UpdateCourseUseCaseTest extends TestCase
 	{
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
-			'Curso Original',
-			'curso-original'
-		));
+			'Curso Original'));
 
 		$updated = $this->use_case->execute(
 			$course->get_id(),
 			$this->category->get_id(),
 			'Curso Atualizado',
-			'curso-atualizado',
 			CourseStatus::ACTIVE,
 			CourseAccessPeriod::TYPE_LIMITED_TIME,
 			180,
@@ -75,7 +71,6 @@ class UpdateCourseUseCaseTest extends TestCase
 		);
 
 		$this->assertSame('Curso Atualizado', $updated->get_title());
-		$this->assertSame('curso-atualizado', (string) $updated->get_slug());
 		$this->assertTrue($updated->is_active());
 		$this->assertSame(180, $updated->get_access_period()->get_days());
 		$this->assertSame(40, $updated->get_workload_in_hours());
@@ -85,31 +80,12 @@ class UpdateCourseUseCaseTest extends TestCase
 		$this->assertSame(75, $updated->get_video_min_completion_percentage());
 	}
 
-	public function test_update_course_keeping_same_slug_success(): void
-	{
-		$course = $this->course_repository->create(Course::create(
-			$this->category->get_id(),
-			'Curso Original',
-			'curso-original'
-		));
-
-		$updated = $this->use_case->execute(
-			$course->get_id(),
-			$this->category->get_id(),
-			'Curso Original',
-			'curso-original'
-		);
-
-		$this->assertSame('curso-original', (string) $updated->get_slug());
-		$this->assertSame('Curso Original', $updated->get_title());
-	}
 
 	public function test_update_course_to_inactive_status(): void
 	{
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
 			'Curso Ativo',
-			'curso-ativo',
 			CourseStatus::ACTIVE
 		));
 
@@ -117,7 +93,6 @@ class UpdateCourseUseCaseTest extends TestCase
 			$course->get_id(),
 			$this->category->get_id(),
 			'Curso Ativo',
-			'curso-ativo',
 			CourseStatus::INACTIVE
 		);
 
@@ -130,7 +105,6 @@ class UpdateCourseUseCaseTest extends TestCase
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
 			'Curso Publicado',
-			'curso-publicado',
 			CourseStatus::ACTIVE
 		));
 
@@ -139,7 +113,6 @@ class UpdateCourseUseCaseTest extends TestCase
 			$course->get_id(),
 			$this->category->get_id(),
 			'Curso Publicado',
-			'curso-publicado',
 			CourseStatus::DRAFT
 		);
 	}
@@ -149,7 +122,6 @@ class UpdateCourseUseCaseTest extends TestCase
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
 			'Curso Gratuito Ativo',
-			'curso-gratuito-ativo',
 			CourseStatus::ACTIVE
 		));
 
@@ -163,7 +135,6 @@ class UpdateCourseUseCaseTest extends TestCase
 			$course->get_id(),
 			$this->category->get_id(),
 			'Curso Gratuito Ativo',
-			'curso-gratuito-ativo',
 			CourseStatus::ACTIVE,
 			CourseAccessPeriod::TYPE_LIFETIME,
 			null,
@@ -188,7 +159,6 @@ class UpdateCourseUseCaseTest extends TestCase
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
 			'Curso Ativo Venda',
-			'curso-ativo-venda',
 			CourseStatus::ACTIVE,
 			null,
 			null,
@@ -214,7 +184,6 @@ class UpdateCourseUseCaseTest extends TestCase
 			$course->get_id(),
 			$this->category->get_id(),
 			'Curso Ativo Venda',
-			'curso-ativo-venda',
 			CourseStatus::INACTIVE
 		);
 
@@ -226,7 +195,6 @@ class UpdateCourseUseCaseTest extends TestCase
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
 			'Curso Incompleto',
-			'curso-incompleto',
 			CourseStatus::ACTIVE
 		));
 
@@ -246,7 +214,6 @@ class UpdateCourseUseCaseTest extends TestCase
 			$course->get_id(),
 			$this->category->get_id(),
 			'Curso Incompleto',
-			'curso-incompleto',
 			CourseStatus::ACTIVE,
 			CourseAccessPeriod::TYPE_LIFETIME,
 			null,
@@ -274,47 +241,10 @@ class UpdateCourseUseCaseTest extends TestCase
 	{
 		$course = $this->course_repository->create(Course::create(
 			$this->category->get_id(),
-			'Curso Original',
-			'curso-original'
+			'Curso Original'
 		));
 
 		$this->expectException(NotFoundException::class);
 		$this->use_case->execute($course->get_id(), 999, 'Título');
-	}
-
-	public function test_update_with_duplicate_slug_on_another_course_throws_exception(): void
-	{
-		$this->course_repository->create(Course::create(
-			$this->category->get_id(),
-			'Curso 1',
-			'curso-1'
-		));
-
-		$course2 = $this->course_repository->create(Course::create(
-			$this->category->get_id(),
-			'Curso 2',
-			'curso-2'
-		));
-
-		$this->expectException(ConflictException::class);
-		$this->use_case->execute($course2->get_id(), $this->category->get_id(), 'Curso 2 Modificado', 'curso-1');
-	}
-
-	public function test_update_course_with_id_placeholder_slug_formats_with_course_id(): void
-	{
-		$course = $this->course_repository->create(Course::create(
-			$this->category->get_id(),
-			'Curso Antigo',
-			'id-curso-antigo'
-		));
-
-		$updated = $this->use_case->execute(
-			$course->get_id(),
-			$this->category->get_id(),
-			'Curso Antigo',
-			'id-curso-antigo'
-		);
-
-		$this->assertSame($course->get_id() . '-curso-antigo', (string) $updated->get_slug());
 	}
 }

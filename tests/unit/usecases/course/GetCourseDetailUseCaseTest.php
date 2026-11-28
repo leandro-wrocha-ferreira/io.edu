@@ -27,9 +27,7 @@ class GetCourseDetailUseCaseTest extends TestCase
 	{
 		$created = $this->course_repository->create(Course::create(
 			1,
-			'Curso Detalhado',
-			'curso-detalhado'
-		));
+			'Curso Detalhado'));
 
 		$course = $this->use_case->execute($created->get_id());
 

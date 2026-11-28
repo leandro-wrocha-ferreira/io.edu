@@ -32,7 +32,7 @@ class GetProductByCourseUseCaseTest extends TestCase
 		$this->use_case = new GetProductByCourseUseCase($this->product_repository);
 
 		$category = $this->category_repository->create(Category::create('Design'));
-		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'UI Design', 'ui-design'));
+		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'UI Design'));
 	}
 
 	public function test_get_product_by_course_returns_product_when_exists(): void

@@ -63,6 +63,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
+		$response->assertDontSee('id="course-slug"');
 	}
 
 	/**
@@ -84,6 +85,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
+		$response->assertDontSee('id="course-slug"');
 	}
 
 	/**
@@ -105,6 +107,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
+		$response->assertDontSee('id="course-slug"');
 	}
 
 	/**
@@ -124,6 +127,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
+		$response->assertDontSee('id="course-slug"');
 	}
 
 	/**
@@ -146,6 +150,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
+		$response->assertDontSee('id="course-slug"');
 	}
 
 	/**
@@ -170,6 +175,7 @@ class CreateFeatureTest extends FeatureTestCase
 
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
+		$response->assertDontSee('id="course-slug"');
 	}
 
 	/**
@@ -181,11 +187,9 @@ class CreateFeatureTest extends FeatureTestCase
 	{
 		$category_id = $this->getOrCreateCategoryId();
 		$title = 'Curso Gratuito ' . time();
-		$slug = 'curso-gratuito-' . time();
 
 		$response = $this->actingAsAdmin()->post('admin/cursos/novo', [
 			'title' => $title,
-			'slug' => $slug,
 			'category_id' => $category_id,
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
@@ -197,6 +201,33 @@ class CreateFeatureTest extends FeatureTestCase
 		]);
 
 		$response->assertRedirect('admin/cursos');
-		$this->seeInDatabase('courses', ['title' => $title, 'slug' => $slug]);
+		$this->seeInDatabase('courses', ['title' => $title]);
+	}
+
+	/**
+	 * Test validation failure when paid course is missing payment_configuration_id or cost_center_id.
+	 *
+	 * @return void
+	 */
+	public function test_create_course_fails_when_paid_course_missing_cost_center_or_payment_config(): void
+	{
+		$category_id = $this->getOrCreateCategoryId();
+
+		$response = $this->actingAsAdmin()->post('admin/cursos/novo', [
+			'title' => 'Curso Pago Sem Centro',
+			'category_id' => $category_id,
+			'status' => 'active',
+			'access_period_type' => 'lifetime',
+			'is_free' => '0',
+			'price' => '199,00',
+			'billing_model' => 'one_time',
+			'max_installments' => '1',
+			'payment_methods' => ['pix'],
+			'payment_configuration_id' => '',
+			'cost_center_id' => '',
+		]);
+
+		$response->assertOk();
+		$response->assertSee('Novo Curso');
 	}
 }

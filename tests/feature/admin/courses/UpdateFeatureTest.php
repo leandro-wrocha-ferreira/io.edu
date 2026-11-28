@@ -31,7 +31,6 @@ class UpdateFeatureTest extends FeatureTestCase
 		$course_id = $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => 'Curso Para Editar ' . time(),
-			'slug' => 'curso-edit-' . time() . rand(100, 999),
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),
@@ -128,11 +127,9 @@ class UpdateFeatureTest extends FeatureTestCase
 		$course = $this->db->where('id', $course_id)->get('courses')->row_array();
 
 		$updated_title = 'Curso Atualizado ' . time();
-		$updated_slug = 'curso-atualizado-' . time();
 
 		$response = $this->actingAsAdmin()->post('admin/cursos/' . $course_id . '/editar', [
 			'title' => $updated_title,
-			'slug' => $updated_slug,
 			'category_id' => $course['category_id'],
 			'status' => 'inactive',
 			'access_period_type' => 'lifetime',

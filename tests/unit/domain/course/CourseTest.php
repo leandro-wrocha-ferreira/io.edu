@@ -4,7 +4,6 @@ namespace tests\unit\domain\course;
 
 use app\domain\course\Course;
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\course\value_objects\Workload;
 use app\domain\exceptions\ValidationException;
@@ -17,14 +16,12 @@ class CourseTest extends TestCase
 {
 	public function test_create_course_with_valid_data(): void
 	{
-		$slug = new CourseSlug('php-8-avancado');
 		$access_period = CourseAccessPeriod::limited_time(365);
 		$workload = new Workload(120);
 
 		$course = Course::create(
 			1,
 			'PHP 8 Avançado',
-			$slug,
 			CourseStatus::DRAFT,
 			$access_period,
 			$workload,
@@ -47,7 +44,6 @@ class CourseTest extends TestCase
 		$this->assertSame(10, $course->get_id());
 		$this->assertSame(1, $course->get_category_id());
 		$this->assertSame('PHP 8 Avançado', $course->get_title());
-		$this->assertSame('php-8-avancado', (string) $course->get_slug());
 		$this->assertTrue($course->is_draft());
 		$this->assertFalse($course->is_active());
 		$this->assertFalse($course->is_inactive());
@@ -72,7 +68,6 @@ class CourseTest extends TestCase
 		$course_with_both = Course::create(
 			1,
 			'Curso Completo',
-			'curso-completo',
 			CourseStatus::DRAFT,
 			null,
 			null,
@@ -99,7 +94,6 @@ class CourseTest extends TestCase
 		$course_with_url_only = Course::create(
 			1,
 			'Curso URL',
-			'curso-url',
 			CourseStatus::DRAFT,
 			null,
 			null,
@@ -127,18 +121,18 @@ class CourseTest extends TestCase
 	public function test_invalid_category_id_throws_exception(): void
 	{
 		$this->expectException(ValidationException::class);
-		Course::create(0, 'Título', 'slug-teste');
+		Course::create(0, 'Título');
 	}
 
 	public function test_empty_title_throws_exception(): void
 	{
 		$this->expectException(ValidationException::class);
-		Course::create(1, '   ', 'slug-teste');
+		Course::create(1, '   ');
 	}
 
 	public function test_status_transitions(): void
 	{
-		$course = Course::create(1, 'Curso Teste', 'curso-teste');
+		$course = Course::create(1, 'Curso Teste');
 
 		$this->assertTrue($course->is_draft());
 
@@ -161,7 +155,7 @@ class CourseTest extends TestCase
 
 	public function test_transition_back_to_draft_throws_exception(): void
 	{
-		$course = Course::create(1, 'Curso Ativo', 'curso-ativo', CourseStatus::ACTIVE);
+		$course = Course::create(1, 'Curso Ativo', CourseStatus::ACTIVE);
 
 		$this->expectException(ValidationException::class);
 		$course->change_status(CourseStatus::draft());
@@ -169,16 +163,14 @@ class CourseTest extends TestCase
 
 	public function test_update_details(): void
 	{
-		$course = Course::create(1, 'Título Antigo', 'slug-antigo');
+		$course = Course::create(1, 'Título Antigo');
 
-		$new_slug = new CourseSlug('slug-novo');
 		$new_access = CourseAccessPeriod::lifetime();
 		$new_workload = new Workload(80);
 
 		$course->update_details(
 			2,
 			'Título Novo',
-			$new_slug,
 			$new_access,
 			$new_workload,
 			'Novo resumo',
@@ -194,7 +186,6 @@ class CourseTest extends TestCase
 
 		$this->assertSame(2, $course->get_category_id());
 		$this->assertSame('Título Novo', $course->get_title());
-		$this->assertSame('slug-novo', (string) $course->get_slug());
 		$this->assertTrue($course->get_access_period()->is_lifetime());
 		$this->assertSame(80, $course->get_workload_in_hours());
 		$this->assertFalse($course->is_certificate_enabled());
@@ -206,6 +197,6 @@ class CourseTest extends TestCase
 	public function test_invalid_video_percentage_throws_exception(): void
 	{
 		$this->expectException(ValidationException::class);
-		Course::create(1, 'Curso Teste', 'curso-teste', CourseStatus::DRAFT, null, null, null, null, null, 0, null, null, null, true, null, null, null, null, null, null, 150);
+		Course::create(1, 'Curso Teste', CourseStatus::DRAFT, null, null, null, null, null, 0, null, null, null, true, null, null, null, null, null, null, 150);
 	}
 }

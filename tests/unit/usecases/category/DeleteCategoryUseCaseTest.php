@@ -49,9 +49,7 @@ class DeleteCategoryUseCaseTest extends TestCase
 
 		$this->course_repository->create(Course::create(
 			$category->get_id(),
-			'Curso com categoria',
-			'curso-com-categoria'
-		));
+			'Curso com categoria'));
 
 		$this->expectException(ConflictException::class);
 		$this->use_case->execute($category->get_id());

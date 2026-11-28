@@ -60,7 +60,7 @@ class CreateProductUseCaseTest extends TestCase
 		);
 
 		$category = $this->category_repository->create(Category::create('Tecnologia'));
-		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'Node.js Avançado', 'nodejs-avancado'));
+		$this->course = $this->course_repository->create(Course::create($category->get_id(), 'Node.js Avançado'));
 
 		$this->payment_config = $this->payment_configuration_repository->save(
 			PaymentConfiguration::create('Gateway Padrão', 1, ['credit_card', 'pix'])
@@ -140,7 +140,8 @@ class CreateProductUseCaseTest extends TestCase
 			SubscriptionInterval::MONTHLY,
 			12,
 			['credit_card'],
-			$this->payment_config->get_id()
+			$this->payment_config->get_id(),
+			$this->cost_center->get_id()
 		);
 
 		$this->assertTrue($product->get_billing_model()->is_subscription());

@@ -31,7 +31,6 @@ class DeleteFeatureTest extends FeatureTestCase
 		return $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => 'Curso Del Mod ' . time(),
-			'slug' => 'curso-del-mod-' . time() . rand(100, 999),
 			'status' => 'active',
 			'access_period_type' => 'lifetime',
 			'created_at' => date('Y-m-d H:i:s'),

@@ -25,9 +25,9 @@ class ListPaginatedCoursesUseCaseTest extends TestCase
 
 	public function test_execute_pagination(): void
 	{
-		$this->course_repository->create(Course::create(1, 'Curso A', 'curso-a'));
-		$this->course_repository->create(Course::create(1, 'Curso B', 'curso-b'));
-		$this->course_repository->create(Course::create(1, 'Curso C', 'curso-c'));
+		$this->course_repository->create(Course::create(1, 'Curso A'));
+		$this->course_repository->create(Course::create(1, 'Curso B'));
+		$this->course_repository->create(Course::create(1, 'Curso C'));
 
 		$result = $this->use_case->execute(0, 2, '', 'title', 'ASC');
 
@@ -38,9 +38,9 @@ class ListPaginatedCoursesUseCaseTest extends TestCase
 
 	public function test_execute_with_search_and_filters(): void
 	{
-		$this->course_repository->create(Course::create(1, 'Node.js Backend', 'nodejs-backend', CourseStatus::ACTIVE));
-		$this->course_repository->create(Course::create(2, 'React Frontend', 'react-frontend', CourseStatus::DRAFT));
-		$this->course_repository->create(Course::create(1, 'Python AI', 'python-ai', CourseStatus::ACTIVE));
+		$this->course_repository->create(Course::create(1, 'Node.js Backend', CourseStatus::ACTIVE));
+		$this->course_repository->create(Course::create(2, 'React Frontend', CourseStatus::DRAFT));
+		$this->course_repository->create(Course::create(1, 'Python AI', CourseStatus::ACTIVE));
 
 		// Filter by category_id 1
 		$result_by_category = $this->use_case->execute(0, 10, '', 'title', 'ASC', 1);
