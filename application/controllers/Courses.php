@@ -39,15 +39,15 @@ class Courses extends MY_Controller
 	 *
 	 * Presents learning outcomes, curriculum accordion, and enrollment actions.
 	 *
-	 * @param string $slug Identifier or slug of the course
+	 * @param int|null $course_id Identifier of the course
 	 * @return void
 	 */
-	public function detail(string $slug = 'desenvolvimento-web-moderno')
+	public function detail(?int $course_id = null)
 	{
 		$data = [
 			'title' => 'Desenvolvimento Web Moderno com Arquitetura Limpa — ' . get_institution_name(),
 			'page_name' => 'public/courses/detail',
-			'course_slug' => $slug,
+			'course_id' => $course_id,
 		];
 
 		$this->load->view('layout/public', $data);

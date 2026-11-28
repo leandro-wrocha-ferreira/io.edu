@@ -3,7 +3,6 @@
 namespace app\domain\course\repositories;
 
 use app\domain\course\Course;
-use app\domain\course\value_objects\CourseSlug;
 
 /**
  * Repository interface for Course persistence.
@@ -17,14 +16,6 @@ interface CourseRepositoryInterface
 	 * @return Course|null
 	 */
 	public function find_by_id(int $id): ?Course;
-
-	/**
-	 * Find a course by its unique slug.
-	 *
-	 * @param CourseSlug $slug
-	 * @return Course|null
-	 */
-	public function find_by_slug(CourseSlug $slug): ?Course;
 
 	/**
 	 * Find all non-deleted courses.

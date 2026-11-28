@@ -190,51 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// 4. Reactive Auto-Slug Generator (Readonly Preview)
-	const titleInput = document.getElementById('course-title');
-	const slugInput = document.getElementById('course-slug');
-
-	if (titleInput && slugInput) {
-		const courseId = slugInput.dataset.courseId ? slugInput.dataset.courseId.trim() : '';
-
-		function slugify(text) {
-			return text
-				.toString()
-				.normalize('NFD')
-				.replace(/[\u0300-\u036f]/g, '')
-				.toLowerCase()
-				.trim()
-				.replace(/[^a-z0-9\s-]/g, '')
-				.replace(/[\s-]+/g, '-')
-				.replace(/^-+|-+$/g, '');
-		}
-
-		function syncSlugPreview() {
-			const rawTitle = titleInput.value.trim();
-			const cleanSlug = slugify(rawTitle);
-			const prefix = courseId ? `${courseId}-` : '[id]-';
-
-			if (!cleanSlug) {
-				slugInput.value = '';
-				return;
-			}
-
-			slugInput.value = `${prefix}${cleanSlug}`;
-		}
-
-		titleInput.addEventListener('input', syncSlugPreview);
-
-		// Initialize preview on page load if title exists but slug is empty,
-		// or if in edit mode with courseId and slug contains an 'id-' or '[id]-' placeholder
-		if (titleInput.value && !slugInput.value) {
-			syncSlugPreview();
-		} else if (courseId && slugInput.value && /^(\[id\]-|id-)/i.test(slugInput.value)) {
-			const cleanExisting = slugInput.value.replace(/^(\[id\]-|id-)/i, '');
-			slugInput.value = `${courseId}-${cleanExisting}`;
-		}
-	}
-
-	// 5. Commercial Conditions Reactive Controls
+	// 4. Commercial Conditions Reactive Controls
 	const isFreeCheckbox = document.getElementById('is-free');
 	const commercialWrapper = document.getElementById('commercial-fields-wrapper');
 	const billingModelSelect = document.getElementById('billing-model');

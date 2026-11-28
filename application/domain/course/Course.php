@@ -3,7 +3,6 @@
 namespace app\domain\course;
 
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\course\value_objects\Workload;
 use app\domain\exceptions\ValidationException;
@@ -41,13 +40,6 @@ final class Course
 	 * @var string
 	 */
 	private string $title;
-
-	/**
-	 * Course URL slug.
-	 *
-	 * @var CourseSlug
-	 */
-	private CourseSlug $slug;
 
 	/**
 	 * Publication status ('draft', 'active', 'inactive', 'archived').
@@ -173,7 +165,6 @@ final class Course
 	 *
 	 * @param int $category_id Category foreign key ID
 	 * @param string $title Course title
-	 * @param CourseSlug|string $slug Course slug Value Object or string
 	 * @param CourseStatus|string $status Status ('draft', 'active', 'inactive', 'archived')
 	 * @param CourseAccessPeriod|null $access_period Access period VO
 	 * @param Workload|int|null $workload Workload VO or hours
@@ -199,7 +190,6 @@ final class Course
 	public static function create(
 		int $category_id,
 		string $title,
-		CourseSlug|string $slug,
 		CourseStatus|string $status = CourseStatus::DRAFT,
 		?CourseAccessPeriod $access_period = null,
 		Workload|int|null $workload = null,
@@ -234,7 +224,6 @@ final class Course
 			throw new ValidationException("Video minimum completion percentage must be between 1 and 100");
 		}
 
-		$course_slug = $slug instanceof CourseSlug ? $slug : new CourseSlug($slug);
 		$course_status = $status instanceof CourseStatus ? $status : new CourseStatus($status);
 		$course_access_period = $access_period ?? CourseAccessPeriod::lifetime();
 
@@ -254,7 +243,6 @@ final class Course
 		$course->category_id = $category_id;
 		$course->category_name = $category_name;
 		$course->title = $clean_title;
-		$course->slug = $course_slug;
 		$course->status = $course_status;
 		$course->access_period = $course_access_period;
 		$course->workload = $course_workload;
@@ -281,7 +269,6 @@ final class Course
 	 *
 	 * @param int $category_id Category foreign key ID
 	 * @param string $title Course title
-	 * @param CourseSlug|string $slug Course slug
 	 * @param CourseAccessPeriod $access_period Access period VO
 	 * @param Workload|int|null $workload Workload VO or hours
 	 * @param string|null $short_description Short description
@@ -299,7 +286,6 @@ final class Course
 	public function update_details(
 		int $category_id,
 		string $title,
-		CourseSlug|string $slug,
 		CourseAccessPeriod $access_period,
 		Workload|int|null $workload = null,
 		?string $short_description = null,
@@ -328,7 +314,6 @@ final class Course
 
 		$this->category_id = $category_id;
 		$this->title = $clean_title;
-		$this->slug = $slug instanceof CourseSlug ? $slug : new CourseSlug($slug);
 		$this->access_period = $access_period;
 		$this->workload = $workload instanceof Workload ? $workload : ($workload !== null ? new Workload((int) $workload) : null);
 		$this->short_description = $short_description;
@@ -340,17 +325,6 @@ final class Course
 		$this->target_audience = $target_audience;
 		$this->requirements = $requirements;
 		$this->certificate_enabled = $certificate_enabled;
-	}
-
-	/**
-	 * Set or update the course slug.
-	 *
-	 * @param CourseSlug|string $slug
-	 * @return void
-	 */
-	public function set_slug(CourseSlug|string $slug): void
-	{
-		$this->slug = $slug instanceof CourseSlug ? $slug : new CourseSlug($slug);
 	}
 
 	/**
@@ -553,16 +527,6 @@ final class Course
 	public function get_title(): string
 	{
 		return $this->title;
-	}
-
-	/**
-	 * Get slug VO.
-	 *
-	 * @return CourseSlug
-	 */
-	public function get_slug(): CourseSlug
-	{
-		return $this->slug;
 	}
 
 	/**

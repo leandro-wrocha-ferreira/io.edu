@@ -105,6 +105,15 @@ class UpdateProductCommercialConditionsUseCase
 		string $currency = 'BRL'
 	): Product
 	{
+		if (!$is_free) {
+			if ($payment_configuration_id === null || $payment_configuration_id <= 0) {
+				throw new ValidationException("Paid products require an active payment configuration");
+			}
+			if ($cost_center_id === null || $cost_center_id <= 0) {
+				throw new ValidationException("Paid products require an active cost center");
+			}
+		}
+
 		if ($payment_configuration_id !== null && $this->payment_configuration_repository !== null) {
 			$payment_config = $this->payment_configuration_repository->find_by_id($payment_configuration_id);
 			if ($payment_config === null || !$payment_config->is_active()) {

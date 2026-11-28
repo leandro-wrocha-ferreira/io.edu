@@ -212,7 +212,7 @@
 							<td><i class="bi bi-clock text-muted me-1" aria-hidden="true"></i>40 horas</td>
 							<td class="fw-bold text-success">12x R$ 49,90</td>
 							<td class="text-end pe-4">
-								<a href="<?= base_url('cursos/detalhes/desenvolvimento-web-moderno') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank">
+								<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank">
 									Visualizar
 								</a>
 							</td>
@@ -237,7 +237,7 @@
 							<td><i class="bi bi-clock text-muted me-1" aria-hidden="true"></i>36 horas</td>
 							<td class="fw-bold text-success">12x R$ 39,90</td>
 							<td class="text-end pe-4">
-								<a href="<?= base_url('cursos/detalhes/design-system-white-label') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank">
+								<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank">
 									Visualizar
 								</a>
 							</td>

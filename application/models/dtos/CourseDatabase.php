@@ -12,7 +12,6 @@ final class CourseDatabase
 	public int $id;
 	public int $category_id;
 	public string $title;
-	public string $slug;
 	public ?string $short_description;
 	public ?string $description;
 	public ?string $image;
@@ -43,7 +42,6 @@ final class CourseDatabase
 		$this->id = (int) $data['id'];
 		$this->category_id = (int) $data['category_id'];
 		$this->title = (string) $data['title'];
-		$this->slug = (string) $data['slug'];
 		$this->short_description = isset($data['short_description']) && $data['short_description'] !== '' ? (string) $data['short_description'] : null;
 		$this->description = isset($data['description']) && $data['description'] !== '' ? (string) $data['description'] : null;
 		$this->image = isset($data['image']) && $data['image'] !== '' ? (string) $data['image'] : null;

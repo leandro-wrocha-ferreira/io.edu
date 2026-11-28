@@ -15,10 +15,8 @@ use app\domain\course\Course;
 use app\domain\course\repositories\CategoryRepositoryInterface;
 use app\domain\course\repositories\CourseRepositoryInterface;
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\course\value_objects\Workload;
-use app\domain\exceptions\ConflictException;
 use app\domain\exceptions\NotFoundException;
 use app\domain\exceptions\ValidationException;
 use app\domain\finance\repositories\CostCenterRepositoryInterface;
@@ -87,7 +85,6 @@ class CreateCourseUseCase
 	 *
 	 * @param int $category_id Category ID
 	 * @param string $title Course title
-	 * @param string|null $slug Course slug (auto-generated if null)
 	 * @param string $status Status ('draft', 'active', 'inactive', 'archived')
 	 * @param string $access_period_type Access period type ('lifetime' or 'limited_time')
 	 * @param int|null $access_days Access days (required if limited_time)
@@ -115,13 +112,11 @@ class CreateCourseUseCase
 	 * @param string $currency Currency code
 	 * @return Course
 	 * @throws NotFoundException When category does not exist
-	 * @throws ConflictException When slug is already taken
 	 * @throws ValidationException When invariants are violated
 	 */
 	public function execute(
 		int $category_id,
 		string $title,
-		?string $slug = null,
 		string $status = CourseStatus::DRAFT,
 		string $access_period_type = CourseAccessPeriod::TYPE_LIMITED_TIME,
 		?int $access_days = 365,
@@ -155,18 +150,13 @@ class CreateCourseUseCase
 			throw new NotFoundException("Category not found");
 		}
 
-		$has_id_placeholder = !empty($slug) && CourseSlug::has_id_placeholder($slug);
-		$base_slug = $has_id_placeholder ? CourseSlug::extract_base_slug($slug) : null;
-
-		if (!$has_id_placeholder) {
-			$course_slug = !empty($slug) ? new CourseSlug($slug) : new CourseSlug($title);
-			$existing = $this->course_repository->find_by_slug($course_slug);
-			if ($existing !== null) {
-				throw new ConflictException("Course slug already exists");
+		if (!$is_free) {
+			if ($payment_configuration_id === null || $payment_configuration_id <= 0) {
+				throw new ValidationException("Paid products require an active payment configuration");
 			}
-		} else {
-			$temp_name = ($base_slug !== null && $base_slug !== '') ? $base_slug : CourseSlug::slugify($title);
-			$course_slug = new CourseSlug('temp-' . bin2hex(random_bytes(6)) . '-' . ($temp_name !== '' ? $temp_name : 'curso'));
+			if ($cost_center_id === null || $cost_center_id <= 0) {
+				throw new ValidationException("Paid products require an active cost center");
+			}
 		}
 
 		if ($payment_configuration_id !== null && $this->payment_configuration_repository !== null) {
@@ -190,7 +180,6 @@ class CreateCourseUseCase
 		$course = Course::create(
 			$category_id,
 			$title,
-			$course_slug,
 			$course_status,
 			$access_period,
 			$workload,
@@ -214,8 +203,6 @@ class CreateCourseUseCase
 
 		return $this->transaction->run(function () use (
 			$course,
-			$has_id_placeholder,
-			$base_slug,
 			$is_free,
 			$price_in_cents,
 			$billing_model,
@@ -229,17 +216,6 @@ class CreateCourseUseCase
 			$currency
 		) {
 			$persisted_course = $this->course_repository->create($course);
-
-			if ($has_id_placeholder) {
-				$final_base = ($base_slug !== null && $base_slug !== '') ? $base_slug : $persisted_course->get_title();
-				$final_slug = CourseSlug::format_with_id($persisted_course->get_id(), $final_base);
-				$existing = $this->course_repository->find_by_slug($final_slug);
-				if ($existing !== null && $existing->get_id() !== $persisted_course->get_id()) {
-					throw new ConflictException("Course slug already exists");
-				}
-				$persisted_course->set_slug($final_slug);
-				$persisted_course = $this->course_repository->save($persisted_course);
-			}
 
 			$price = (!$is_free && $price_in_cents !== null) ? Price::from_cents($price_in_cents, $currency) : null;
 			$billing_model_vo = BillingModel::from_string($billing_model);

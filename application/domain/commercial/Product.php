@@ -198,6 +198,10 @@ final class Product
 			$this->max_billing_cycles = null;
 		}
 
+		if ($payment_configuration_id !== null && $payment_configuration_id > 0 && ($cost_center_id === null || $cost_center_id <= 0)) {
+			throw new ValidationException("Paid products with a payment configuration require a cost center");
+		}
+
 		$this->payment_methods = $payment_methods;
 		$this->payment_configuration_id = $payment_configuration_id;
 		$this->cost_center_id = $cost_center_id;
@@ -217,6 +221,10 @@ final class Product
 
 		if ($this->payment_configuration_id === null || $this->payment_configuration_id <= 0) {
 			throw new ValidationException("Paid products enabled for sale require an active payment configuration");
+		}
+
+		if ($this->cost_center_id === null || $this->cost_center_id <= 0) {
+			throw new ValidationException("Paid products enabled for sale require an active cost center");
 		}
 
 		if ($this->payment_methods->is_empty()) {

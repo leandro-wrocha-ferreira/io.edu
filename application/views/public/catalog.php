@@ -133,7 +133,7 @@
 							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.9</span>
 						</div>
 						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/desenvolvimento-web-moderno') ?>">Desenvolvimento Web Moderno com Arquitetura Limpa</a>
+							<a href="<?= base_url('cursos/detalhes/1') ?>">Desenvolvimento Web Moderno com Arquitetura Limpa</a>
 						</h3>
 						<div class="edu-course-instructor">
 							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #4f46e5;">
@@ -146,7 +146,7 @@
 								<span class="edu-course-installments">12x de R$ 39,90</span>
 								<span class="edu-course-cash-price">ou R$ 399,00 à vista</span>
 							</div>
-							<a href="<?= base_url('cursos/detalhes/desenvolvimento-web-moderno') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
+							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 								Ver Detalhes
 							</a>
 						</div>
@@ -173,7 +173,7 @@
 							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.8</span>
 						</div>
 						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/seguranca-informacao') ?>">Segurança da Informação e Proteção de Dados</a>
+							<a href="<?= base_url('cursos/detalhes/1') ?>">Segurança da Informação e Proteção de Dados</a>
 						</h3>
 						<div class="edu-course-instructor">
 							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #10b981;">
@@ -186,7 +186,7 @@
 								<span class="edu-course-installments">12x de R$ 29,90</span>
 								<span class="edu-course-cash-price">ou R$ 299,00 à vista</span>
 							</div>
-							<a href="<?= base_url('cursos/detalhes/seguranca-informacao') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
+							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 								Ver Detalhes
 							</a>
 						</div>
@@ -213,7 +213,7 @@
 							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 5.0</span>
 						</div>
 						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/gestao-riscos') ?>">Gestão de Riscos e Governança Corporativa</a>
+							<a href="<?= base_url('cursos/detalhes/1') ?>">Gestão de Riscos e Governança Corporativa</a>
 						</h3>
 						<div class="edu-course-instructor">
 							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #ea580c;">
@@ -226,7 +226,7 @@
 								<span class="edu-course-installments">12x de R$ 34,90</span>
 								<span class="edu-course-cash-price">ou R$ 349,00 à vista</span>
 							</div>
-							<a href="<?= base_url('cursos/detalhes/gestao-riscos') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
+							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 								Ver Detalhes
 							</a>
 						</div>
@@ -253,7 +253,7 @@
 							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.9</span>
 						</div>
 						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/lideranca-estrategica') ?>">Liderança Estratégica e Gestão de Pessoas</a>
+							<a href="<?= base_url('cursos/detalhes/1') ?>">Liderança Estratégica e Gestão de Pessoas</a>
 						</h3>
 						<div class="edu-course-instructor">
 							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #8b5cf6;">
@@ -266,7 +266,7 @@
 								<span class="edu-course-installments">12x de R$ 24,90</span>
 								<span class="edu-course-cash-price">ou R$ 249,00 à vista</span>
 							</div>
-							<a href="<?= base_url('cursos/detalhes/lideranca-estrategica') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
+							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 								Ver Detalhes
 							</a>
 						</div>
@@ -293,7 +293,7 @@
 							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.7</span>
 						</div>
 						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/microsservicos-nuvem') ?>">Microsserviços e Sistemas Distribuídos</a>
+							<a href="<?= base_url('cursos/detalhes/1') ?>">Microsserviços e Sistemas Distribuídos</a>
 						</h3>
 						<div class="edu-course-instructor">
 							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #334155;">
@@ -306,7 +306,7 @@
 								<span class="edu-course-installments">12x de R$ 44,90</span>
 								<span class="edu-course-cash-price">ou R$ 449,00 à vista</span>
 							</div>
-							<a href="<?= base_url('cursos/detalhes/microsservicos-nuvem') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
+							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 								Ver Detalhes
 							</a>
 						</div>
@@ -333,7 +333,7 @@
 							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.9</span>
 						</div>
 						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/inteligencia-artificial-negocios') ?>">Inteligência Artificial Aplicada a Negócios</a>
+							<a href="<?= base_url('cursos/detalhes/1') ?>">Inteligência Artificial Aplicada a Negócios</a>
 						</h3>
 						<div class="edu-course-instructor">
 							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #06b6d4;">
@@ -346,7 +346,7 @@
 								<span class="edu-course-installments">12x de R$ 38,90</span>
 								<span class="edu-course-cash-price">ou R$ 389,00 à vista</span>
 							</div>
-							<a href="<?= base_url('cursos/detalhes/inteligencia-artificial-negocios') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
+							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 								Ver Detalhes
 							</a>
 						</div>

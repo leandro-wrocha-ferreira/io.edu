@@ -152,4 +152,4 @@ $route['aluno/aula/(:any)'] = 'student/dashboard/classroom/$1';
 
 // Public Catalog routes
 $route['cursos'] = 'courses/index';
-$route['cursos/detalhes/(:any)'] = 'courses/detail/$1';
+$route['cursos/detalhes/(:num)'] = 'courses/detail/$1';

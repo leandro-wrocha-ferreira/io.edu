@@ -3,7 +3,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 use app\domain\course\Course;
 use app\domain\course\repositories\CourseRepositoryInterface;
-use app\domain\course\value_objects\CourseSlug;
 use app\models\dtos\CourseDatabase;
 use app\models\mappers\CourseMapper;
 
@@ -42,29 +41,6 @@ class Course_model extends MY_Model implements CourseRepositoryInterface
 			->from($this->table)
 			->join('categories', 'categories.id = courses.category_id', 'left')
 			->where('courses.id', $id)
-			->where('courses.deleted_at IS NULL', null, false)
-			->get()
-			->row_array();
-
-		if ($row === null) {
-			return null;
-		}
-
-		return CourseMapper::to_entity(new CourseDatabase($row));
-	}
-
-	/**
-	 * Find a course by its slug.
-	 *
-	 * @param CourseSlug $slug
-	 * @return Course|null
-	 */
-	public function find_by_slug(CourseSlug $slug): ?Course
-	{
-		$row = $this->db->select('courses.*, categories.name as category_name')
-			->from($this->table)
-			->join('categories', 'categories.id = courses.category_id', 'left')
-			->where('courses.slug', (string) $slug)
 			->where('courses.deleted_at IS NULL', null, false)
 			->get()
 			->row_array();
@@ -140,7 +116,6 @@ class Course_model extends MY_Model implements CourseRepositoryInterface
 		if ($search !== '') {
 			$this->db->group_start()
 				->like('courses.title', $search)
-				->or_like('courses.slug', $search)
 				->or_like('categories.name', $search)
 				->group_end();
 		}
@@ -250,7 +225,6 @@ class Course_model extends MY_Model implements CourseRepositoryInterface
 		if ($search !== '') {
 			$this->db->group_start()
 				->like('courses.title', $search)
-				->or_like('courses.slug', $search)
 				->or_like('categories.name', $search)
 				->group_end();
 		}

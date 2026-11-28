@@ -55,7 +55,7 @@
 					</div>
 					<div>
 						<h2 class="edu-form-section-title">Identificação do Curso</h2>
-						<p class="edu-form-section-desc">Título, categoria, endereço URL amigável e imagem de apresentação.</p>
+						<p class="edu-form-section-desc">Título, categoria, status e imagem de apresentação.</p>
 					</div>
 				</div>
 
@@ -85,22 +85,6 @@
 								<?php endforeach; ?>
 							<?php endif; ?>
 						</select>
-					</div>
-
-					<div class="col-md-6 edu-form-field">
-						<label class="edu-form-label" for="course-slug">Slug na URL (Automático)</label>
-						<input type="text"
-						       class="form-control edu-form-control bg-edu-subtle text-muted"
-						       id="course-slug"
-						       name="slug"
-						       readonly
-						       tabindex="-1"
-						       data-course-id="<?= !empty($course) ? $course->get_id() : '' ?>"
-						       value="<?= html_escape(set_value('slug', !empty($course) ? (string)$course->get_slug() : '')) ?>"
-						       placeholder="[id]-titulo-do-curso">
-						<span class="edu-form-hint">
-							<?= !empty($course) ? 'Identificador único permanente na vitrine pública.' : 'Gerado automaticamente a partir do título. O ID do curso será prefixado ao salvar.' ?>
-						</span>
 					</div>
 
 					<div class="col-md-6 edu-form-field">
@@ -447,9 +431,9 @@
 							</div>
 
 							<div class="col-md-6 edu-form-field">
-								<label class="edu-form-label" for="cost-center-id">Centro de Custo Gerencial</label>
+								<label class="edu-form-label edu-label-required" for="cost-center-id">Centro de Custo Gerencial</label>
 								<select class="form-select edu-form-select" id="cost-center-id" name="cost_center_id">
-									<option value="">Nenhum centro de custo associado</option>
+									<option value="">Selecione um centro de custo...</option>
 									<?php if (!empty($cost_centers)): ?>
 										<?php foreach ($cost_centers as $cc_item): ?>
 											<option value="<?= $cc_item->get_id() ?>" <?= (string)$selected_cc_id === (string)$cc_item->get_id() ? 'selected' : '' ?>>
@@ -458,7 +442,7 @@
 										<?php endforeach; ?>
 									<?php endif; ?>
 								</select>
-								<span class="edu-form-hint">Opcional para agrupamento contábil e orçamentário.</span>
+								<span class="edu-form-hint">Obrigatório para agrupamento contábil, orçamentário e relatórios financeiros.</span>
 							</div>
 
 							<!-- Change Reason (Only in Edit mode) -->

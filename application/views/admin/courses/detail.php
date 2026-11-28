@@ -27,7 +27,7 @@
 					<?php endif; ?>
 				</div>
 				<p class="edu-page-header-desc mb-0">
-					<code>/<?= html_escape((string) $course->get_slug()) ?></code> — <?= html_escape($course->get_short_description() ?? 'Sem resumo cadastrado.') ?>
+					<?= html_escape($course->get_short_description() ?? 'Sem resumo cadastrado.') ?>
 				</p>
 			</div>
 
@@ -142,7 +142,7 @@
 							<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/conteudo') ?>" class="edu-btn edu-btn-outline w-100 justify-content-start">
 								<i class="bi bi-layers me-2"></i> Gerenciador de Conteúdo
 							</a>
-							<a href="<?= base_url('cursos/detalhes/' . $course->get_slug()) ?>" target="_blank" class="edu-btn edu-btn-ghost w-100 justify-content-start">
+							<a href="<?= base_url('cursos/detalhes/' . $course->get_id()) ?>" target="_blank" class="edu-btn edu-btn-ghost w-100 justify-content-start">
 								<i class="bi bi-box-arrow-up-right me-2"></i> Visualizar na Vitrine
 							</a>
 						</div>

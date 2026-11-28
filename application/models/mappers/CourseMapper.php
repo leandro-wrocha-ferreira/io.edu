@@ -4,7 +4,6 @@ namespace app\models\mappers;
 
 use app\domain\course\Course;
 use app\domain\course\value_objects\CourseAccessPeriod;
-use app\domain\course\value_objects\CourseSlug;
 use app\domain\course\value_objects\CourseStatus;
 use app\domain\course\value_objects\Workload;
 use app\models\dtos\CourseDatabase;
@@ -36,7 +35,6 @@ class CourseMapper
 		return Course::create(
 			$row->category_id,
 			$row->title,
-			new CourseSlug($row->slug),
 			new CourseStatus($row->status),
 			$access_period,
 			$workload,
@@ -90,7 +88,6 @@ class CourseMapper
 		return [
 			'category_id' => $course->get_category_id(),
 			'title' => $course->get_title(),
-			'slug' => (string) $course->get_slug(),
 			'short_description' => $course->get_short_description(),
 			'description' => $course->get_description(),
 			'image' => $course->get_image(),
@@ -120,7 +117,6 @@ class CourseMapper
 		return [
 			'category_id' => $course->get_category_id(),
 			'title' => $course->get_title(),
-			'slug' => (string) $course->get_slug(),
 			'short_description' => $course->get_short_description(),
 			'description' => $course->get_description(),
 			'image' => $course->get_image(),

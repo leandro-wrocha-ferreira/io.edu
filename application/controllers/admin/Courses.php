@@ -143,7 +143,6 @@ class Courses extends MY_Controller
 						' . ($course->get_image() ? '<img src="' . html_escape($course->get_display_image()) . '" alt="" class="rounded-1 border" style="width: 32px; height: 32px; object-fit: cover;">' : '<div class="rounded-1 bg-subtle border d-flex align-items-center justify-content-center text-muted" style="width: 32px; height: 32px;"><i class="bi bi-journal-text"></i></div>') . '
 						<div class="d-flex flex-column">
 							<a href="' . base_url('admin/cursos/' . $course->get_id()) . '" class="fw-semibold text-heading text-decoration-none">' . html_escape($course->get_title()) . '</a>
-							<span class="text-muted small">/' . html_escape((string) $course->get_slug()) . '</span>
 						</div>
 					</div>
 				',
@@ -220,7 +219,6 @@ class Courses extends MY_Controller
 
 		$this->form_validation->set_rules('title', 'Título do Curso', 'required|trim|min_length[3]|max_length[255]');
 		$this->form_validation->set_rules('category_id', 'Categoria', 'required|is_natural_no_zero');
-		$this->form_validation->set_rules('slug', 'Slug', 'trim|max_length[255]');
 		$this->form_validation->set_rules('status', 'Status', 'required|trim|in_list[draft,active,inactive,archived]');
 		$this->form_validation->set_rules('access_period_type', 'Tipo de Período de Acesso', 'required|trim|in_list[lifetime,limited_time]');
 
@@ -244,6 +242,9 @@ class Courses extends MY_Controller
 		if (!$is_free) {
 			$this->form_validation->set_rules('price', 'Preço do Produto', 'required|trim');
 			$this->form_validation->set_rules('billing_model', 'Modelo de Cobrança', 'required|trim|in_list[one_time,subscription]');
+			$this->form_validation->set_rules('payment_configuration_id', 'Perfil Financeiro (Gateway)', 'required|is_natural_no_zero');
+			$this->form_validation->set_rules('cost_center_id', 'Centro de Custo Gerencial', 'required|is_natural_no_zero');
+			$this->form_validation->set_rules('payment_methods[]', 'Métodos de Pagamento', 'required');
 			if ($this->input->post('billing_model') === 'subscription') {
 				$this->form_validation->set_rules('subscription_interval', 'Intervalo de Cobrança', 'required|trim|in_list[monthly,quarterly,semiannual,yearly]');
 			} else {
@@ -321,7 +322,6 @@ class Courses extends MY_Controller
 			$use_case->execute(
 				(int) $this->input->post('category_id'),
 				$this->input->post('title'),
-				$this->input->post('slug') ?: null,
 				$this->input->post('status'),
 				$this->input->post('access_period_type'),
 				$access_days,
@@ -406,7 +406,6 @@ class Courses extends MY_Controller
 
 		$this->form_validation->set_rules('title', 'Título do Curso', 'required|trim|min_length[3]|max_length[255]');
 		$this->form_validation->set_rules('category_id', 'Categoria', 'required|is_natural_no_zero');
-		$this->form_validation->set_rules('slug', 'Slug', 'trim|max_length[255]');
 		$this->form_validation->set_rules('status', 'Status', 'required|trim|in_list[draft,active,inactive,archived]');
 		$this->form_validation->set_rules('access_period_type', 'Tipo de Período de Acesso', 'required|trim|in_list[lifetime,limited_time]');
 
@@ -430,6 +429,9 @@ class Courses extends MY_Controller
 		if (!$is_free) {
 			$this->form_validation->set_rules('price', 'Preço do Produto', 'required|trim');
 			$this->form_validation->set_rules('billing_model', 'Modelo de Cobrança', 'required|trim|in_list[one_time,subscription]');
+			$this->form_validation->set_rules('payment_configuration_id', 'Perfil Financeiro (Gateway)', 'required|is_natural_no_zero');
+			$this->form_validation->set_rules('cost_center_id', 'Centro de Custo Gerencial', 'required|is_natural_no_zero');
+			$this->form_validation->set_rules('payment_methods[]', 'Métodos de Pagamento', 'required');
 			if ($this->input->post('billing_model') === 'subscription') {
 				$this->form_validation->set_rules('subscription_interval', 'Intervalo de Cobrança', 'required|trim|in_list[monthly,quarterly,semiannual,yearly]');
 			} else {
@@ -530,7 +532,6 @@ class Courses extends MY_Controller
 				$course->get_id(),
 				(int) $this->input->post('category_id'),
 				$this->input->post('title'),
-				$this->input->post('slug') ?: null,
 				$this->input->post('status'),
 				$this->input->post('access_period_type'),
 				$access_days,
