@@ -36,6 +36,9 @@ class MockUserRepository implements UserRepositoryInterface
 	{
 		foreach ($this->users as $user) {
 			if ($user->get_id() === $id) {
+				if (isset($this->user_roles[$id])) {
+					$user->set_roles($this->find_role_slugs_by_user_id($id));
+				}
 				return $user;
 			}
 		}
@@ -52,6 +55,10 @@ class MockUserRepository implements UserRepositoryInterface
 	{
 		foreach ($this->users as $user) {
 			if ($user->get_email()->equals($email)) {
+				$user_id = $user->get_id();
+				if ($user_id !== null && isset($this->user_roles[$user_id])) {
+					$user->set_roles($this->find_role_slugs_by_user_id($user_id));
+				}
 				return $user;
 			}
 		}
@@ -88,7 +95,8 @@ class MockUserRepository implements UserRepositoryInterface
 				$user->get_created_at(),
 				$user->get_updated_at(),
 				$user->get_deleted_at(),
-				$user->get_role()
+				$user->get_role(),
+				$user->get_roles()
 			);
 			$this->users[] = $persisted;
 			return $persisted;

@@ -28,6 +28,7 @@ class UserMapperTest extends TestCase
 			'password' => password_hash('secret123', PASSWORD_BCRYPT),
 			'is_active' => 1,
 			'role' => 'admin',
+			'roles' => ['admin', 'student'],
 			'created_at' => '2026-09-01 10:00:00',
 			'updated_at' => '2026-09-02 11:00:00',
 			'deleted_at' => null,
@@ -41,6 +42,8 @@ class UserMapperTest extends TestCase
 		$this->assertEquals('john@example.com', (string) $user->get_email());
 		$this->assertTrue($user->is_active());
 		$this->assertEquals('admin', $user->get_role());
+		$this->assertEquals(['admin', 'student'], $user->get_roles());
+		$this->assertTrue($user->has_multiple_roles());
 		$this->assertFalse($user->is_deleted());
 	}
 

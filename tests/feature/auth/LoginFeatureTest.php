@@ -202,4 +202,74 @@ class LoginFeatureTest extends FeatureTestCase
 		$response->assertSessionHas('user_id', $user_id);
 		$response->assertSessionHas('user_role', 'student');
 	}
+
+	/**
+	 * Test that a user without any assigned role is blocked at login.
+	 *
+	 * @return void
+	 */
+	public function test_user_without_role_is_blocked_on_login(): void
+	{
+		$email = 'norole_' . time() . '@ioedu.com.br';
+		$raw_password = 'PasswordNoRole123!';
+
+		$this->haveInDatabase('users', [
+			'name' => 'Usuário Sem Perfil',
+			'email' => $email,
+			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
+			'is_active' => 1,
+			'created_at' => date('Y-m-d H:i:s'),
+			'updated_at' => date('Y-m-d H:i:s'),
+		]);
+
+		$response = $this->withHeader('Referer', 'http://localhost:8080/entrar')->post('entrar', [
+			'email' => $email,
+			'password' => $raw_password,
+		]);
+
+		$response->assertRedirect('entrar');
+		$response->assertSessionMissing('logged_in');
+	}
+
+	/**
+	 * Test that a user with multiple roles is redirected to context selection.
+	 *
+	 * @return void
+	 */
+	public function test_multi_role_user_is_redirected_to_role_selection(): void
+	{
+		$email = 'multirole_' . time() . '@ioedu.com.br';
+		$raw_password = 'PasswordMulti123!';
+
+		$user_id = $this->haveInDatabase('users', [
+			'name' => 'Usuário Multi Perfil',
+			'email' => $email,
+			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
+			'is_active' => 1,
+			'created_at' => date('Y-m-d H:i:s'),
+			'updated_at' => date('Y-m-d H:i:s'),
+		]);
+
+		$admin_role_id = (int) $this->grabFromDatabase('roles', 'id', ['slug' => 'admin']);
+		$student_role_id = (int) $this->grabFromDatabase('roles', 'id', ['slug' => 'student']);
+
+		$this->haveInDatabase('user_roles', [
+			'user_id' => $user_id,
+			'role_id' => $admin_role_id,
+		]);
+		$this->haveInDatabase('user_roles', [
+			'user_id' => $user_id,
+			'role_id' => $student_role_id,
+		]);
+
+		$response = $this->post('entrar', [
+			'email' => $email,
+			'password' => $raw_password,
+		]);
+
+		$response->assertRedirect('entrar/selecionar-perfil');
+		$response->assertSessionMissing('logged_in');
+		$response->assertSessionHas('pending_role_selection', true);
+		$response->assertSessionHas('pending_user_id', $user_id);
+	}
 }

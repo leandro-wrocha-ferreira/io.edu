@@ -149,4 +149,27 @@ class UserTest extends \PHPUnit\Framework\TestCase
 		$user->set_role('student');
 		$this->assertEquals('student', $user->get_role());
 	}
+
+	/**
+	 * Test multi-role assignment, checking, and helpers.
+	 *
+	 * @return void
+	 */
+	public function test_user_multiple_roles(): void
+	{
+		$email = new Email('multirole@example.com');
+		$user = User::create('Multi Role', $email, '123', 10, true, null, null, null, null, ['admin', 'student']);
+
+		$this->assertEquals(['admin', 'student'], $user->get_roles());
+		$this->assertEquals('admin', $user->get_role());
+		$this->assertTrue($user->has_multiple_roles());
+		$this->assertTrue($user->has_role('admin'));
+		$this->assertTrue($user->has_role('student'));
+		$this->assertFalse($user->has_role('instructor'));
+
+		$user->set_roles(['student']);
+		$this->assertEquals(['student'], $user->get_roles());
+		$this->assertEquals('student', $user->get_role());
+		$this->assertFalse($user->has_multiple_roles());
+	}
 }
