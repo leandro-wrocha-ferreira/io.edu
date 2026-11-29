@@ -29,7 +29,8 @@ class UserMapper
 			$row->created_at,
 			$row->updated_at,
 			$row->deleted_at ?? null,
-			$row->role ?? null
+			$row->role ?? null,
+			$row->roles ?? []
 		);
 	}
 

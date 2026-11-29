@@ -295,6 +295,29 @@
 								<div class="fw-semibold small" style="color: var(--edu-text-heading);"><?= html_escape($user_name) ?></div>
 								<div class="small" style="color: var(--edu-text-muted);"><?= html_escape($user_role) ?></div>
 							</li>
+							<?php
+								$session_roles = (array) ($this->session->userdata('user_roles') ?? []);
+								$active_role_slug = (string) ($this->session->userdata('user_role') ?? '');
+							?>
+							<?php if (count($session_roles) > 1): ?>
+								<li><hr class="dropdown-divider"></li>
+								<li class="px-2 py-1">
+									<span class="small fw-semibold text-uppercase" style="color: var(--edu-text-muted); font-size: 0.6875rem;">Alternar Perfil</span>
+								</li>
+								<?php foreach ($session_roles as $role_option): ?>
+									<?php if (($role_option['slug'] ?? '') !== $active_role_slug): ?>
+										<li>
+											<?= form_open('entrar/trocar-perfil', ['class' => 'm-0']) ?>
+												<input type="hidden" name="role_slug" value="<?= html_escape($role_option['slug'] ?? '') ?>">
+												<button type="submit" class="dropdown-item w-100 text-start border-0 bg-transparent">
+													<i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+													<span><?= html_escape($role_option['name'] ?? $role_option['slug'] ?? '') ?></span>
+												</button>
+											<?= form_close() ?>
+										</li>
+									<?php endif; ?>
+								<?php endforeach; ?>
+							<?php endif; ?>
 							<li><hr class="dropdown-divider"></li>
 							<li>
 								<a class="dropdown-item" href="<?= base_url('aluno/painel') ?>">

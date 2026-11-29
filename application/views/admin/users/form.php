@@ -141,7 +141,7 @@
 						<div class="edu-selectable-card">
 							<div class="form-check mb-0">
 								<input class="form-check-input"
-								       type="radio"
+								       type="checkbox"
 								       name="role_ids[]"
 								       id="role_<?= $role->get_id() ?>"
 								       value="<?= $role->get_id() ?>"

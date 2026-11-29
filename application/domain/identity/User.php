@@ -78,6 +78,13 @@ final class User
 	private ?string $role = null;
 
 	/**
+	 * All assigned role slugs.
+	 *
+	 * @var array<string>
+	 */
+	private array $roles = [];
+
+	/**
 	 * Create a user domain entity.
 	 *
 	 * @param string $name User's name
@@ -89,6 +96,7 @@ final class User
 	 * @param DateTime|null $updated_at Update timestamp
 	 * @param DateTime|null $deleted_at Deletion timestamp
 	 * @param string|null $role Primary role slug
+	 * @param array<string> $roles All assigned role slugs
 	 * @return self
 	 */
 	public static function create(
@@ -100,7 +108,8 @@ final class User
 		?DateTime $created_at = null,
 		?DateTime $updated_at = null,
 		?DateTime $deleted_at = null,
-		?string $role = null
+		?string $role = null,
+		array $roles = []
 	): self
 	{
 		$user = new self();
@@ -112,7 +121,14 @@ final class User
 		$user->created_at = $created_at ?? new DateTime();
 		$user->updated_at = $updated_at ?? ($id === null ? new DateTime() : null);
 		$user->deleted_at = $deleted_at;
-		$user->role = $role;
+
+		$normalized_roles = array_values(array_unique(array_filter(array_map('strval', $roles))));
+		if (empty($normalized_roles) && $role !== null && $role !== '') {
+			$normalized_roles = [$role];
+		}
+
+		$user->roles = $normalized_roles;
+		$user->role = $role ?? ($normalized_roles[0] ?? null);
 
 		return $user;
 	}
@@ -136,6 +152,56 @@ final class User
 	public function set_role(?string $role): void
 	{
 		$this->role = $role;
+		if ($role !== null && $role !== '' && !in_array($role, $this->roles, true)) {
+			$this->roles[] = $role;
+		}
+	}
+
+	/**
+	 * Get all assigned role slugs.
+	 *
+	 * @return array<string>
+	 */
+	public function get_roles(): array
+	{
+		return $this->roles;
+	}
+
+	/**
+	 * Set all assigned role slugs.
+	 *
+	 * @param array<string> $roles
+	 * @return void
+	 */
+	public function set_roles(array $roles): void
+	{
+		$normalized_roles = array_values(array_unique(array_filter(array_map('strval', $roles))));
+		$this->roles = $normalized_roles;
+
+		if ($this->role === null || !in_array($this->role, $this->roles, true)) {
+			$this->role = $this->roles[0] ?? null;
+		}
+	}
+
+	/**
+	 * Check whether the user has more than one assigned role.
+	 *
+	 * @return bool
+	 */
+	public function has_multiple_roles(): bool
+	{
+		return count($this->roles) > 1;
+	}
+
+	/**
+	 * Check whether the user has a specific role slug assigned.
+	 *
+	 * @param string $role_slug Role slug
+	 * @return bool
+	 */
+	public function has_role(string $role_slug): bool
+	{
+		return in_array($role_slug, $this->roles, true);
 	}
 
 	/**

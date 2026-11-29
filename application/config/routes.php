@@ -55,6 +55,8 @@ $route['translate_uri_dashes'] = FALSE;
 
 // Auth routes
 $route['entrar'] = 'auth/login';
+$route['entrar/selecionar-perfil'] = 'auth/select_role';
+$route['entrar/trocar-perfil'] = 'auth/switch_role';
 $route['sair'] = 'auth/logout';
 
 // Admin routes

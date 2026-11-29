@@ -11,7 +11,7 @@ use app\domain\exceptions\ForbiddenException;
 /**
  * Use case for authenticating a user in the system.
  *
- * Validates credentials and checks for deactivated accounts.
+ * Validates credentials, account status, and ensures at least one role is assigned.
  */
 class AuthenticateUserUseCase
 {
@@ -34,8 +34,8 @@ class AuthenticateUserUseCase
 	 * @param string $email User email
 	 * @param string $password Plain text password
 	 * @return User Authenticated user
-	 * @throws UnauthorizedException When credentials are invalid
-	 * @throws ForbiddenException When account is deactivated
+	 * @throws UnauthorizedException When credentials are invalid or user has no roles
+	 * @throws ForbiddenException When account is deactivated or deleted
 	 */
 	public function execute(string $email, string $password): User
 	{
@@ -44,11 +44,15 @@ class AuthenticateUserUseCase
 			throw new UnauthorizedException("Invalid credentials");
 		}
 
-		if ($user->is_deleted()) {
+		if ($user->is_deleted() || !$user->is_active()) {
 			throw new ForbiddenException("Invalid credentials");
 		}
 
 		if (!$user->get_password()->verify($password)) {
+			throw new UnauthorizedException("Invalid credentials");
+		}
+
+		if (empty($user->get_roles())) {
 			throw new UnauthorizedException("Invalid credentials");
 		}
 

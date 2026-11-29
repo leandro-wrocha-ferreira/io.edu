@@ -38,10 +38,8 @@ class User_model extends MY_Model implements UserRepositoryInterface
 	 */
 	public function find_by_id(int $id): ?User
 	{
-		$row = $this->db->select('users.*, roles.slug as role')
+		$row = $this->db->select('users.*')
 			->from($this->table)
-			->join('user_roles', 'user_roles.user_id = users.id', 'left')
-			->join('roles', 'roles.id = user_roles.role_id', 'left')
 			->where('users.id', $id)
 			->get()
 			->row_array();
@@ -49,6 +47,10 @@ class User_model extends MY_Model implements UserRepositoryInterface
 		if ($row === null) {
 			return null;
 		}
+
+		$roles = $this->find_role_slugs_by_user_id((int) $row['id']);
+		$row['roles'] = $roles;
+		$row['role'] = $roles[0] ?? null;
 
 		return UserMapper::to_entity(new UserDatabase($row));
 	}
@@ -61,10 +63,8 @@ class User_model extends MY_Model implements UserRepositoryInterface
 	 */
 	public function find_by_email(Email $email): ?User
 	{
-		$row = $this->db->select('users.*, roles.slug as role')
+		$row = $this->db->select('users.*')
 			->from($this->table)
-			->join('user_roles', 'user_roles.user_id = users.id', 'left')
-			->join('roles', 'roles.id = user_roles.role_id', 'left')
 			->where('users.email', (string) $email)
 			->get()
 			->row_array();
@@ -72,6 +72,10 @@ class User_model extends MY_Model implements UserRepositoryInterface
 		if ($row === null) {
 			return null;
 		}
+
+		$roles = $this->find_role_slugs_by_user_id((int) $row['id']);
+		$row['roles'] = $roles;
+		$row['role'] = $roles[0] ?? null;
 
 		return UserMapper::to_entity(new UserDatabase($row));
 	}
