@@ -40,11 +40,12 @@
 <!-- Operational Form Container -->
 <form method="post" action="<?= $user ? base_url('admin/usuarios/editar/' . $user->get_id()) : base_url('admin/usuarios/novo') ?>">
 	<div class="edu-form-card animate-fade-up animate-delay-1">
-
 		<!-- Seção 1: Dados Pessoais e Identificação -->
 		<div class="edu-form-section">
 			<div class="edu-form-section-header">
-				<i class="bi bi-person-badge" aria-hidden="true"></i>
+				<div class="edu-form-section-icon">
+					<i class="bi bi-person-badge" aria-hidden="true"></i>
+				</div>
 				<div>
 					<h2 class="edu-form-section-title">Dados de Identificação</h2>
 					<p class="edu-form-section-desc">Informações básicas da conta e comunicação.</p>
@@ -55,7 +56,7 @@
 				<div class="col-md-6 edu-form-field">
 					<label for="name" class="edu-form-label">Nome Completo <span class="text-danger" aria-hidden="true">*</span></label>
 					<input type="text"
-					       class="form-control <?= form_error('name') ? 'is-invalid' : '' ?>"
+					       class="form-control edu-form-control <?= form_error('name') ? 'is-invalid' : '' ?>"
 					       id="name"
 					       name="name"
 					       value="<?= html_escape($user ? $user->get_name() : set_value('name')) ?>"
@@ -72,7 +73,7 @@
 				<div class="col-md-6 edu-form-field">
 					<label for="email" class="edu-form-label">Endereço de E-mail <span class="text-danger" aria-hidden="true">*</span></label>
 					<input type="email"
-					       class="form-control <?= form_error('email') ? 'is-invalid' : '' ?>"
+					       class="form-control edu-form-control <?= form_error('email') ? 'is-invalid' : '' ?>"
 					       id="email"
 					       name="email"
 					       value="<?= html_escape($user ? (string) $user->get_email() : set_value('email')) ?>"
@@ -93,7 +94,7 @@
 					<div class="col-md-6 edu-form-field">
 						<label for="password" class="edu-form-label">Senha Inicial <span class="text-danger" aria-hidden="true">*</span></label>
 						<input type="password"
-						       class="form-control <?= form_error('password') ? 'is-invalid' : '' ?>"
+						       class="form-control edu-form-control <?= form_error('password') ? 'is-invalid' : '' ?>"
 						       id="password"
 						       name="password"
 						       autocomplete="new-password"
@@ -125,7 +126,9 @@
 		<!-- Seção 2: Perfil de Acesso e Permissões -->
 		<div class="edu-form-section">
 			<div class="edu-form-section-header">
-				<i class="bi bi-shield-check" aria-hidden="true"></i>
+				<div class="edu-form-section-icon">
+					<i class="bi bi-shield-check" aria-hidden="true"></i>
+				</div>
 				<div>
 					<h2 class="edu-form-section-title">Perfil de Acesso</h2>
 					<p class="edu-form-section-desc">Selecione o nível de privilégio e escopo deste usuário.</p>
@@ -135,15 +138,15 @@
 			<div class="row g-3">
 				<?php foreach ($roles as $role): ?>
 					<div class="col-md-4">
-						<div class="p-3 rounded-3 border h-100" style="background-color: var(--edu-bg-subtle);">
-							<div class="form-check">
+						<div class="edu-selectable-card">
+							<div class="form-check mb-0">
 								<input class="form-check-input"
 								       type="radio"
 								       name="role_ids[]"
 								       id="role_<?= $role->get_id() ?>"
 								       value="<?= $role->get_id() ?>"
 								       <?= (!empty($user_role_ids) && in_array($role->get_id(), $user_role_ids)) ? 'checked' : '' ?>>
-								<label class="form-check-label fw-bold text-heading" for="role_<?= $role->get_id() ?>">
+								<label class="form-check-label fw-bold" style="color: var(--edu-text-heading);" for="role_<?= $role->get_id() ?>">
 									<?= html_escape($role->get_name()) ?>
 								</label>
 							</div>

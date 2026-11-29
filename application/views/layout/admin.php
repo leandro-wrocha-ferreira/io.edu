@@ -37,8 +37,8 @@
 
 	<!-- Page-Specific Styles -->
 	<?php if (!empty($page_css)): ?>
-		<?php foreach ((array)$page_css as $css): ?>
-			<link rel="stylesheet" href="<?= base_url('public/assets/css/pages/' . $css) ?>">
+		<?php foreach ((array) $page_css as $css_file): ?>
+			<link rel="stylesheet" href="<?= base_url('public/assets/css/pages/' . $css_file) ?>">
 		<?php endforeach; ?>
 	<?php endif; ?>
 </head>
@@ -46,7 +46,7 @@
 	<!-- Accessibility: Skip Link -->
 	<a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-	<div class="admin-wrapper">
+	<div class="admin-wrapper" id="admin-wrapper">
 		<!-- Sidebar Backdrop (Mobile) -->
 		<div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
@@ -59,132 +59,153 @@
 			</div>
 
 			<div class="sidebar-menu">
-				<?php 
+				<?php
 					$seg1 = $this->uri->segment(1);
 					$seg2 = $this->uri->segment(2);
 					$seg3 = $this->uri->segment(3);
+					$user_name = $this->session->userdata('user_name') ?? 'Administrador';
+					$user_role = ucfirst(str_replace('-', ' ', $this->session->userdata('user_role') ?? 'Administrador'));
+					$user_initial = strtoupper(substr($user_name, 0, 1));
 				?>
 				<ul class="nav flex-column" role="menubar">
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= ($seg1 == 'admin' && $seg2 == 'painel') ? 'active' : '' ?>"
+						<a class="nav-link <?= ($seg1 === 'admin' && $seg2 === 'painel') ? 'active' : '' ?>"
 						   href="<?= base_url('admin/painel') ?>"
 						   role="menuitem"
-						   <?= ($seg1 == 'admin' && $seg2 == 'painel') ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-grid-1x2" aria-hidden="true"></i> Dashboard
+						   title="Dashboard"
+						   <?= ($seg1 === 'admin' && $seg2 === 'painel') ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-grid-1x2" aria-hidden="true"></i>
+							<span class="nav-link-label">Dashboard</span>
 						</a>
 					</li>
 
 					<li class="nav-item nav-section" role="none">
-						<span class="nav-section-title">Gestão</span>
+						<span class="nav-section-title">Gestão Acadêmica</span>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'usuarios' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'usuarios' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/usuarios') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'usuarios' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-people" aria-hidden="true"></i> Usuários
+						   title="Usuários"
+						   <?= $seg2 === 'usuarios' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-people" aria-hidden="true"></i>
+							<span class="nav-link-label">Usuários</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'cursos' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'cursos' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/cursos') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'cursos' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-journal-bookmark" aria-hidden="true"></i> Cursos
+						   title="Cursos"
+						   <?= $seg2 === 'cursos' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+							<span class="nav-link-label">Cursos</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'categorias' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'categorias' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/categorias') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'categorias' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-tags" aria-hidden="true"></i> Categorias
+						   title="Categorias"
+						   <?= $seg2 === 'categorias' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-tags" aria-hidden="true"></i>
+							<span class="nav-link-label">Categorias</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'turmas' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'turmas' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/turmas') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'turmas' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-collection" aria-hidden="true"></i> Turmas
+						   title="Turmas"
+						   <?= $seg2 === 'turmas' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-collection" aria-hidden="true"></i>
+							<span class="nav-link-label">Turmas</span>
 						</a>
 					</li>
-
-					<li class="nav-item nav-section" role="none">
-						<span class="nav-section-title">Avaliações</span>
-					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'avaliacoes' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'avaliacoes' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/avaliacoes') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'avaliacoes' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-patch-check" aria-hidden="true"></i> Avaliações
+						   title="Avaliações"
+						   <?= $seg2 === 'avaliacoes' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-patch-check" aria-hidden="true"></i>
+							<span class="nav-link-label">Avaliações</span>
 						</a>
 					</li>
 
 					<li class="nav-item nav-section" role="none">
-						<span class="nav-section-title">Relatórios</span>
+						<span class="nav-section-title">Controladoria & Financeiro</span>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= ($seg2 == 'relatorios' && $seg3 == 'academicos') ? 'active' : '' ?>"
+						<a class="nav-link <?= ($seg2 === 'relatorios' && $seg3 === 'academicos') ? 'active' : '' ?>"
 						   href="<?= base_url('admin/relatorios/academicos') ?>"
 						   role="menuitem"
-						   <?= ($seg2 == 'relatorios' && $seg3 == 'academicos') ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-graph-up" aria-hidden="true"></i> Acadêmicos
+						   title="Relatórios Acadêmicos"
+						   <?= ($seg2 === 'relatorios' && $seg3 === 'academicos') ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-graph-up" aria-hidden="true"></i>
+							<span class="nav-link-label">Relatórios Acadêmicos</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= ($seg2 == 'relatorios' && $seg3 == 'financeiros') ? 'active' : '' ?>"
+						<a class="nav-link <?= ($seg2 === 'relatorios' && $seg3 === 'financeiros') ? 'active' : '' ?>"
 						   href="<?= base_url('admin/relatorios/financeiros') ?>"
 						   role="menuitem"
-						   <?= ($seg2 == 'relatorios' && $seg3 == 'financeiros') ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-currency-dollar" aria-hidden="true"></i> Financeiros
+						   title="Relatórios Financeiros"
+						   <?= ($seg2 === 'relatorios' && $seg3 === 'financeiros') ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-currency-dollar" aria-hidden="true"></i>
+							<span class="nav-link-label">Relatórios Financeiros</span>
 						</a>
 					</li>
-
-					<li class="nav-item nav-section" role="none">
-						<span class="nav-section-title">Financeiro & Configuração</span>
-					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'centros-de-custo' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'centros-de-custo' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/centros-de-custo') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'centros-de-custo' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-diagram-3" aria-hidden="true"></i> Centros de Custo
+						   title="Centros de Custo"
+						   <?= $seg2 === 'centros-de-custo' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-diagram-3" aria-hidden="true"></i>
+							<span class="nav-link-label">Centros de Custo</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'configuracoes-pagamento' ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg2 === 'configuracoes-pagamento' ? 'active' : '' ?>"
 						   href="<?= base_url('admin/configuracoes-pagamento') ?>"
 						   role="menuitem"
-						   <?= $seg2 == 'configuracoes-pagamento' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-credit-card-2-front" aria-hidden="true"></i> Provedores de Pagamento
-						</a>
-					</li>
-					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg2 == 'perfis' ? 'active' : '' ?>"
-						   href="<?= base_url('admin/perfis') ?>"
-						   role="menuitem"
-						   <?= $seg2 == 'perfis' ? 'aria-current="page"' : '' ?>>
-							<i class="bi bi-shield-check" aria-hidden="true"></i> Perfis e Permissões
+						   title="Provedores de Pagamento"
+						   <?= $seg2 === 'configuracoes-pagamento' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-credit-card-2-front" aria-hidden="true"></i>
+							<span class="nav-link-label">Provedores de Pagamento</span>
 						</a>
 					</li>
 
 					<li class="nav-item nav-section" role="none">
-						<span class="nav-section-title">Externo</span>
+						<span class="nav-section-title">Governança & Externo</span>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= $seg1 == 'cursos' ? 'active' : '' ?>"
-						   href="<?= base_url('cursos') ?>"
-						   role="menuitem">
-							<i class="bi bi-shop" aria-hidden="true"></i> Catálogo Público
+						<a class="nav-link <?= $seg2 === 'perfis' ? 'active' : '' ?>"
+						   href="<?= base_url('admin/perfis') ?>"
+						   role="menuitem"
+						   title="Perfis e Permissões"
+						   <?= $seg2 === 'perfis' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-shield-check" aria-hidden="true"></i>
+							<span class="nav-link-label">Perfis e Permissões</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
-						<a class="nav-link <?= ($seg2 == 'painel' && $seg1 == 'aluno') ? 'active' : '' ?>"
+						<a class="nav-link <?= $seg1 === 'cursos' ? 'active' : '' ?>"
+						   href="<?= base_url('cursos') ?>"
+						   role="menuitem"
+						   title="Catálogo Público">
+							<i class="bi bi-shop" aria-hidden="true"></i>
+							<span class="nav-link-label">Catálogo Público</span>
+						</a>
+					</li>
+					<li class="nav-item" role="none">
+						<a class="nav-link <?= ($seg2 === 'painel' && $seg1 === 'aluno') ? 'active' : '' ?>"
 						   href="<?= base_url('aluno/painel') ?>"
-						   role="menuitem">
-							<i class="bi bi-mortarboard" aria-hidden="true"></i> Visão do Aluno
+						   role="menuitem"
+						   title="Visão do Aluno">
+							<i class="bi bi-mortarboard" aria-hidden="true"></i>
+							<span class="nav-link-label">Visão do Aluno</span>
 						</a>
 					</li>
 				</ul>
@@ -193,11 +214,11 @@
 			<div class="sidebar-footer">
 				<div class="user-info">
 					<div class="avatar" aria-hidden="true">
-						<?= strtoupper(substr($this->session->userdata('user_name') ?? 'U', 0, 1)) ?>
+						<?= html_escape($user_initial) ?>
 					</div>
 					<div class="details">
-						<span class="name"><?= html_escape($this->session->userdata('user_name') ?? 'Administrador') ?></span>
-						<span class="role"><?= html_escape(ucfirst(str_replace('-', ' ', $this->session->userdata('user_role') ?? 'Administrador'))) ?></span>
+						<span class="name"><?= html_escape($user_name) ?></span>
+						<span class="role"><?= html_escape($user_role) ?></span>
 					</div>
 				</div>
 				<a href="<?= base_url('sair') ?>" class="logout-btn" title="Sair da conta" aria-label="Sair da conta">
@@ -210,7 +231,7 @@
 		<main class="admin-main" id="main-content">
 			<!-- Topbar -->
 			<header class="admin-header" role="banner">
-				<div class="d-flex align-items-center gap-3 flex-1">
+				<div class="d-flex align-items-center gap-3 flex-1 min-w-0">
 					<button class="btn btn-link btn-toggle-sidebar d-md-none p-0"
 					        id="btn-toggle-sidebar"
 					        aria-label="Abrir menu de navegação"
@@ -219,18 +240,74 @@
 					        style="color: var(--edu-text-muted);">
 						<i class="bi bi-list fs-4" aria-hidden="true"></i>
 					</button>
+					<button class="btn-collapse-sidebar d-none d-md-inline-flex"
+					        type="button"
+					        id="btn-collapse-sidebar"
+					        aria-label="Recolher ou expandir menu lateral"
+					        aria-expanded="true"
+					        aria-controls="admin-sidebar"
+					        title="Recolher menu">
+						<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+					</button>
 					<nav class="header-breadcrumb d-none d-sm-flex align-items-center gap-2" aria-label="Localização atual">
-						<i class="bi bi-house-door text-muted" aria-hidden="true"></i>
-						<span class="text-muted">Administração</span>
-						<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;" aria-hidden="true"></i>
-						<span class="fw-medium text-body"><?= html_escape($title ?? 'Painel') ?></span>
+						<a href="<?= base_url('admin/painel') ?>" class="text-decoration-none d-inline-flex align-items-center gap-1" style="color: var(--edu-text-muted);">
+							<i class="bi bi-house-door" aria-hidden="true"></i>
+							<span>Administração</span>
+						</a>
+						<i class="bi bi-chevron-right" style="font-size: 0.7rem; color: var(--edu-text-muted);" aria-hidden="true"></i>
+						<span class="fw-medium text-truncate" style="color: var(--edu-text-heading);"><?= html_escape($title ?? 'Painel') ?></span>
 					</nav>
 				</div>
+
 				<div class="header-actions">
+					<a href="<?= base_url('cursos') ?>"
+					   class="admin-topbar-icon-btn"
+					   target="_blank"
+					   rel="noopener"
+					   title="Abrir Catálogo Público"
+					   aria-label="Abrir Catálogo Público">
+						<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+					</a>
+
 					<!-- Theme Toggler -->
 					<button class="btn btn-link p-0" id="theme-toggle" aria-label="Alternar entre tema claro e escuro" title="Alternar Tema">
 						<i class="bi bi-moon-stars fs-5" aria-hidden="true"></i>
 					</button>
+
+					<span class="admin-topbar-divider d-none d-sm-inline-block" aria-hidden="true"></span>
+
+					<!-- User Context Dropdown -->
+					<div class="dropdown">
+						<button class="btn admin-topbar-user-btn dropdown-toggle"
+						        type="button"
+						        id="topbar-user-menu"
+						        data-bs-toggle="dropdown"
+						        aria-expanded="false"
+						        aria-label="Menu do usuário">
+							<span class="admin-topbar-avatar" aria-hidden="true"><?= html_escape($user_initial) ?></span>
+							<span class="admin-topbar-user-meta d-none d-md-flex">
+								<span class="admin-topbar-user-name"><?= html_escape($user_name) ?></span>
+								<span class="admin-topbar-user-role"><?= html_escape($user_role) ?></span>
+							</span>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end admin-topbar-dropdown" aria-labelledby="topbar-user-menu">
+							<li class="px-2 py-1">
+								<div class="fw-semibold small" style="color: var(--edu-text-heading);"><?= html_escape($user_name) ?></div>
+								<div class="small" style="color: var(--edu-text-muted);"><?= html_escape($user_role) ?></div>
+							</li>
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<a class="dropdown-item" href="<?= base_url('aluno/painel') ?>">
+									<i class="bi bi-mortarboard" aria-hidden="true"></i> Visão do Aluno
+								</a>
+							</li>
+							<li>
+								<a class="dropdown-item text-danger" href="<?= base_url('sair') ?>">
+									<i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair da conta
+								</a>
+							</li>
+						</ul>
+					</div>
 				</div>
 			</header>
 
@@ -253,8 +330,8 @@
 
 	<!-- Page-Specific Scripts -->
 	<?php if (!empty($page_js)): ?>
-		<?php foreach ((array)$page_js as $js): ?>
-			<script src="<?= base_url('public/assets/js/pages/' . $js . '?v=' . (file_exists(FCPATH . 'public/assets/js/pages/' . $js) ? filemtime(FCPATH . 'public/assets/js/pages/' . $js) : '1')) ?>"></script>
+		<?php foreach ((array) $page_js as $js_file): ?>
+			<script src="<?= base_url('public/assets/js/pages/' . $js_file . '?v=' . (file_exists(FCPATH . 'public/assets/js/pages/' . $js_file) ? filemtime(FCPATH . 'public/assets/js/pages/' . $js_file) : '1')) ?>"></script>
 		<?php endforeach; ?>
 	<?php endif; ?>
 </body>

@@ -15,14 +15,14 @@ if (!empty($metrics['total_duration_seconds'])) {
 	<!-- Context Header -->
 	<header class="page-header animate-fade-up">
 		<div class="page-header-info">
-			<nav class="page-header-breadcrumb d-flex align-items-center gap-2 mb-2" aria-label="Localização">
-				<a href="<?= base_url('admin/painel') ?>" class="text-muted text-decoration-none">Painel</a>
+			<nav class="page-header-breadcrumb" aria-label="Localização">
+				<a href="<?= base_url('admin/painel') ?>">Painel</a>
 				<span class="sep" aria-hidden="true">/</span>
-				<a href="<?= base_url('admin/cursos') ?>" class="text-muted text-decoration-none">Cursos</a>
+				<a href="<?= base_url('admin/cursos') ?>">Cursos</a>
 				<span class="sep" aria-hidden="true">/</span>
-				<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/editar') ?>" class="text-muted text-decoration-none"><?= html_escape($course->get_title()) ?></a>
+				<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/editar') ?>"><?= html_escape($course->get_title()) ?></a>
 				<span class="sep" aria-hidden="true">/</span>
-				<span class="fw-medium text-body" aria-current="page">Conteúdo Curricular</span>
+				<span class="active" aria-current="page">Conteúdo Curricular</span>
 			</nav>
 
 			<div class="d-flex align-items-center gap-2 mb-1">
@@ -55,35 +55,35 @@ if (!empty($metrics['total_duration_seconds'])) {
 	<!-- Curriculum Summary Metrics Bar -->
 	<div class="row g-3 mb-4 animate-fade-up animate-delay-1">
 		<div class="col-md-4">
-			<div class="edu-card p-3 d-flex align-items-center gap-3">
-				<div class="edu-stat-icon bg-primary-subtle text-primary p-3 rounded-3">
-					<i class="bi bi-folder2 fs-4"></i>
+			<div class="dashboard-stat-card">
+				<div class="stat-icon-wrap stat-icon-primary">
+					<i class="bi bi-folder2" aria-hidden="true"></i>
 				</div>
-				<div>
-					<span class="text-muted small d-block">Módulos Cadastrados</span>
-					<strong class="fs-5 text-body"><?= (int) $metrics['total_modules'] ?></strong>
-				</div>
-			</div>
-		</div>
-		<div class="col-md-4">
-			<div class="edu-card p-3 d-flex align-items-center gap-3">
-				<div class="edu-stat-icon bg-success-subtle text-success p-3 rounded-3">
-					<i class="bi bi-play-circle fs-4"></i>
-				</div>
-				<div>
-					<span class="text-muted small d-block">Aulas Estruturadas</span>
-					<strong class="fs-5 text-body"><?= (int) $metrics['total_lessons'] ?></strong>
+				<div class="stat-body">
+					<div class="stat-label">Módulos Cadastrados</div>
+					<div class="stat-value"><?= (int) $metrics['total_modules'] ?></div>
 				</div>
 			</div>
 		</div>
 		<div class="col-md-4">
-			<div class="edu-card p-3 d-flex align-items-center gap-3">
-				<div class="edu-stat-icon bg-info-subtle text-info p-3 rounded-3">
-					<i class="bi bi-clock-history fs-4"></i>
+			<div class="dashboard-stat-card">
+				<div class="stat-icon-wrap stat-icon-success">
+					<i class="bi bi-play-circle" aria-hidden="true"></i>
 				</div>
-				<div>
-					<span class="text-muted small d-block">Duração Total Estimada</span>
-					<strong class="fs-5 text-body"><?= html_escape($formatted_duration) ?></strong>
+				<div class="stat-body">
+					<div class="stat-label">Aulas Estruturadas</div>
+					<div class="stat-value"><?= (int) $metrics['total_lessons'] ?></div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4">
+			<div class="dashboard-stat-card">
+				<div class="stat-icon-wrap stat-icon-accent">
+					<i class="bi bi-clock-history" aria-hidden="true"></i>
+				</div>
+				<div class="stat-body">
+					<div class="stat-label">Duração Total Estimada</div>
+					<div class="stat-value"><?= html_escape($formatted_duration) ?></div>
 				</div>
 			</div>
 		</div>
@@ -94,8 +94,8 @@ if (!empty($metrics['total_duration_seconds'])) {
 		<?php if (empty($modules)): ?>
 			<div class="edu-card p-5 text-center">
 				<div class="py-4">
-					<i class="bi bi-layers text-muted fs-1 mb-3 d-block"></i>
-					<h2 class="h5 fw-semibold text-body">Nenhum módulo criado ainda</h2>
+					<i class="bi bi-layers text-muted fs-1 mb-3 d-block" aria-hidden="true"></i>
+					<h2 class="h5 fw-semibold" style="color: var(--edu-text-heading);">Nenhum módulo criado ainda</h2>
 					<p class="text-muted small mx-auto mb-4" style="max-width: 480px;">
 						Estruture a ementa deste curso criando módulos temáticos para agrupar as aulas em vídeo, textos teóricos e exercícios práticos.
 					</p>
@@ -108,24 +108,24 @@ if (!empty($metrics['total_duration_seconds'])) {
 			<div class="d-flex flex-column gap-3" id="modules-sortable-list">
 				<?php foreach ($modules as $module_index => $module): ?>
 					<?php
-					$lessons = $module->get_lessons();
-					$module_duration_sec = $module->get_total_duration_in_seconds();
-					$mod_hours = (int) floor($module_duration_sec / 3600);
-					$mod_mins = (int) floor(($module_duration_sec % 3600) / 60);
-					$mod_duration_str = $mod_hours > 0 ? ($mod_mins > 0 ? "{$mod_hours}h {$mod_mins}min" : "{$mod_hours}h") : "{$mod_mins}min";
+						$lessons = $module->get_lessons();
+						$module_duration_sec = $module->get_total_duration_in_seconds();
+						$mod_hours = (int) floor($module_duration_sec / 3600);
+						$mod_mins = (int) floor(($module_duration_sec % 3600) / 60);
+						$mod_duration_str = $mod_hours > 0 ? ($mod_mins > 0 ? "{$mod_hours}h {$mod_mins}min" : "{$mod_hours}h") : "{$mod_mins}min";
 					?>
-					<div class="edu-card edu-module-card border" data-module-id="<?= $module->get_id() ?>">
+					<div class="edu-card edu-module-card" data-module-id="<?= $module->get_id() ?>">
 						<!-- Module Header -->
-						<div class="p-3 d-flex align-items-center justify-content-between border-bottom bg-body-tertiary rounded-top">
+						<div class="p-3 d-flex flex-wrap align-items-center justify-content-between gap-2 edu-curriculum-module-header rounded-top">
 							<div class="d-flex align-items-center gap-3 min-w-0">
 								<span class="edu-module-handle edu-reorder-handle text-muted cursor-grab" title="Arraste para reordenar módulo" aria-label="Reordenar módulo">
-									<i class="bi bi-grip-vertical fs-5"></i>
+									<i class="bi bi-grip-vertical fs-5" aria-hidden="true"></i>
 								</span>
-								<span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold">
+								<span class="edu-badge edu-badge-primary">
 									MÓDULO <?= $module_index + 1 ?>
 								</span>
 								<div class="min-w-0">
-									<h2 class="h6 mb-0 text-body fw-bold text-truncate"><?= html_escape($module->get_title()) ?></h2>
+									<h2 class="h6 mb-0 fw-bold text-truncate" style="color: var(--edu-text-heading);"><?= html_escape($module->get_title()) ?></h2>
 									<?php if ($module->get_description()): ?>
 										<small class="text-muted d-block text-truncate"><?= html_escape($module->get_description()) ?></small>
 									<?php endif; ?>
@@ -134,19 +134,19 @@ if (!empty($metrics['total_duration_seconds'])) {
 
 							<div class="d-flex align-items-center gap-3">
 								<span class="text-muted small">
-									<i class="bi bi-clock me-1"></i><?= html_escape($mod_duration_str) ?> · <?= count($lessons) ?> <?= count($lessons) === 1 ? 'aula' : 'aulas' ?>
+									<i class="bi bi-clock me-1" aria-hidden="true"></i><?= html_escape($mod_duration_str) ?> · <?= count($lessons) ?> <?= count($lessons) === 1 ? 'aula' : 'aulas' ?>
 								</span>
 								<?php if ($module->is_published()): ?>
-									<span class="edu-badge edu-badge-success" style="font-size: 0.75rem;">Publicado</span>
+									<span class="edu-badge edu-badge-success edu-badge-dot">Publicado</span>
 								<?php else: ?>
-									<span class="edu-badge edu-badge-warning" style="font-size: 0.75rem;">Rascunho</span>
+									<span class="edu-badge edu-badge-warning edu-badge-dot">Rascunho</span>
 								<?php endif; ?>
 
 								<div class="d-flex align-items-center gap-1">
 									<button type="button" class="edu-btn edu-btn-outline edu-btn-sm" title="Adicionar Aula" aria-label="Adicionar aula ao módulo" onclick="window.CurriculumApp && window.CurriculumApp.openNewLessonModal(<?= $module->get_id() ?>)">
 										<i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Nova Aula
 									</button>
-									<button type="button" class="edu-btn edu-btn-ghost edu-btn-sm" title="Editar Módulo" aria-label="Editar módulo" onclick="window.CurriculumApp && window.CurriculumApp.openEditModuleModal(<?= $module->get_id() ?>, '<?= html_escape(addslashes($module->get_title())) ?>', '<?= html_escape(addslashes((string)$module->get_description())) ?>', '<?= $module->get_status() ?>')">
+									<button type="button" class="edu-btn edu-btn-ghost edu-btn-sm" title="Editar Módulo" aria-label="Editar módulo" onclick="window.CurriculumApp && window.CurriculumApp.openEditModuleModal(<?= $module->get_id() ?>, '<?= html_escape(addslashes($module->get_title())) ?>', '<?= html_escape(addslashes((string) $module->get_description())) ?>', '<?= $module->get_status() ?>')">
 										<i class="bi bi-pencil" aria-hidden="true"></i>
 									</button>
 									<button type="button" class="edu-btn edu-btn-ghost text-danger edu-btn-sm" title="Excluir Módulo" aria-label="Excluir módulo" onclick="window.CurriculumApp && window.CurriculumApp.confirmDeleteModule(<?= $module->get_id() ?>, '<?= html_escape(addslashes($module->get_title())) ?>')">
@@ -157,9 +157,9 @@ if (!empty($metrics['total_duration_seconds'])) {
 						</div>
 
 						<!-- Module Lessons Container -->
-						<div class="p-3 bg-body">
+						<div class="p-3 edu-curriculum-module-body">
 							<?php if (empty($lessons)): ?>
-								<div class="py-3 px-4 text-center border rounded-3 bg-body-tertiary">
+								<div class="py-3 px-4 text-center rounded-3" style="background-color: var(--edu-bg-subtle); border: 1px dashed var(--edu-border-strong);">
 									<p class="text-muted small mb-2">Nenhuma aula adicionada neste módulo.</p>
 									<button type="button" class="edu-btn edu-btn-outline edu-btn-sm" onclick="window.CurriculumApp && window.CurriculumApp.openNewLessonModal(<?= $module->get_id() ?>)">
 										<i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Adicionar Primeira Aula
@@ -168,21 +168,19 @@ if (!empty($metrics['total_duration_seconds'])) {
 							<?php else: ?>
 								<div class="d-flex flex-column gap-2 lessons-sortable-list" data-module-id="<?= $module->get_id() ?>">
 									<?php foreach ($lessons as $lesson_index => $lesson): ?>
-										<?php
-										$lesson_blocks = $lesson->get_blocks();
-										?>
-										<div class="p-2 border rounded-2 d-flex align-items-center justify-content-between bg-body-tertiary edu-lesson-item" data-lesson-id="<?= $lesson->get_id() ?>">
+										<?php $lesson_blocks = $lesson->get_blocks(); ?>
+										<div class="p-2 px-3 rounded-2 d-flex flex-wrap align-items-center justify-content-between gap-2 edu-lesson-item" style="background-color: var(--edu-bg-subtle); border: 1px solid var(--edu-border);" data-lesson-id="<?= $lesson->get_id() ?>">
 											<div class="d-flex align-items-center gap-3 min-w-0">
 												<span class="edu-lesson-handle edu-reorder-handle text-muted cursor-grab" title="Arraste para reordenar aula" aria-label="Reordenar aula">
-													<i class="bi bi-grip-vertical"></i>
+													<i class="bi bi-grip-vertical" aria-hidden="true"></i>
 												</span>
 												<div class="edu-lesson-icon text-primary" aria-hidden="true">
 													<i class="bi bi-play-btn-fill fs-5"></i>
 												</div>
 												<div class="min-w-0">
 													<div class="d-flex align-items-center gap-2">
-														<span class="badge bg-body-secondary text-body-secondary border edu-lesson-index" style="font-size: 0.72rem; min-width: 22px; text-align: center;"><?= $lesson_index + 1 ?></span>
-														<span class="text-body fw-medium text-truncate edu-lesson-title-text"><?= html_escape($lesson->get_title()) ?></span>
+														<span class="edu-badge edu-badge-neutral edu-lesson-index"><?= $lesson_index + 1 ?></span>
+														<span class="fw-medium text-truncate edu-lesson-title-text" style="color: var(--edu-text-heading);"><?= html_escape($lesson->get_title()) ?></span>
 													</div>
 													<span class="text-muted small">
 														<?= count($lesson_blocks) ?> <?= count($lesson_blocks) === 1 ? 'bloco de conteúdo' : 'blocos de conteúdo' ?>
@@ -192,9 +190,9 @@ if (!empty($metrics['total_duration_seconds'])) {
 
 											<div class="d-flex align-items-center gap-2">
 												<?php if ($lesson->is_published()): ?>
-													<span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.7rem;">Publicada</span>
+													<span class="edu-badge edu-badge-success">Publicada</span>
 												<?php else: ?>
-													<span class="badge bg-warning-subtle text-warning border border-warning-subtle" style="font-size: 0.7rem;">Rascunho</span>
+													<span class="edu-badge edu-badge-warning">Rascunho</span>
 												<?php endif; ?>
 
 												<div class="d-flex align-items-center gap-1">

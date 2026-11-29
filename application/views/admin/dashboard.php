@@ -15,11 +15,11 @@
 	</div>
 
 	<div class="page-header-actions">
-		<a href="<?= base_url('admin/usuarios/novo') ?>" class="edu-btn edu-btn-primary">
-			<i class="bi bi-person-plus-fill" aria-hidden="true"></i> Novo Usuário
+		<a href="<?= base_url('admin/cursos/novo') ?>" class="edu-btn edu-btn-primary">
+			<i class="bi bi-plus-lg" aria-hidden="true"></i> Novo Curso
 		</a>
-		<a href="<?= base_url('admin/usuarios') ?>" class="edu-btn edu-btn-secondary">
-			<i class="bi bi-people" aria-hidden="true"></i> Gestão de Usuários
+		<a href="<?= base_url('admin/usuarios/novo') ?>" class="edu-btn edu-btn-secondary">
+			<i class="bi bi-person-plus-fill" aria-hidden="true"></i> Novo Usuário
 		</a>
 		<a href="<?= base_url('cursos') ?>" class="edu-btn edu-btn-ghost" target="_blank" rel="noopener">
 			<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Catálogo
@@ -54,7 +54,7 @@
 			<div class="stat-body">
 				<div class="stat-label">Administradores</div>
 				<div class="stat-value"><?= number_format($metrics['total_admins'] ?? 0) ?></div>
-				<div class="stat-meta text-muted">
+				<div class="stat-meta">
 					<i class="bi bi-people" aria-hidden="true"></i> Gestores com permissão
 				</div>
 			</div>
@@ -64,13 +64,13 @@
 	<!-- Total de Usuários -->
 	<div class="col-xl-3 col-sm-6">
 		<div class="dashboard-stat-card animate-fade-up animate-delay-3">
-			<div class="stat-icon-wrap stat-icon-purple" style="background-color: rgba(6, 182, 212, 0.1); color: var(--edu-accent);">
+			<div class="stat-icon-wrap stat-icon-accent">
 				<i class="bi bi-person-lines-fill" aria-hidden="true"></i>
 			</div>
 			<div class="stat-body">
 				<div class="stat-label">Total de Contas</div>
 				<div class="stat-value"><?= number_format($metrics['total_users'] ?? 0) ?></div>
-				<div class="stat-meta text-muted">
+				<div class="stat-meta">
 					<i class="bi bi-database-check" aria-hidden="true"></i> Usuários cadastrados
 				</div>
 			</div>
@@ -108,18 +108,17 @@
 					</h2>
 					<small class="text-muted">Demandas operacionais que requerem acompanhamento</small>
 				</div>
-				<span class="badge bg-light text-muted border">Monitoramento Operacional</span>
+				<span class="edu-badge edu-badge-neutral">Monitoramento Operacional</span>
 			</div>
 			<div class="edu-card-body p-0">
 				<ul class="list-group list-group-flush" style="font-size: 0.875rem;">
-					<li class="list-group-item d-flex justify-content-between align-items-center py-3 px-4">
+					<li class="list-group-item dashboard-alert-item d-flex justify-content-between align-items-center py-3 px-4">
 						<div class="d-flex align-items-center gap-3">
-							<div class="rounded-circle d-flex align-items-center justify-content-center text-primary flex-shrink-0"
-							     style="width: 36px; height: 36px; background-color: var(--edu-primary-ghost);">
+							<div class="dashboard-alert-icon dashboard-alert-icon--primary">
 								<i class="bi bi-person-check-fill" aria-hidden="true"></i>
 							</div>
 							<div>
-								<div class="fw-semibold text-heading">Gestão de Acessos e Perfis</div>
+								<div class="fw-semibold" style="color: var(--edu-text-heading);">Gestão de Acessos e Perfis</div>
 								<small class="text-muted">Revise os perfis atribuídos e valide status de contas inativas na base.</small>
 							</div>
 						</div>
@@ -128,42 +127,40 @@
 						</a>
 					</li>
 
-					<li class="list-group-item d-flex justify-content-between align-items-center py-3 px-4">
+					<li class="list-group-item dashboard-alert-item d-flex justify-content-between align-items-center py-3 px-4">
 						<div class="d-flex align-items-center gap-3">
-							<div class="rounded-circle d-flex align-items-center justify-content-center text-warning flex-shrink-0"
-							     style="width: 36px; height: 36px; background-color: rgba(245, 158, 11, 0.1);">
+							<div class="dashboard-alert-icon dashboard-alert-icon--warning">
 								<i class="bi bi-mortarboard" aria-hidden="true"></i>
 							</div>
 							<div>
-								<div class="fw-semibold text-heading d-flex align-items-center gap-2">
-									<span>Módulo de Professores & Enturmação</span>
-									<span class="badge rounded-pill bg-secondary-subtle text-muted border" style="font-size: 0.7rem; font-weight: 500;">
-										Dependência de Backend
-									</span>
+								<div class="fw-semibold d-flex align-items-center gap-2" style="color: var(--edu-text-heading);">
+									<span>Módulo de Turmas & Enturmação</span>
+									<span class="edu-badge edu-badge-neutral">Dependência de Backend</span>
 								</div>
 								<small class="text-muted">Aguardando modelagem de turmas e atribuição docente no banco de dados.</small>
 							</div>
 						</div>
-						<span class="text-muted small">Planejado</span>
+						<a href="<?= base_url('admin/turmas') ?>" class="edu-btn edu-btn-ghost btn-sm">
+							Ver Turmas <i class="bi bi-chevron-right" aria-hidden="true"></i>
+						</a>
 					</li>
 
-					<li class="list-group-item d-flex justify-content-between align-items-center py-3 px-4">
+					<li class="list-group-item dashboard-alert-item d-flex justify-content-between align-items-center py-3 px-4">
 						<div class="d-flex align-items-center gap-3">
-							<div class="rounded-circle d-flex align-items-center justify-content-center text-info flex-shrink-0"
-							     style="width: 36px; height: 36px; background-color: rgba(6, 182, 212, 0.1);">
+							<div class="dashboard-alert-icon dashboard-alert-icon--info">
 								<i class="bi bi-journal-check" aria-hidden="true"></i>
 							</div>
 							<div>
-								<div class="fw-semibold text-heading d-flex align-items-center gap-2">
+								<div class="fw-semibold d-flex align-items-center gap-2" style="color: var(--edu-text-heading);">
 									<span>Avaliações e Correções Pendentes</span>
-									<span class="badge rounded-pill bg-secondary-subtle text-muted border" style="font-size: 0.7rem; font-weight: 500;">
-										Dependência de Backend
-									</span>
+									<span class="edu-badge edu-badge-neutral">Dependência de Backend</span>
 								</div>
 								<small class="text-muted">Fluxo de submissão de trabalhos e notas para o perfil do professor.</small>
 							</div>
 						</div>
-						<span class="text-muted small">Planejado</span>
+						<a href="<?= base_url('admin/avaliacoes') ?>" class="edu-btn edu-btn-ghost btn-sm">
+							Ver Avaliações <i class="bi bi-chevron-right" aria-hidden="true"></i>
+						</a>
 					</li>
 				</ul>
 			</div>
@@ -176,8 +173,8 @@
 					<h2 class="edu-card-title h6 mb-0">Cursos Publicados no Catálogo LMS</h2>
 					<small class="text-muted">Grade curricular em oferta aberta a matrículas no portal público</small>
 				</div>
-				<a href="<?= base_url('cursos') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank" rel="noopener">
-					Ver todos <i class="bi bi-arrow-right" aria-hidden="true"></i>
+				<a href="<?= base_url('admin/cursos') ?>" class="edu-btn edu-btn-ghost btn-sm">
+					Gerenciar Cursos <i class="bi bi-arrow-right" aria-hidden="true"></i>
 				</a>
 			</div>
 			<div class="edu-table-responsive">
@@ -195,8 +192,7 @@
 						<tr>
 							<td class="ps-4">
 								<div class="d-flex align-items-center gap-3">
-									<div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-									     style="width: 38px; height: 38px; background: #4f46e5; font-size: 1rem;">
+									<div class="dashboard-course-icon dashboard-course-icon--primary">
 										<i class="bi bi-code-slash" aria-hidden="true"></i>
 									</div>
 									<div>
@@ -207,12 +203,12 @@
 							</td>
 							<td>
 								<span class="edu-badge edu-badge-primary">Tecnologia</span>
-								<span class="edu-badge edu-badge-outline">Avançado</span>
+								<span class="edu-badge edu-badge-neutral">Avançado</span>
 							</td>
 							<td><i class="bi bi-clock text-muted me-1" aria-hidden="true"></i>40 horas</td>
 							<td class="fw-bold text-success">12x R$ 49,90</td>
 							<td class="text-end pe-4">
-								<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank">
+								<a href="<?= base_url('cursos') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank" rel="noopener">
 									Visualizar
 								</a>
 							</td>
@@ -220,8 +216,7 @@
 						<tr>
 							<td class="ps-4">
 								<div class="d-flex align-items-center gap-3">
-									<div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-									     style="width: 38px; height: 38px; background: #06b6d4; font-size: 1rem;">
+									<div class="dashboard-course-icon dashboard-course-icon--accent">
 										<i class="bi bi-palette-fill" aria-hidden="true"></i>
 									</div>
 									<div>
@@ -231,13 +226,13 @@
 								</div>
 							</td>
 							<td>
-								<span class="edu-badge edu-badge-info">Design</span>
-								<span class="edu-badge edu-badge-outline">Intermediário</span>
+								<span class="edu-badge edu-badge-accent">Design</span>
+								<span class="edu-badge edu-badge-neutral">Intermediário</span>
 							</td>
 							<td><i class="bi bi-clock text-muted me-1" aria-hidden="true"></i>36 horas</td>
 							<td class="fw-bold text-success">12x R$ 39,90</td>
 							<td class="text-end pe-4">
-								<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank">
+								<a href="<?= base_url('cursos') ?>" class="edu-btn edu-btn-ghost btn-sm" target="_blank" rel="noopener">
 									Visualizar
 								</a>
 							</td>
@@ -254,17 +249,15 @@
 		<div class="edu-card mb-4 animate-fade-up animate-delay-2">
 			<div class="edu-card-header d-flex justify-content-between align-items-center">
 				<h2 class="edu-card-title h6 mb-0">Instituição & White-Label</h2>
-				<span class="badge-status-active">
-					<i class="bi bi-circle-fill" style="font-size: 0.45rem;" aria-hidden="true"></i> Ativo
-				</span>
+				<span class="edu-badge edu-badge-success edu-badge-dot">Ativo</span>
 			</div>
 			<div class="edu-card-body">
-				<div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
-					<div class="p-2 rounded-3 border bg-surface flex-shrink-0" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+				<div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid var(--edu-border);">
+					<div class="p-2 rounded-3 flex-shrink-0" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background-color: var(--edu-bg-subtle); border: 1px solid var(--edu-border);">
 						<?= get_institution_logo() ?>
 					</div>
 					<div>
-						<div class="fw-bold text-heading"><?= html_escape(get_institution_name()) ?></div>
+						<div class="fw-bold" style="color: var(--edu-text-heading);"><?= html_escape(get_institution_name()) ?></div>
 						<small class="text-muted"><?= html_escape(get_institution_short()) ?> • Plataforma White-Label</small>
 					</div>
 				</div>
@@ -274,19 +267,19 @@
 						<span class="text-muted">Cor Primária:</span>
 						<span class="d-inline-flex align-items-center gap-1 font-monospace">
 							<span class="d-inline-block rounded-circle" style="width: 12px; height: 12px; background: var(--edu-primary);"></span>
-							<code>Indigo</code>
+							<code>--edu-primary</code>
 						</span>
 					</div>
 					<div class="d-flex justify-content-between mb-2">
 						<span class="text-muted">Cor de Destaque:</span>
 						<span class="d-inline-flex align-items-center gap-1 font-monospace">
 							<span class="d-inline-block rounded-circle" style="width: 12px; height: 12px; background: var(--edu-accent);"></span>
-							<code>Cyan</code>
+							<code>--edu-accent</code>
 						</span>
 					</div>
-					<div class="d-flex justify-content-between">
+					<div class="d-flex justify-content-between align-items-center">
 						<span class="text-muted">Tema Ativo:</span>
-						<span class="badge bg-light text-muted border">Automático (Light/Dark)</span>
+						<span class="edu-badge edu-badge-neutral">Automático (Light/Dark)</span>
 					</div>
 				</div>
 			</div>
@@ -299,19 +292,31 @@
 			</div>
 			<div class="edu-card-body p-2">
 				<div class="d-flex flex-column gap-1">
-					<a href="<?= base_url('admin/usuarios') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2.5 px-3">
+					<a href="<?= base_url('admin/cursos') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
+						<i class="bi bi-journal-bookmark text-primary me-2" aria-hidden="true"></i>
+						<span>Catálogo de Cursos</span>
+					</a>
+					<a href="<?= base_url('admin/categorias') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
+						<i class="bi bi-tags text-info me-2" aria-hidden="true"></i>
+						<span>Categorias Pedagógicas</span>
+					</a>
+					<a href="<?= base_url('admin/usuarios') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
 						<i class="bi bi-people text-primary me-2" aria-hidden="true"></i>
 						<span>Gestão de Usuários</span>
 					</a>
-					<a href="<?= base_url('admin/perfis') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2.5 px-3">
+					<a href="<?= base_url('admin/perfis') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
 						<i class="bi bi-shield-check text-success me-2" aria-hidden="true"></i>
 						<span>Perfis e Permissões</span>
 					</a>
-					<a href="<?= base_url('cursos') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2.5 px-3" target="_blank" rel="noopener">
-						<i class="bi bi-journal-bookmark text-info me-2" aria-hidden="true"></i>
-						<span>Catálogo de Cursos</span>
+					<a href="<?= base_url('admin/centros-de-custo') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
+						<i class="bi bi-diagram-3 text-warning me-2" aria-hidden="true"></i>
+						<span>Centros de Custo</span>
 					</a>
-					<a href="<?= base_url('aluno/painel') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2.5 px-3">
+					<a href="<?= base_url('admin/configuracoes-pagamento') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
+						<i class="bi bi-credit-card-2-front text-success me-2" aria-hidden="true"></i>
+						<span>Provedores de Pagamento</span>
+					</a>
+					<a href="<?= base_url('aluno/painel') ?>" class="edu-btn edu-btn-ghost justify-content-start py-2 px-3">
 						<i class="bi bi-mortarboard text-warning me-2" aria-hidden="true"></i>
 						<span>Visão do Estudante</span>
 					</a>

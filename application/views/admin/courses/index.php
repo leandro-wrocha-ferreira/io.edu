@@ -23,17 +23,17 @@
 	</div>
 
 	<?php if ($this->session->flashdata('success')): ?>
-		<div class="alert alert-success alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('success')) ?>
+		<div class="alert alert-flash alert-flash-success alert-dismissible fade show animate-fade-up" role="alert" aria-live="polite">
+			<i class="bi bi-check-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('success')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>
 
 	<?php if ($this->session->flashdata('error')): ?>
-		<div class="alert alert-danger alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('error')) ?>
+		<div class="alert alert-flash alert-flash-danger alert-dismissible fade show animate-fade-up" role="alert" aria-live="polite">
+			<i class="bi bi-exclamation-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('error')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>
@@ -44,7 +44,7 @@
 			<div class="edu-toolbar-start">
 				<div class="edu-search-box">
 					<i class="bi bi-search edu-search-icon" aria-hidden="true"></i>
-					<input type="search" class="edu-search-input" id="courses-search-input" placeholder="Buscar curso por título, slug ou categoria..." aria-label="Buscar cursos">
+					<input type="search" class="edu-search-input" id="courses-search-input" placeholder="Buscar curso por título ou categoria..." aria-label="Buscar cursos">
 				</div>
 			</div>
 			<div class="edu-toolbar-end">

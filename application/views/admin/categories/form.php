@@ -25,17 +25,17 @@
 	</div>
 
 	<?php if ($this->session->flashdata('error')): ?>
-		<div class="alert alert-danger alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('error')) ?>
+		<div class="alert alert-flash alert-flash-danger alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-exclamation-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('error')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>
 
 	<?php if (validation_errors()): ?>
-		<div class="alert alert-danger alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
-			<div class="small"><?= validation_errors() ?></div>
+		<div class="alert alert-flash alert-flash-danger alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-exclamation-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body small"><?= validation_errors() ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>

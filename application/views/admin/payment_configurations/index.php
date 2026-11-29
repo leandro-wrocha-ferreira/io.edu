@@ -8,7 +8,7 @@
 				<span class="active" aria-current="page">Configurações de Pagamento</span>
 			</nav>
 			<h1 class="page-header-title">Configurações de Pagamento</h1>
-			<p class="page-header-subtitle">Cadastre e configure suas contas de provedores e adquirentes (Stripe, Asaas, etc.) para faturamento dos cursos.</p>
+			<p class="page-header-subtitle">Cadastre e configure suas contas de provedores e adquirentes (Asaas, Stripe, etc.) para faturamento dos cursos.</p>
 		</div>
 		<div class="page-header-actions">
 			<a href="<?= base_url('admin/configuracoes-pagamento/novo') ?>" class="edu-btn edu-btn-primary">
@@ -18,17 +18,17 @@
 	</div>
 
 	<?php if ($this->session->flashdata('success')): ?>
-		<div class="alert alert-success alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('success')) ?>
+		<div class="alert alert-flash alert-flash-success alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-check-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('success')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>
 
 	<?php if ($this->session->flashdata('error')): ?>
-		<div class="alert alert-danger alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('error')) ?>
+		<div class="alert alert-flash alert-flash-danger alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-exclamation-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('error')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>

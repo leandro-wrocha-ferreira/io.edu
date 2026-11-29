@@ -8,17 +8,19 @@
 	padding: 1.25rem 1.5rem;
 	display: flex;
 	align-items: center;
-	gap: 1.25rem;
+	gap: 1.15rem;
 	box-shadow: var(--edu-shadow-sm);
 	transition: transform var(--edu-transition-normal),
 	            box-shadow var(--edu-transition-normal),
 	            background-color var(--edu-transition-theme),
 	            border-color var(--edu-transition-theme);
+	height: 100%;
 }
 
 .dashboard-stat-card:hover {
 	transform: translateY(-2px);
 	box-shadow: var(--edu-shadow-md);
+	border-color: var(--edu-border-strong);
 }
 
 .stat-icon-wrap {
@@ -38,17 +40,18 @@
 }
 
 .stat-icon-success {
-	background-color: rgba(16, 185, 129, 0.1);
+	background-color: var(--edu-success-ghost);
 	color: var(--edu-success);
 }
 
 .stat-icon-warning {
-	background-color: rgba(245, 158, 11, 0.1);
+	background-color: var(--edu-warning-ghost);
 	color: var(--edu-warning);
 }
 
-.stat-icon-purple {
-	background-color: rgba(6, 182, 212, 0.1);
+.stat-icon-purple,
+.stat-icon-accent {
+	background-color: var(--edu-accent-ghost);
 	color: var(--edu-accent);
 }
 
@@ -82,4 +85,58 @@
 	display: flex;
 	align-items: center;
 	gap: 0.3rem;
+}
+
+/* Operational Alert Rows */
+.dashboard-alert-item {
+	background-color: var(--edu-bg-surface);
+	border-color: var(--edu-border);
+	color: var(--edu-text-main);
+}
+
+.dashboard-alert-icon {
+	width: 38px;
+	height: 38px;
+	border-radius: var(--edu-radius-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	font-size: 1.05rem;
+}
+
+.dashboard-alert-icon--primary {
+	background-color: var(--edu-primary-ghost);
+	color: var(--edu-primary);
+}
+
+.dashboard-alert-icon--warning {
+	background-color: var(--edu-warning-ghost);
+	color: var(--edu-warning);
+}
+
+.dashboard-alert-icon--info {
+	background-color: var(--edu-info-ghost);
+	color: var(--edu-info);
+}
+
+/* Course Overview Icon Badges */
+.dashboard-course-icon {
+	width: 38px;
+	height: 38px;
+	border-radius: var(--edu-radius-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--edu-text-inverted);
+	font-size: 1rem;
+	flex-shrink: 0;
+}
+
+.dashboard-course-icon--primary {
+	background-color: var(--edu-primary);
+}
+
+.dashboard-course-icon--accent {
+	background-color: var(--edu-accent);
 }

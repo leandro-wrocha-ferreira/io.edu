@@ -1,13 +1,55 @@
 /**
  * Admin Layout Interactions
  *
- * Handles: sidebar toggle (mobile), backdrop, theme toggler callbacks.
+ * Handles: mobile sidebar toggle, desktop sidebar collapse, backdrop,
+ * entrance animations, and DataTables length dropdown.
  */
 document.addEventListener('DOMContentLoaded', function () {
-	const toggleBtn  = document.getElementById('btn-toggle-sidebar');
-	const sidebar    = document.getElementById('admin-sidebar');
-	const backdrop   = document.getElementById('sidebar-backdrop');
+	const wrapper = document.getElementById('admin-wrapper');
+	const toggleBtn = document.getElementById('btn-toggle-sidebar');
+	const collapseBtn = document.getElementById('btn-collapse-sidebar');
+	const sidebar = document.getElementById('admin-sidebar');
+	const backdrop = document.getElementById('sidebar-backdrop');
 	const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const COLLAPSE_STORAGE_KEY = 'edu_sidebar_collapsed';
+
+	/**
+	 * Sync desktop collapse button icon and ARIA state.
+	 */
+	function syncCollapseState(isCollapsed) {
+		if (!wrapper) {
+			return;
+		}
+		wrapper.classList.toggle('sidebar-collapsed', isCollapsed);
+		if (collapseBtn) {
+			collapseBtn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+			const iconEl = collapseBtn.querySelector('i');
+			if (iconEl) {
+				iconEl.className = isCollapsed ? 'bi bi-layout-sidebar' : 'bi bi-layout-sidebar-inset';
+			}
+		}
+	}
+
+	// Restore desktop sidebar state from localStorage
+	try {
+		if (wrapper && localStorage.getItem(COLLAPSE_STORAGE_KEY) === '1') {
+			syncCollapseState(true);
+		}
+	} catch (storageError) {
+		// Ignore storage access errors
+	}
+
+	if (collapseBtn && wrapper) {
+		collapseBtn.addEventListener('click', function () {
+			const nextCollapsed = !wrapper.classList.contains('sidebar-collapsed');
+			syncCollapseState(nextCollapsed);
+			try {
+				localStorage.setItem(COLLAPSE_STORAGE_KEY, nextCollapsed ? '1' : '0');
+			} catch (storageError) {
+				// Ignore storage access errors
+			}
+		});
+	}
 
 	/**
 	 * Open the mobile sidebar.
@@ -45,8 +87,8 @@ document.addEventListener('DOMContentLoaded', function () {
 	}
 
 	// Close on Escape key
-	document.addEventListener('keydown', function (e) {
-		if (e.key === 'Escape' && sidebar && sidebar.classList.contains('show')) {
+	document.addEventListener('keydown', function (event) {
+		if (event.key === 'Escape' && sidebar && sidebar.classList.contains('show')) {
 			closeSidebar();
 		}
 	});
@@ -74,27 +116,27 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Global DataTables: replace length select with Bootstrap dropdown
 if (typeof jQuery !== 'undefined') {
-	jQuery(document).on('init.dt', function (e, settings) {
-		var api            = new jQuery.fn.dataTable.Api(settings);
-		var $wrapper       = jQuery(api.table().container());
-		var $lengthContainer = $wrapper.find('.dataTables_length');
+	jQuery(document).on('init.dt', function (event, settings) {
+		const api = new jQuery.fn.dataTable.Api(settings);
+		const $wrapper = jQuery(api.table().container());
+		const $lengthContainer = $wrapper.find('.dataTables_length');
 
 		if ($lengthContainer.length > 0 && !$lengthContainer.hasClass('dropdown-initialized')) {
 			$lengthContainer.addClass('dropdown-initialized');
 
-			var $select       = $lengthContainer.find('select');
-			var currentLength = api.page.len();
+			const $select = $lengthContainer.find('select');
+			const currentLength = api.page.len();
 
 			$select.hide();
 
-			var dropdownHtml = `
+			const dropdownHtml = `
 				<div class="dropdown d-inline-block mx-1">
 					<button class="btn btn-sm dropdown-toggle"
 					        type="button"
 					        data-bs-toggle="dropdown"
 					        aria-expanded="false"
 					        aria-label="Resultados por página"
-					        style="color: var(--text-main); border: 1px solid var(--border-color); background-color: var(--bg-card); border-radius: 0.4rem;">
+					        style="color: var(--edu-text-main); border: 1px solid var(--edu-border); background-color: var(--edu-bg-surface); border-radius: 0.4rem;">
 						<span class="current-len">${currentLength}</span>
 					</button>
 					<ul class="dropdown-menu shadow-sm" style="min-width: 5rem;">
@@ -108,10 +150,10 @@ if (typeof jQuery !== 'undefined') {
 
 			$select.after(dropdownHtml);
 
-			var $dropdown = $lengthContainer.find('.dropdown');
-			$dropdown.find('.dropdown-item').on('click', function (ev) {
-				ev.preventDefault();
-				var len = jQuery(this).data('len');
+			const $dropdown = $lengthContainer.find('.dropdown');
+			$dropdown.find('.dropdown-item').on('click', function (clickEvent) {
+				clickEvent.preventDefault();
+				const len = jQuery(this).data('len');
 				api.page.len(len).draw();
 				$dropdown.find('.current-len').text(len);
 				$select.val(len);

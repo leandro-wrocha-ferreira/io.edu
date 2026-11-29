@@ -17,18 +17,28 @@
 		</div>
 	</div>
 
+	<!-- Context Tabs Navigation -->
+	<div class="edu-nav-tabs mt-2 mb-4 animate-fade-up">
+		<a href="<?= base_url('admin/categorias') ?>" class="edu-nav-tab active">
+			<i class="bi bi-tags me-1" aria-hidden="true"></i> Categorias Pedagógicas
+		</a>
+		<a href="<?= base_url('admin/centros-de-custo') ?>" class="edu-nav-tab">
+			<i class="bi bi-diagram-3 me-1" aria-hidden="true"></i> Centros de Custo
+		</a>
+	</div>
+
 	<?php if ($this->session->flashdata('success')): ?>
-		<div class="alert alert-success alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('success')) ?>
+		<div class="alert alert-flash alert-flash-success alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-check-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('success')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>
 
 	<?php if ($this->session->flashdata('error')): ?>
-		<div class="alert alert-danger alert-dismissible fade show animate-fade-up" role="alert">
-			<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
-			<?= html_escape($this->session->flashdata('error')) ?>
+		<div class="alert alert-flash alert-flash-danger alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-exclamation-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('error')) ?></div>
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
 		</div>
 	<?php endif; ?>

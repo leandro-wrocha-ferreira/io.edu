@@ -1,25 +1,25 @@
 <div class="container-fluid px-0">
 	<!-- Page Header -->
-	<header class="edu-page-header animate-fade-up">
-		<div>
-			<nav class="header-breadcrumb d-flex align-items-center gap-2 mb-1" aria-label="Localização">
-				<a href="<?= base_url('admin/painel') ?>" class="text-muted text-decoration-none">Painel</a>
-				<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;" aria-hidden="true"></i>
-				<span class="text-muted">Relatórios</span>
-				<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;" aria-hidden="true"></i>
-				<span class="fw-medium text-body">Acadêmicos</span>
+	<div class="page-header animate-fade-up">
+		<div class="page-header-info">
+			<nav class="page-header-breadcrumb" aria-label="Localização">
+				<a href="<?= base_url('admin/painel') ?>">Painel</a>
+				<span class="sep" aria-hidden="true">/</span>
+				<span>Relatórios</span>
+				<span class="sep" aria-hidden="true">/</span>
+				<span class="active" aria-current="page">Acadêmicos</span>
 			</nav>
-			<h1 class="edu-page-header-title">Relatórios Acadêmicos</h1>
-			<p class="edu-page-header-desc">Acompanhe métricas pedagógicas, taxas de conclusão, retenção e evolução do aprendizado.</p>
+			<h1 class="page-header-title">Relatórios Acadêmicos</h1>
+			<p class="page-header-subtitle">Acompanhe métricas pedagógicas, taxas de conclusão, retenção e evolução do aprendizado.</p>
 		</div>
 
-		<div class="edu-page-header-actions">
-			<button type="button" class="edu-btn edu-btn-outline" onclick="alert('Protótipo: Exportação de relatório acadêmico em PDF simulada.');">
+		<div class="page-header-actions">
+			<button type="button" class="edu-btn edu-btn-outline" disabled title="Exportação disponível em breve">
 				<i class="bi bi-download" aria-hidden="true"></i>
 				<span>Exportar Relatório</span>
 			</button>
 		</div>
-	</header>
+	</div>
 
 	<!-- Filters Toolbar -->
 	<div class="edu-data-toolbar animate-fade-up animate-delay-1 mb-4">
