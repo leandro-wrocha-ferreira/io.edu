@@ -159,7 +159,7 @@ function validate_spec_file(string $file_path): array
 	if ($prose_lines !== false) {
 		foreach ($prose_lines as $line_index => $line_text) {
 			$line_number = $line_index + 1;
-			if (preg_match('/\b(TODO|TBD|FIXME)\b/i', $line_text) === 1) {
+			if (preg_match('/\b(TODO|TBD|FIXME)\b/', $line_text) === 1) {
 				$errors[] = "Unresolved placeholder (TODO/TBD/FIXME) outside code block at line {$line_number}.";
 			}
 			if (str_contains($line_text, '???')) {

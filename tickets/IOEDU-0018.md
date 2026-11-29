@@ -1,6 +1,6 @@
 TITULO: Framework de Testes de Integração HTTP In-Process para Rotas e Controllers com PHPUnit
 
-STATUS: PLANEJADO
+STATUS: CONCLUÍDO
 PRIORIDADE: MÁXIMA / URGENTE
 DEPENDÊNCIA: IOEDU-0003, IOEDU-0013
 
