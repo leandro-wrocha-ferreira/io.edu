@@ -20,7 +20,7 @@ if (!empty($metrics['total_duration_seconds'])) {
 				<span class="sep" aria-hidden="true">/</span>
 				<a href="<?= base_url('admin/cursos') ?>" class="text-muted text-decoration-none">Cursos</a>
 				<span class="sep" aria-hidden="true">/</span>
-				<a href="<?= base_url('admin/cursos/' . $course->get_id()) ?>" class="text-muted text-decoration-none"><?= html_escape($course->get_title()) ?></a>
+				<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/editar') ?>" class="text-muted text-decoration-none"><?= html_escape($course->get_title()) ?></a>
 				<span class="sep" aria-hidden="true">/</span>
 				<span class="fw-medium text-body" aria-current="page">Conteúdo Curricular</span>
 			</nav>
@@ -44,14 +44,11 @@ if (!empty($metrics['total_duration_seconds'])) {
 
 	<!-- Context Tabs Navigation -->
 	<div class="edu-nav-tabs mt-2 mb-4 animate-fade-up">
-		<a href="<?= base_url('admin/cursos/' . $course->get_id()) ?>" class="edu-nav-tab">
+		<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/editar') ?>" class="edu-nav-tab">
 			<i class="bi bi-info-circle me-1" aria-hidden="true"></i> Visão Geral
 		</a>
 		<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/conteudo') ?>" class="edu-nav-tab active">
-			<i class="bi bi-layers me-1" aria-hidden="true"></i> Conteúdo Curricular (Hierarquia)
-		</a>
-		<a href="<?= base_url('admin/avaliacoes') ?>" class="edu-nav-tab">
-			<i class="bi bi-patch-check me-1" aria-hidden="true"></i> Avaliações
+			<i class="bi bi-layers me-1" aria-hidden="true"></i> Estrutura Curricular
 		</a>
 	</div>
 

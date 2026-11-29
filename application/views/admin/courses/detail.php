@@ -77,11 +77,11 @@
 
 		<!-- Context Tabs Navigation -->
 		<div class="edu-nav-tabs mt-4">
-			<a href="#tab-overview" class="edu-nav-tab active" data-bs-toggle="tab">
-				<i class="bi bi-info-circle" aria-hidden="true"></i> Visão Geral & Ementa
+			<a href="<?= base_url('admin/cursos/' . $course->get_id()) ?>" class="edu-nav-tab active">
+				<i class="bi bi-info-circle me-1" aria-hidden="true"></i> Visão Geral
 			</a>
-			<a href="#tab-curriculum" class="edu-nav-tab" data-bs-toggle="tab">
-				<i class="bi bi-collection-play" aria-hidden="true"></i> Estrutura Curricular
+			<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/conteudo') ?>" class="edu-nav-tab">
+				<i class="bi bi-layers me-1" aria-hidden="true"></i> Estrutura Curricular
 			</a>
 		</div>
 	</header>
@@ -137,13 +137,10 @@
 						</div>
 						<div class="edu-card-body d-flex flex-column gap-2">
 							<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/editar') ?>" class="edu-btn edu-btn-outline w-100 justify-content-start">
-								<i class="bi bi-pencil me-2"></i> Editar Informações
+								<i class="bi bi-pencil me-2"></i> Editar Curso
 							</a>
 							<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/conteudo') ?>" class="edu-btn edu-btn-outline w-100 justify-content-start">
-								<i class="bi bi-layers me-2"></i> Gerenciador de Conteúdo
-							</a>
-							<a href="<?= base_url('cursos/detalhes/' . $course->get_id()) ?>" target="_blank" class="edu-btn edu-btn-ghost w-100 justify-content-start">
-								<i class="bi bi-box-arrow-up-right me-2"></i> Visualizar na Vitrine
+								<i class="bi bi-layers me-2"></i> Estrutura Curricular
 							</a>
 						</div>
 					</div>
@@ -188,20 +185,6 @@
 						</div>
 					</div>
 				</div>
-			</div>
-		</div>
-
-		<!-- Tab 2: Curriculum Link -->
-		<div class="tab-pane fade" id="tab-curriculum">
-			<div class="edu-card text-center py-5">
-				<i class="bi bi-layers fs-1 text-primary mb-3"></i>
-				<h4 class="h5 fw-bold text-heading">Gestão Completa de Conteúdo Curricular</h4>
-				<p class="text-muted small mb-4" style="max-width: 480px; margin: 0 auto;">
-					Visualize a árvore hierárquica contendo módulos, seções, aulas e materiais complementares associados.
-				</p>
-				<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/conteudo') ?>" class="edu-btn edu-btn-primary">
-					Abrir Gerenciador de Conteúdo
-				</a>
 			</div>
 		</div>
 	</div>

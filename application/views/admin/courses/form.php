@@ -29,6 +29,18 @@
 		</div>
 	</div>
 
+	<?php if (!empty($course)): ?>
+		<!-- Context Tabs Navigation -->
+		<div class="edu-nav-tabs mt-2 mb-4 animate-fade-up">
+			<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/editar') ?>" class="edu-nav-tab active">
+				<i class="bi bi-info-circle me-1" aria-hidden="true"></i> Visão Geral
+			</a>
+			<a href="<?= base_url('admin/cursos/' . $course->get_id() . '/conteudo') ?>" class="edu-nav-tab">
+				<i class="bi bi-layers me-1" aria-hidden="true"></i> Estrutura Curricular
+			</a>
+		</div>
+	<?php endif; ?>
+
 	<?php if ($this->session->flashdata('error')): ?>
 		<div class="alert alert-danger alert-dismissible fade show animate-fade-up" role="alert">
 			<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>

@@ -121,9 +121,6 @@ class Courses extends MY_Controller
 
 			$actions = '
 				<div class="d-flex align-items-center justify-content-end gap-1">
-					<a href="' . base_url('admin/cursos/' . $course->get_id()) . '" class="btn btn-sm btn-icon btn-ghost-secondary" title="Visualizar Detalhes">
-						<i class="bi bi-eye"></i>
-					</a>
 					<a href="' . base_url('admin/cursos/' . $course->get_id() . '/conteudo') . '" class="btn btn-sm btn-icon btn-ghost-primary" title="Gerenciar Currículo & Aulas">
 						<i class="bi bi-collection-play"></i>
 					</a>
@@ -142,7 +139,7 @@ class Courses extends MY_Controller
 					<div class="d-flex align-items-center gap-2">
 						' . ($course->get_image() ? '<img src="' . html_escape($course->get_display_image()) . '" alt="" class="rounded-1 border" style="width: 32px; height: 32px; object-fit: cover;">' : '<div class="rounded-1 bg-subtle border d-flex align-items-center justify-content-center text-muted" style="width: 32px; height: 32px;"><i class="bi bi-journal-text"></i></div>') . '
 						<div class="d-flex flex-column">
-							<a href="' . base_url('admin/cursos/' . $course->get_id()) . '" class="fw-semibold text-heading text-decoration-none">' . html_escape($course->get_title()) . '</a>
+							<a href="' . base_url('admin/cursos/' . $course->get_id() . '/editar') . '" class="fw-semibold text-heading text-decoration-none">' . html_escape($course->get_title()) . '</a>
 						</div>
 					</div>
 				',
@@ -172,6 +169,9 @@ class Courses extends MY_Controller
 	 */
 	public function detail($course_id = null)
 	{
+		// Temporarily inaccessible while detail view is kept saved in code
+		throw new NotFoundException("Course detail view is currently disabled");
+
 		if ($course_id === null || (int) $course_id <= 0) {
 			throw new NotFoundException("Course not found");
 		}
