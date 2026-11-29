@@ -1,168 +1,125 @@
+<?php
+/**
+ * @var \app\domain\course_class\CourseClass $course_class
+ */
+$status_slug = (string) $course_class->get_status();
+$status_badge = match ($status_slug) {
+	'open_enrollment' => '<span class="edu-badge edu-badge-success edu-badge-dot">Inscrições Abertas</span>',
+	'in_progress' => '<span class="edu-badge edu-badge-primary edu-badge-dot">Em Andamento</span>',
+	'completed' => '<span class="edu-badge edu-badge-neutral">Concluída</span>',
+	'cancelled' => '<span class="edu-badge edu-badge-danger">Cancelada</span>',
+	default => '<span class="edu-badge edu-badge-warning">Rascunho</span>',
+};
+$limit = $course_class->get_enrollment_limit();
+?>
 <div class="container-fluid px-0">
-	<!-- Context Header -->
-	<header class="edu-context-header animate-fade-up">
-		<nav class="header-breadcrumb d-flex align-items-center gap-2 mb-2" aria-label="Localização">
-			<a href="<?= base_url('admin/painel') ?>" class="text-muted text-decoration-none">Painel</a>
-			<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;" aria-hidden="true"></i>
-			<a href="<?= base_url('admin/turmas') ?>" class="text-muted text-decoration-none">Turmas</a>
-			<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;" aria-hidden="true"></i>
-			<span class="fw-medium text-body"><?= html_escape($cohort['name']) ?></span>
-		</nav>
-
-		<div class="edu-context-header-top">
-			<div>
-				<div class="d-flex align-items-center gap-2 mb-1">
-					<h1 class="edu-page-header-title mb-0"><?= html_escape($cohort['name']) ?></h1>
-					<?php if ($cohort['status'] === 'active'): ?>
-						<span class="edu-badge edu-badge-success">● Ativa</span>
-					<?php elseif ($cohort['status'] === 'planned'): ?>
-						<span class="edu-badge edu-badge-warning">● Prevista</span>
-					<?php else: ?>
-						<span class="edu-badge edu-badge-neutral">● Concluída</span>
-					<?php endif; ?>
-				</div>
-				<p class="edu-page-header-desc mb-0">
-					Curso: <strong class="text-body"><?= html_escape($cohort['course_title']) ?></strong> · Docente: <span class="text-body"><?= html_escape($cohort['instructor']) ?></span>
-				</p>
+	<!-- Page Header -->
+	<div class="page-header animate-fade-up">
+		<div class="page-header-info">
+			<nav class="page-header-breadcrumb" aria-label="Breadcrumb">
+				<a href="<?= base_url('admin/painel') ?>">Painel</a>
+				<span class="sep" aria-hidden="true">/</span>
+				<a href="<?= base_url('admin/turmas') ?>">Turmas</a>
+				<span class="sep" aria-hidden="true">/</span>
+				<span class="active" aria-current="page"><?= html_escape($course_class->get_name()) ?></span>
+			</nav>
+			<div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+				<h1 class="page-header-title mb-0"><?= html_escape($course_class->get_name()) ?></h1>
+				<?= $status_badge ?>
 			</div>
-
-			<div class="d-flex align-items-center gap-2">
-				<button type="button" class="edu-btn edu-btn-outline" onclick="alert('Protótipo: Matrícula de aluno simulada.');">
-					<i class="bi bi-person-plus" aria-hidden="true"></i>
-					<span>Enturmar Aluno</span>
-				</button>
-				<button type="button" class="edu-btn edu-btn-primary" onclick="alert('Protótipo: Diário de classe simulado.');">
-					<i class="bi bi-calendar-check" aria-hidden="true"></i>
-					<span>Lançar Frequência</span>
-				</button>
-			</div>
+			<p class="page-header-subtitle mb-0">
+				Curso vinculado: <strong><?= html_escape($course_class->get_course_title() ?? 'Curso #' . $course_class->get_course_id()) ?></strong>
+			</p>
 		</div>
-
-		<!-- Cohort Summary KPIs -->
-		<div class="row g-3 mt-1">
-			<div class="col-6 col-md-3">
-				<div class="p-3 rounded-3 bg-subtle border">
-					<span class="text-muted small d-block">Alunos Matriculados</span>
-					<span class="fs-5 fw-bold text-heading"><?= (int) $cohort['students_count'] ?></span>
-				</div>
-			</div>
-			<div class="col-6 col-md-3">
-				<div class="p-3 rounded-3 bg-subtle border">
-					<span class="text-muted small d-block">Período de Aulas</span>
-					<span class="fs-6 fw-bold text-heading font-monospace"><?= html_escape($cohort['period']) ?></span>
-				</div>
-			</div>
-			<div class="col-6 col-md-3">
-				<div class="p-3 rounded-3 bg-subtle border">
-					<span class="text-muted small d-block">Progresso Médio</span>
-					<span class="fs-5 fw-bold text-primary"><?= (int) $cohort['progress_avg'] ?>%</span>
-				</div>
-			</div>
-			<div class="col-6 col-md-3">
-				<div class="p-3 rounded-3 bg-subtle border">
-					<span class="text-muted small d-block">Frequência da Turma</span>
-					<span class="fs-5 fw-bold text-success"><?= (int) $cohort['attendance_rate'] ?>%</span>
-				</div>
-			</div>
-		</div>
-
-		<!-- Secondary Navigation Tabs -->
-		<div class="edu-nav-tabs mt-4">
-			<a href="#tab-cohort-students" class="edu-nav-tab active" data-bs-toggle="tab">
-				<i class="bi bi-people" aria-hidden="true"></i> Alunos Matriculados (<?= (int) $cohort['students_count'] ?>)
+		<div class="page-header-actions">
+			<a href="<?= base_url('admin/turmas') ?>" class="edu-btn edu-btn-outline">
+				<i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Voltar
 			</a>
-			<a href="#tab-cohort-attendance" class="edu-nav-tab" data-bs-toggle="tab">
-				<i class="bi bi-calendar-check" aria-hidden="true"></i> Frequência & Presença
-			</a>
-			<a href="#tab-cohort-evaluations" class="edu-nav-tab" data-bs-toggle="tab">
-				<i class="bi bi-patch-check" aria-hidden="true"></i> Avaliações da Turma
+			<a href="<?= base_url('admin/turmas/' . $course_class->get_id() . '/editar') ?>" class="edu-btn edu-btn-primary">
+				<i class="bi bi-pencil me-1" aria-hidden="true"></i> Editar Turma
 			</a>
 		</div>
-	</header>
+	</div>
 
-	<!-- Tab Contents -->
-	<div class="tab-content animate-fade-up animate-delay-1">
-		<div class="tab-pane fade show active" id="tab-cohort-students">
-			<div class="edu-card p-0 overflow-hidden">
-				<div class="table-responsive">
-					<table class="table edu-data-table mb-0" aria-label="Alunos da Turma">
-						<thead>
-							<tr>
-								<th scope="col" style="width: 35%;">Aluno</th>
-								<th scope="col" style="width: 25%;">E-mail</th>
-								<th scope="col" style="width: 15%;">Progresso</th>
-								<th scope="col" style="width: 15%;">Frequência</th>
-								<th scope="col" style="width: 10%; text-align: right;">Status</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td>
-									<div class="d-flex align-items-center gap-2">
-										<div class="avatar avatar-sm rounded-circle bg-primary-subtle text-primary fw-bold d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-											CS
-										</div>
-										<span class="fw-semibold text-body">Carlos Silva</span>
-									</div>
-								</td>
-								<td class="text-muted small">carlos.silva@email.com</td>
-								<td>
-									<div class="d-flex align-items-center gap-2">
-										<div class="progress flex-1" style="height: 6px;">
-											<div class="progress-bar bg-primary" role="progressbar" style="width: 85%;"></div>
-										</div>
-										<span class="small fw-semibold">85%</span>
-									</div>
-								</td>
-								<td class="text-body small fw-medium">96%</td>
-								<td class="text-end"><span class="edu-badge edu-badge-success">Regular</span></td>
-							</tr>
-							<tr>
-								<td>
-									<div class="d-flex align-items-center gap-2">
-										<div class="avatar avatar-sm rounded-circle bg-info-subtle text-info fw-bold d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
-											MO
-										</div>
-										<span class="fw-semibold text-body">Mariana Oliveira</span>
-									</div>
-								</td>
-								<td class="text-muted small">mariana.oliveira@email.com</td>
-								<td>
-									<div class="d-flex align-items-center gap-2">
-										<div class="progress flex-1" style="height: 6px;">
-											<div class="progress-bar bg-primary" role="progressbar" style="width: 78%;"></div>
-										</div>
-										<span class="small fw-semibold">78%</span>
-									</div>
-								</td>
-								<td class="text-body small fw-medium">92%</td>
-								<td class="text-end"><span class="edu-badge edu-badge-success">Regular</span></td>
-							</tr>
-						</tbody>
-					</table>
+	<?php if ($this->session->flashdata('success')): ?>
+		<div class="alert alert-flash alert-flash-success alert-dismissible fade show animate-fade-up" role="alert">
+			<i class="bi bi-check-circle-fill alert-flash-icon" aria-hidden="true"></i>
+			<div class="alert-flash-body"><?= html_escape($this->session->flashdata('success')) ?></div>
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+		</div>
+	<?php endif; ?>
+
+	<div class="row g-4 animate-fade-up animate-delay-1">
+		<div class="col-lg-8">
+			<div class="edu-card">
+				<div class="edu-card-header">
+					<h2 class="edu-card-title h6 mb-0">Resumo Operacional</h2>
+				</div>
+				<div class="edu-card-body">
+					<div class="row g-3">
+						<div class="col-md-6">
+							<div class="p-3 rounded-3" style="background-color: var(--edu-bg-subtle); border: 1px solid var(--edu-border);">
+								<div class="small text-muted mb-1">Capacidade de Vagas</div>
+								<div class="fw-bold" style="color: var(--edu-text-heading);">
+									<?= $limit->is_limited() ? (int) $limit->get_max_students() . ' vagas limitadas' : 'Vagas ilimitadas' ?>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="p-3 rounded-3" style="background-color: var(--edu-bg-subtle); border: 1px solid var(--edu-border);">
+								<div class="small text-muted mb-1">Janela de Matrículas</div>
+								<div class="fw-bold" style="color: var(--edu-text-heading);">
+									<?= $course_class->get_enrollment_starts_at() ? $course_class->get_enrollment_starts_at()->format('d/m/Y H:i') : '—' ?>
+									até
+									<?= $course_class->get_enrollment_ends_at() ? $course_class->get_enrollment_ends_at()->format('d/m/Y H:i') : '—' ?>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="p-3 rounded-3" style="background-color: var(--edu-bg-subtle); border: 1px solid var(--edu-border);">
+								<div class="small text-muted mb-1">Período Letivo</div>
+								<div class="fw-bold" style="color: var(--edu-text-heading);">
+									<?= $course_class->get_starts_at() ? $course_class->get_starts_at()->format('d/m/Y H:i') : '—' ?>
+									até
+									<?= $course_class->get_ends_at() ? $course_class->get_ends_at()->format('d/m/Y H:i') : '—' ?>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="p-3 rounded-3" style="background-color: var(--edu-bg-subtle); border: 1px solid var(--edu-border);">
+								<div class="small text-muted mb-1">Descrição</div>
+								<div style="color: var(--edu-text-main);">
+									<?= html_escape($course_class->get_description() ?: 'Nenhuma descrição informada.') ?>
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<div class="tab-pane fade" id="tab-cohort-attendance">
-			<div class="edu-card text-center py-5">
-				<i class="bi bi-calendar2-week fs-1 text-primary mb-3"></i>
-				<h4 class="h5 fw-bold text-heading">Registro de Frequência dos Alunos</h4>
-				<p class="text-muted small mb-3">O diário de classe permite auditar presenças, faltas justificadas e horas assistidas.</p>
-				<button type="button" class="edu-btn edu-btn-outline" onclick="alert('Protótipo: Relatório de frequência simulado.');">
-					Exportar Frequência da Turma
-				</button>
-			</div>
-		</div>
-
-		<div class="tab-pane fade" id="tab-cohort-evaluations">
-			<div class="edu-card text-center py-5">
-				<i class="bi bi-award fs-1 text-muted mb-3"></i>
-				<h4 class="h5 fw-bold text-heading">Avaliações Aplicadas nesta Turma</h4>
-				<p class="text-muted small mb-3">Acompanhe as médias de notas e desempenho coletivo por instrumento avaliativo.</p>
-				<a href="<?= base_url('admin/avaliacoes') ?>" class="edu-btn edu-btn-primary">
-					Ver Quadro de Avaliações
-				</a>
+		<div class="col-lg-4">
+			<div class="edu-card">
+				<div class="edu-card-header">
+					<h2 class="edu-card-title h6 mb-0">Alterar Status</h2>
+				</div>
+				<div class="edu-card-body">
+					<form action="<?= base_url('admin/turmas/' . $course_class->get_id() . '/status') ?>" method="POST">
+						<div class="mb-3">
+							<label for="quick-class-status" class="edu-form-label">Status Operacional</label>
+							<select class="form-select edu-form-select" id="quick-class-status" name="status" required>
+								<option value="draft" <?= $status_slug === 'draft' ? 'selected' : '' ?>>Rascunho</option>
+								<option value="open_enrollment" <?= $status_slug === 'open_enrollment' ? 'selected' : '' ?>>Inscrições Abertas</option>
+								<option value="in_progress" <?= $status_slug === 'in_progress' ? 'selected' : '' ?>>Em Andamento</option>
+								<option value="completed" <?= $status_slug === 'completed' ? 'selected' : '' ?>>Concluída</option>
+								<option value="cancelled" <?= $status_slug === 'cancelled' ? 'selected' : '' ?>>Cancelada</option>
+							</select>
+						</div>
+						<button type="submit" class="edu-btn edu-btn-primary w-100">
+							<i class="bi bi-check-lg me-1" aria-hidden="true"></i> Atualizar Status
+						</button>
+					</form>
+				</div>
 			</div>
 		</div>
 	</div>

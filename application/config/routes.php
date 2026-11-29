@@ -133,8 +133,11 @@ $route['admin/storage/multipart/concluir'] = 'admin/storage/complete_multipart';
 
 // Turmas
 $route['admin/turmas'] = 'admin/classes/index';
+$route['admin/turmas/dados'] = 'admin/classes/ajax_data';
 $route['admin/turmas/novo'] = 'admin/classes/create';
 $route['admin/turmas/(:num)'] = 'admin/classes/detail/$1';
+$route['admin/turmas/(:num)/editar'] = 'admin/classes/edit/$1';
+$route['admin/turmas/(:num)/status'] = 'admin/classes/toggle_status/$1';
 
 // Avaliações
 $route['admin/avaliacoes'] = 'admin/evaluations/index';

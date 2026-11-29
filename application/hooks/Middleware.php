@@ -83,10 +83,15 @@ class Middleware
 		'admin/modules' => PermissionSlug::COURSES_EDIT,
 		'admin/lessons' => PermissionSlug::COURSES_EDIT,
 		'admin/blocks' => PermissionSlug::COURSES_EDIT,
+		// Turmas
 		'admin/classes' => PermissionSlug::COURSES_VIEW,
 		'admin/evaluations' => PermissionSlug::COURSES_VIEW,
 		'admin/reports' => PermissionSlug::DASHBOARD_VIEW,
 		'admin/turmas' => PermissionSlug::COURSES_VIEW,
+		'admin/turmas/dados' => PermissionSlug::COURSES_VIEW,
+		'admin/turmas/novo' => PermissionSlug::COURSES_CREATE,
+		'admin/turmas/editar' => PermissionSlug::COURSES_EDIT,
+		'admin/turmas/status' => PermissionSlug::COURSES_EDIT,
 		'admin/avaliacoes' => PermissionSlug::COURSES_VIEW,
 		'admin/relatorios' => PermissionSlug::DASHBOARD_VIEW,
 	];
