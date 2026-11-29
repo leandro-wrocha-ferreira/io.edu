@@ -1,6 +1,6 @@
 TICKET: IOEDU-0019
 TIPO: full
-STATUS: RASCUNHO
+STATUS: IMPLEMENTADO
 DEPENDÊNCIAS: IOEDU-0019A
 
 # IOEDU-0019C — Gestão Administrativa de Turmas / Cohorts (IOEDU-0014)
@@ -173,7 +173,7 @@ DEPENDÊNCIAS: IOEDU-0019A
 5. Atualizar `routes.php`, `Middleware.php`, `Classes.php`, views `admin/classes/*.php` e feature tests.
 
 ### Critérios de Aceite
-- [ ] Migrations criam `course_classes` sem campo `slug` e com FK para `courses`.
-- [ ] CRUD completo de turmas funcionando com validação de vagas e janelas de datas.
-- [ ] Nenhum dado mockado restante em `Classes.php`.
-- [ ] Todos os scripts em `.agents/scripts/` e `vendor/bin/phpunit` passam sem violações.
+- [x] Migrations criam `course_classes` sem campo `slug` e com FK para `courses`.
+- [x] CRUD completo de turmas funcionando com validação de vagas e janelas de datas.
+- [x] Nenhum dado mockado restante em `Classes.php`.
+- [x] Todos os scripts em `.agents/scripts/` e `vendor/bin/phpunit` passam sem violações.

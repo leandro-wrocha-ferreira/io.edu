@@ -1,6 +1,6 @@
 TITULO: [FASE 2] Gestão de Turmas (Classes/Cohorts) para Organização de Grupos e Períodos Letivos
 
-STATUS: BACKLOG_FUTURO
+STATUS: CONCLUÍDO
 DEPENDÊNCIA: IOEDU-0011, IOEDU-0012, IOEDU-0013
 
 DESCRIÇÃO:
@@ -52,8 +52,8 @@ Implementar a funcionalidade de Turmas (`course_classes`) como uma camada opcion
 ---
 
 ### CRITÉRIOS DE ACEITE:
-- [ ] Migration cria tabela `course_classes` vinculada a `courses`.
-- [ ] Criação e edição de turmas funcionando como ferramenta de organização de grupos.
-- [ ] Validação de vagas (`limited` exige `max_students > 0`).
-- [ ] Validação de janelas de datas (inscrição e realização).
-- [ ] Testes unitários para regras de domínio de turmas (cobertura >= 80%).
+- [x] Migration cria tabela `course_classes` vinculada a `courses`.
+- [x] Criação e edição de turmas funcionando como ferramenta de organização de grupos.
+- [x] Validação de vagas (`limited` exige `max_students > 0`).
+- [x] Validação de janelas de datas (inscrição e realização).
+- [x] Testes unitários para regras de domínio de turmas (cobertura >= 80%).
