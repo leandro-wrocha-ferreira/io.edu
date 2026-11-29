@@ -64,6 +64,7 @@ class CreateFeatureTest extends FeatureTestCase
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
 		$response->assertDontSee('id="course-slug"');
+		$response->assertDontSee('Estrutura Curricular');
 	}
 
 	/**
@@ -86,6 +87,7 @@ class CreateFeatureTest extends FeatureTestCase
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
 		$response->assertDontSee('id="course-slug"');
+		$response->assertDontSee('Estrutura Curricular');
 	}
 
 	/**
@@ -108,6 +110,7 @@ class CreateFeatureTest extends FeatureTestCase
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
 		$response->assertDontSee('id="course-slug"');
+		$response->assertDontSee('Estrutura Curricular');
 	}
 
 	/**
@@ -128,6 +131,7 @@ class CreateFeatureTest extends FeatureTestCase
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
 		$response->assertDontSee('id="course-slug"');
+		$response->assertDontSee('Estrutura Curricular');
 	}
 
 	/**
@@ -151,6 +155,7 @@ class CreateFeatureTest extends FeatureTestCase
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
 		$response->assertDontSee('id="course-slug"');
+		$response->assertDontSee('Estrutura Curricular');
 	}
 
 	/**
@@ -176,6 +181,7 @@ class CreateFeatureTest extends FeatureTestCase
 		$response->assertOk();
 		$response->assertSee('Novo Curso');
 		$response->assertDontSee('id="course-slug"');
+		$response->assertDontSee('Estrutura Curricular');
 	}
 
 	/**

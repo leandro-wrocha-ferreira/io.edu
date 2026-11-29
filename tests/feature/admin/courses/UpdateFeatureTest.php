@@ -88,6 +88,8 @@ class UpdateFeatureTest extends FeatureTestCase
 		$response_1 = $this->actingAsAdmin()->get('admin/cursos/' . $course_id . '/editar');
 		$response_1->assertOk();
 		$response_1->assertSee('Editar Curso');
+		$response_1->assertSee('Estrutura Curricular');
+		$response_1->assertSee('admin/cursos/' . $course_id . '/conteudo');
 
 		$response_2 = $this->actingAsAdmin()->get('admin/cursos/editar/' . $course_id);
 		$response_2->assertOk();

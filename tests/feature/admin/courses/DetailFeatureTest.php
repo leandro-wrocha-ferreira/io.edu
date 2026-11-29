@@ -77,16 +77,16 @@ class DetailFeatureTest extends FeatureTestCase
 	}
 
 	/**
-	 * Test that admin can view course details successfully.
+	 * Test that admin cannot access disabled course detail view and is redirected.
 	 *
 	 * @return void
 	 */
-	public function test_admin_can_view_course_detail(): void
+	public function test_admin_cannot_access_disabled_course_detail(): void
 	{
 		$course_id = $this->createCourse();
 
 		$response = $this->actingAsAdmin()->get('admin/cursos/' . $course_id);
 
-		$response->assertOk();
+		$response->assertRedirect();
 	}
 }

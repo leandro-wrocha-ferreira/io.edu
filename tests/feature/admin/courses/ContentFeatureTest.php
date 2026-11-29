@@ -87,6 +87,10 @@ class ContentFeatureTest extends FeatureTestCase
 
 		$response_1 = $this->actingAsAdmin()->get('admin/cursos/' . $course_id . '/conteudo');
 		$response_1->assertOk();
+		$response_1->assertSee('Visão Geral');
+		$response_1->assertSee('Estrutura Curricular');
+		$response_1->assertDontSee('Conteúdo Curricular (Hierarquia)');
+		$response_1->assertDontSee('admin/avaliacoes" class="edu-nav-tab"');
 
 		$response_2 = $this->actingAsAdmin()->get('admin/cursos/' . $course_id . '/modulos');
 		$response_2->assertOk();
