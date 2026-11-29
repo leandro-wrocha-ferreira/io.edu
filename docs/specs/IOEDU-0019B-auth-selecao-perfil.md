@@ -1,6 +1,6 @@
 TICKET: IOEDU-0019
 TIPO: full
-STATUS: RASCUNHO
+STATUS: IMPLEMENTADO
 DEPENDÊNCIAS: IOEDU-0019A
 
 # IOEDU-0019B — Autenticação Multi-Perfil e Seleção de Contexto (IOEDU-0009)
@@ -137,7 +137,7 @@ Não aplicável. A tabela pivô `user_roles` (`user_id`, `role_id`) já existe n
 5. Executar scripts de verificação e suíte PHPUnit completa.
 
 ### Critérios de Aceite
-- [ ] Usuário sem papel é bloqueado no login com mensagem padrão `"Invalid credentials"`.
-- [ ] Usuário com 1 papel autentica diretamente para o painel correspondente.
-- [ ] Usuário com múltiplos papéis é direcionado para `entrar/selecionar-perfil` e consegue alternar de contexto na topbar.
-- [ ] Todos os scripts em `.agents/scripts/` e `vendor/bin/phpunit` passam sem violações.
+- [x] Usuário sem papel é bloqueado no login com mensagem padrão `"Invalid credentials"`.
+- [x] Usuário com 1 papel autentica diretamente para o painel correspondente.
+- [x] Usuário com múltiplos papéis é direcionado para `entrar/selecionar-perfil` e consegue alternar de contexto na topbar.
+- [x] Todos os scripts em `.agents/scripts/` e `vendor/bin/phpunit` passam sem violações.
