@@ -4,11 +4,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 use app\domain\exceptions\ValidationException;
 use app\domain\finance\CredentialEncryptionInterface;
+use app\domain\identity\services\SecretEncryptionInterface;
 
 /**
- * CI3 Library providing AES-256-GCM symmetric encryption for payment credentials.
+ * CI3 Library providing AES-256-GCM symmetric encryption for sensitive credentials.
  */
-class Credential_encryption_library implements CredentialEncryptionInterface
+class Credential_encryption_library implements CredentialEncryptionInterface, SecretEncryptionInterface
 {
 	private const CIPHER = 'aes-256-gcm';
 	private const IV_LENGTH = 12; // 96-bit nonce for GCM

@@ -32,6 +32,7 @@ class UserMapperTest extends TestCase
 			'created_at' => '2026-09-01 10:00:00',
 			'updated_at' => '2026-09-02 11:00:00',
 			'deleted_at' => null,
+			'email_verified_at' => '2026-09-01 10:05:00',
 		]);
 
 		$user = UserMapper::to_entity($dto);
@@ -41,6 +42,7 @@ class UserMapperTest extends TestCase
 		$this->assertEquals('John Doe', $user->get_name());
 		$this->assertEquals('john@example.com', (string) $user->get_email());
 		$this->assertTrue($user->is_active());
+		$this->assertTrue($user->is_email_verified());
 		$this->assertEquals('admin', $user->get_role());
 		$this->assertEquals(['admin', 'student'], $user->get_roles());
 		$this->assertTrue($user->has_multiple_roles());
@@ -94,6 +96,7 @@ class UserMapperTest extends TestCase
 		$this->assertEquals('Carlos', $data['name']);
 		$this->assertEquals('carlos@example.com', $data['email']);
 		$this->assertEquals(1, $data['is_active']);
+		$this->assertNull($data['email_verified_at']);
 		$this->assertNotEmpty($data['password']);
 	}
 
@@ -105,11 +108,13 @@ class UserMapperTest extends TestCase
 	public function test_to_database_update(): void
 	{
 		$user = User::create('Carlos Updated', new Email('carlos2@example.com'), 'pass456', 5);
+		$user->mark_email_verified();
 		$data = UserMapper::to_database_update($user);
 
 		$this->assertEquals('Carlos Updated', $data['name']);
 		$this->assertEquals('carlos2@example.com', $data['email']);
 		$this->assertEquals(1, $data['is_active']);
+		$this->assertNotNull($data['email_verified_at']);
 		$this->assertNull($data['deleted_at']);
 	}
 }

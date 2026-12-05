@@ -38,6 +38,7 @@ class SwitchRoleFeatureTest extends FeatureTestCase
 			'email' => $email,
 			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
 			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);

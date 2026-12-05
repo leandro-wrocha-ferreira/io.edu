@@ -45,6 +45,7 @@ $module_labels = [
 	'roles' => ['label' => 'Perfis e Permissões', 'icon' => 'bi-shield-check'],
 	'courses' => ['label' => 'Cursos & Currículo', 'icon' => 'bi-journal-bookmark'],
 	'categories' => ['label' => 'Categorias Pedagógicas', 'icon' => 'bi-tags'],
+	'notifications' => ['label' => 'Mural de Avisos e Notificações', 'icon' => 'bi-megaphone'],
 ];
 
 if (!empty($permissions)) {

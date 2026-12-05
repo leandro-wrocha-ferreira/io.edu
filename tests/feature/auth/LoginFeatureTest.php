@@ -146,6 +146,7 @@ class LoginFeatureTest extends FeatureTestCase
 			'email' => $email,
 			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
 			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);
@@ -182,6 +183,7 @@ class LoginFeatureTest extends FeatureTestCase
 			'email' => $email,
 			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
 			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);
@@ -218,6 +220,7 @@ class LoginFeatureTest extends FeatureTestCase
 			'email' => $email,
 			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
 			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);
@@ -246,6 +249,7 @@ class LoginFeatureTest extends FeatureTestCase
 			'email' => $email,
 			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
 			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
 			'created_at' => date('Y-m-d H:i:s'),
 			'updated_at' => date('Y-m-d H:i:s'),
 		]);
@@ -271,5 +275,124 @@ class LoginFeatureTest extends FeatureTestCase
 		$response->assertSessionMissing('logged_in');
 		$response->assertSessionHas('pending_role_selection', true);
 		$response->assertSessionHas('pending_user_id', $user_id);
+	}
+
+	/**
+	 * Test that login is blocked when user email is not verified.
+	 *
+	 * @return void
+	 */
+	public function test_login_fails_when_email_is_not_verified(): void
+	{
+		$email = 'unverified_' . time() . '@ioedu.com.br';
+		$raw_password = 'PasswordUnverified123!';
+
+		$user_id = $this->haveInDatabase('users', [
+			'name' => 'Usuário Não Verificado',
+			'email' => $email,
+			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
+			'is_active' => 1,
+			'email_verified_at' => null,
+			'created_at' => date('Y-m-d H:i:s'),
+			'updated_at' => date('Y-m-d H:i:s'),
+		]);
+
+		$student_role_id = (int) $this->grabFromDatabase('roles', 'id', ['slug' => 'student']);
+		$this->haveInDatabase('user_roles', [
+			'user_id' => $user_id,
+			'role_id' => $student_role_id,
+		]);
+
+		$response = $this->withHeader('Referer', 'http://localhost:8080/entrar')->post('entrar', [
+			'email' => $email,
+			'password' => $raw_password,
+		]);
+
+		$response->assertRedirect('entrar');
+		$response->assertSessionMissing('logged_in');
+		$response->assertSessionHas('error');
+	}
+
+	/**
+	 * Test login view renders active magic link button and hides disabled Google and Microsoft buttons.
+	 *
+	 * @return void
+	 */
+	public function test_login_form_renders_magic_link_and_hides_disabled_oauth_buttons(): void
+	{
+		$response = $this->get('entrar');
+
+		$response->assertOk();
+		$response->assertSee('entrar/link-magico');
+		$response->assertSee('Entrar com Link Mágico');
+		$response->assertDontSee('btn-oauth-google');
+		$response->assertDontSee('btn-oauth-microsoft');
+	}
+
+	/**
+	 * Test password login fails cleanly when passwordless user tries to sign in with password.
+	 *
+	 * @return void
+	 */
+	public function test_passwordless_user_cannot_login_with_password(): void
+	{
+		$email = 'passwordless_' . time() . '@ioedu.com.br';
+		$user_id = $this->haveInDatabase('users', [
+			'name' => 'Usuário Sem Senha',
+			'email' => $email,
+			'password' => null,
+			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
+		]);
+
+		$student_role_id = (int) $this->grabFromDatabase('roles', 'id', ['slug' => 'student']);
+		$this->haveInDatabase('user_roles', [
+			'user_id' => $user_id,
+			'role_id' => $student_role_id,
+		]);
+
+		$response = $this->withHeader('Referer', 'http://localhost:8080/entrar')->post('entrar', [
+			'email' => $email,
+			'password' => 'QualquerSenha123!',
+		]);
+
+		$response->assertRedirect('entrar');
+		$response->assertSessionMissing('logged_in');
+		$response->assertSessionHas('error');
+	}
+
+	/**
+	 * Test password login is blocked when password authentication method is disabled.
+	 *
+	 * @return void
+	 */
+	public function test_password_login_is_blocked_when_password_method_is_disabled(): void
+	{
+		$this->db->where('provider', 'password')->update('auth_provider_settings', ['is_enabled' => 0]);
+
+		$email = 'pwd_disabled_' . time() . '@ioedu.com.br';
+		$raw_password = 'PasswordAdmin123!';
+		$user_id = $this->haveInDatabase('users', [
+			'name' => 'Admin Teste',
+			'email' => $email,
+			'password' => password_hash($raw_password, PASSWORD_BCRYPT),
+			'is_active' => 1,
+			'email_verified_at' => date('Y-m-d H:i:s'),
+		]);
+
+		$admin_role_id = (int) $this->grabFromDatabase('roles', 'id', ['slug' => 'admin']);
+		$this->haveInDatabase('user_roles', [
+			'user_id' => $user_id,
+			'role_id' => $admin_role_id,
+		]);
+
+		$response = $this->withHeader('Referer', 'http://localhost:8080/entrar')->post('entrar', [
+			'email' => $email,
+			'password' => $raw_password,
+		]);
+
+		$response->assertRedirect('entrar');
+		$response->assertSessionMissing('logged_in');
+		$response->assertSessionHas('error');
 	}
 }

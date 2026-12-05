@@ -35,6 +35,8 @@ class PermissionSlugTest extends TestCase
 		$this->assertSame('categories.create', PermissionSlug::CATEGORIES_CREATE);
 		$this->assertSame('categories.edit', PermissionSlug::CATEGORIES_EDIT);
 		$this->assertSame('categories.delete', PermissionSlug::CATEGORIES_DELETE);
+		$this->assertSame('auth_settings.view', PermissionSlug::AUTH_SETTINGS_VIEW);
+		$this->assertSame('auth_settings.edit', PermissionSlug::AUTH_SETTINGS_EDIT);
 	}
 
 	/**
@@ -63,6 +65,11 @@ class PermissionSlugTest extends TestCase
 			'categories.create',
 			'categories.edit',
 			'categories.delete',
+			'notifications.view',
+			'notifications.create',
+			'notifications.delete',
+			'auth_settings.view',
+			'auth_settings.edit',
 		];
 		$this->assertSame($expected, PermissionSlug::ALL);
 	}
