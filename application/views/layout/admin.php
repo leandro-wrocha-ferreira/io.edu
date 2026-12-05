@@ -132,6 +132,16 @@
 							<span class="nav-link-label">Avaliações</span>
 						</a>
 					</li>
+					<li class="nav-item" role="none">
+						<a class="nav-link <?= ($seg2 === 'avisos' && $this->uri->segment(3) !== 'recebidos') ? 'active' : '' ?>"
+						   href="<?= base_url('admin/avisos') ?>"
+						   role="menuitem"
+						   title="Mural de Avisos"
+						   <?= ($seg2 === 'avisos' && $this->uri->segment(3) !== 'recebidos') ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-megaphone" aria-hidden="true"></i>
+							<span class="nav-link-label">Mural de Avisos</span>
+						</a>
+					</li>
 
 					<li class="nav-item nav-section" role="none">
 						<span class="nav-section-title">Controladoria & Financeiro</span>
@@ -188,6 +198,16 @@
 						   <?= $seg2 === 'perfis' ? 'aria-current="page"' : '' ?>>
 							<i class="bi bi-shield-check" aria-hidden="true"></i>
 							<span class="nav-link-label">Perfis e Permissões</span>
+						</a>
+					</li>
+					<li class="nav-item" role="none">
+						<a class="nav-link <?= $seg2 === 'configuracoes-autenticacao' ? 'active' : '' ?>"
+						   href="<?= base_url('admin/configuracoes-autenticacao') ?>"
+						   role="menuitem"
+						   title="Autenticação & SSO"
+						   <?= $seg2 === 'configuracoes-autenticacao' ? 'aria-current="page"' : '' ?>>
+							<i class="bi bi-shield-lock" aria-hidden="true"></i>
+							<span class="nav-link-label">Autenticação & SSO</span>
 						</a>
 					</li>
 					<li class="nav-item" role="none">
@@ -259,7 +279,23 @@
 					</nav>
 				</div>
 
+				<?php
+				$unread_announcements_count = isset($unread_announcements_count)
+					? (int) $unread_announcements_count
+					: 0;
+				?>
 				<div class="header-actions">
+					<a href="<?= base_url('admin/avisos/recebidos') ?>"
+					   class="admin-topbar-icon-btn position-relative"
+					   title="Notificações Recebidas"
+					   aria-label="Notificações Recebidas">
+						<i class="bi bi-bell" aria-hidden="true"></i>
+						<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill <?= $unread_announcements_count > 0 ? '' : 'd-none' ?>"
+						      data-unread-badge="nav"
+						      style="background-color: var(--edu-danger); color: var(--edu-text-inverted); font-size: 0.65rem;">
+							<?= $unread_announcements_count > 99 ? '99+' : $unread_announcements_count ?>
+						</span>
+					</a>
 					<a href="<?= base_url('cursos') ?>"
 					   class="admin-topbar-icon-btn"
 					   target="_blank"
