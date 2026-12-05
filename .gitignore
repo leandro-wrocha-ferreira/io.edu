@@ -39,3 +39,6 @@ GEMINI.md
 # Uploads
 public/uploads/*
 !public/uploads/.gitkeep
+
+# Composer Auth
+auth.json
