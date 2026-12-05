@@ -1,4 +1,5 @@
 TITULO: Modernização do Layout Frontend: Redesign Visual da Home, Login e Dashboard
+STATUS: CONCLUÍDO
 
 DESCRIÇÃO:
 Modernizar a interface frontend da plataforma educacional (LMS), elevando o padrão estético, usabilidade, responsividade e consistência visual das páginas principais do sistema: Home (Landing Page), Página de Login e Dashboards (Admin e Aluno), respeitando a paleta centralizada (Light/Dark mode) definida na skill `.agents/skills/ci3-ui/SKILL.md`.

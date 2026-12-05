@@ -1,4 +1,5 @@
 TITULO: Padronização de Exceções em Inglês e Tradução Dinâmica por Localidade do Usuário
+STATUS: CONCLUÍDO
 
 DESCRIÇÃO:
 Padronizar o lançamento de todas as exceções do sistema (camadas de Domínio, Casos de Uso e Apresentação) para o idioma inglês, eliminando mensagens em português diretamente no código PHP, e implementar um mecanismo de tradução dinâmica na camada de apresentação (`MY_Controller`) baseado na localidade do usuário (padrão EN; se o usuário for do Brasil, retornar PT-BR; para qualquer outro país, retornar EN).

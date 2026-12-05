@@ -49,14 +49,14 @@ Este ticket centraliza e unifica como subtarefas a entrega de três demandas ess
 
 ### 2. ESTRUTURAÇÃO DAS SUBTAREFAS INTEGRADAS:
 
-#### TAREFA A: Atualização Estrutural do Layout Master Administrativo (`layout/admin.php`)
+#### TAREFA A: Atualização Estrutural do Layout Master Administrativo (`layout/admin.php`) — `[CONCLUÍDO — IOEDU-0019A]`
 - Atualizar a estrutura HTML/CSS da Sidebar, Topbar e Page Header para refletir a nova organização de blocos e navegação observada no Stitch:
   - Menu lateral colapsável com agrupamentos lógicos de módulos.
   - Barra superior contendo breadcrumbs contextuais, ações rápidas e avatar com menu do usuário.
   - Manter rigorosamente a paleta de cores e tokens `--edu-*` existentes, garantindo compatibilidade total com os modos Claro e Escuro já implementados.
 - Reorganizar a grade e os cards de métricas do Dashboard Principal (`admin/dashboard.php`) conforme o *Painel Operacional Executivo*.
 
-#### TAREFA B: Fluxo de Autenticação e Seleção de Contexto (IOEDU-0009)
+#### TAREFA B: Fluxo de Autenticação e Seleção de Contexto (IOEDU-0009) — `[CONCLUÍDO — IOEDU-0019B]`
 - **Bloqueio de Usuário Sem Perfil**:
   - Usuários sem perfil/papel atribuído não podem autenticar, recebendo mensagem padrão de credenciais inválidas.
 - **Login de Contexto Direto para Perfil Único**:
@@ -67,7 +67,7 @@ Este ticket centraliza e unifica como subtarefas a entrega de três demandas ess
 - **Alternador de Contexto na Topbar**:
   - Atalho no dropdown do usuário no painel administrativo para alternar entre perfis disponíveis sem necessidade de logout.
 
-#### TAREFA C: Gestão Administrativa de Turmas / Cohorts (IOEDU-0014)
+#### TAREFA C: Gestão Administrativa de Turmas / Cohorts (IOEDU-0014) — `[CONCLUÍDO — IOEDU-0019C]`
 - **Modelagem de Domínio e Banco de Dados**:
   - Migration para criar a tabela `course_classes` (`id`, `course_id`, `name`, `slug`, `description`, `status`, `enrollment_limit_type`, `max_students`, `enrollment_starts_at`, `enrollment_ends_at`, `starts_at`, `ends_at`, timestamps).
   - Entidade `CourseClass`, Value Objects de validação e repositório `ClassRepositoryInterface`.
@@ -78,10 +78,10 @@ Este ticket centraliza e unifica como subtarefas a entrega de três demandas ess
   - Layout de listagem e filtros conforme tela Stitch *Gestão de Turmas (MVP Simplificado)*.
   - Layout de formulário conforme tela Stitch *Cadastro e Edição de Turma (MVP Simplificado)* com validação condicional de vagas e janelas de datas.
 
-#### TAREFA D: Composição Curricular Avançada por Turma & Bloco Quiz (IOEDU-0015)
+#### TAREFA D: Composição Curricular Avançada por Turma & Bloco Quiz (IOEDU-0015 — Unificado)
 - **Herança Dinâmica de Conteúdo**:
   - A turma herda 100% da matriz curricular do curso base sem duplicar registros de módulos ou aulas.
-  - Tabela `class_lesson_overrides` para suporte a customizações pontuais (ocultar aulas específicas para aquela turma ou adicionar aulas exclusivas).
+  - Tabela `class_lesson_overrides` para suporte a customizações pontuais em delta: ocultar módulos (`hide_module`), ocultar aulas (`hide_lesson`) ou adicionar aulas exclusivas (`exclusive_lesson`) com vínculo de conteúdo/blocos (`lesson_blocks`) e reflexo no snapshot de matrícula.
 - **Interface de Gestão Curricular da Turma**:
   - Implementar a estrutura da tela Stitch *Disciplinas e Estrutura Curricular da Turma* (`b468daeede6344baa7ab3a988001d976`).
 - **Implementação do Bloco Quiz**:
