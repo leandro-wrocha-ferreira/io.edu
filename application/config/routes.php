@@ -57,7 +57,17 @@ $route['translate_uri_dashes'] = FALSE;
 $route['entrar'] = 'auth/login';
 $route['entrar/selecionar-perfil'] = 'auth/select_role';
 $route['entrar/trocar-perfil'] = 'auth/switch_role';
+$route['entrar/link-magico'] = 'auth/request_magic_link';
+$route['entrar/link-magico/(:any)'] = 'auth/verify_magic_link/$1';
+$route['entrar/oauth/callback/(:any)'] = 'auth/oauth_callback/$1';
+$route['entrar/oauth/(:any)'] = 'auth/oauth_redirect/$1';
 $route['sair'] = 'auth/logout';
+$route['cadastrar'] = 'auth/register';
+$route['confirmar-email/(:any)'] = 'auth/confirm_email/$1';
+$route['reenviar-confirmacao'] = 'auth/resend_confirmation';
+$route['esqueci-minha-senha'] = 'auth/forgot_password';
+$route['redefinir-senha'] = 'auth/reset_password';
+$route['redefinir-senha/(:any)'] = 'auth/reset_password/$1';
 
 // Admin routes
 $route['admin/painel'] = 'admin/dashboard/index';
@@ -98,6 +108,10 @@ $route['admin/configuracoes-pagamento/dados'] = 'admin/payment_configurations/aj
 $route['admin/configuracoes-pagamento/novo'] = 'admin/payment_configurations/create';
 $route['admin/configuracoes-pagamento/editar/(:num)'] = 'admin/payment_configurations/update/$1';
 $route['admin/configuracoes-pagamento/excluir/(:num)'] = 'admin/payment_configurations/delete/$1';
+
+// Configurações de Autenticação
+$route['admin/configuracoes-autenticacao'] = 'admin/auth_settings/index';
+$route['admin/configuracoes-autenticacao/salvar'] = 'admin/auth_settings/update';
 
 // Cursos
 $route['admin/cursos'] = 'admin/courses/index';
@@ -150,11 +164,52 @@ $route['admin/relatorios'] = 'admin/reports/academic';
 $route['admin/relatorios/academicos'] = 'admin/reports/academic';
 $route['admin/relatorios/financeiros'] = 'admin/reports/financial';
 
+// Mural de Avisos e Notificações
+$route['admin/avisos'] = 'admin/announcements/index';
+$route['admin/avisos/dados'] = 'admin/announcements/ajax_data';
+$route['admin/avisos/novo'] = 'admin/announcements/create';
+$route['admin/avisos/alunos-opcoes'] = 'admin/announcements/ajax_students';
+$route['admin/avisos/excluir/(:num)'] = 'admin/announcements/delete/$1';
+$route['admin/avisos/recebidos'] = 'admin/announcements/inbox';
+$route['admin/avisos/recebidos/marcar-lido/(:num)'] = 'admin/announcements/mark_as_read/$1';
+$route['admin/avisos/recebidos/(:num)'] = 'admin/announcements/read_inbox/$1';
+$route['admin/avisos/(:num)'] = 'admin/announcements/detail/$1';
+
 // Student routes
 $route['aluno/painel'] = 'student/dashboard/index';
 $route['aluno/jornadas'] = 'student/dashboard/journeys';
+$route['aluno/aula/(:num)/licao/(:num)/concluir'] = 'student/dashboard/toggle_lesson_completion/$1/$2';
+$route['aluno/aula/(:num)/licao/(:num)/anotacoes'] = 'student/dashboard/save_lesson_note/$1/$2';
+$route['aluno/aula/(:num)/licao/(:num)/progresso'] = 'student/dashboard/update_lesson_progress/$1/$2';
+$route['aluno/aula/(:num)/(:num)'] = 'student/dashboard/classroom/$1/$2';
 $route['aluno/aula/(:any)'] = 'student/dashboard/classroom/$1';
+$route['aluno/matriculas/(:num)/conteudo-obrigatorio'] = 'student/dashboard/mandatory_curriculum/$1';
+$route['aluno/carrinho'] = 'student/cart/index';
+$route['aluno/carrinho/adicionar'] = 'student/cart/add';
+$route['aluno/carrinho/atualizar-turma'] = 'student/cart/update_class';
+$route['aluno/carrinho/remover/(:num)'] = 'student/cart/remove/$1';
+$route['aluno/carrinho/limpar'] = 'student/cart/clear';
+$route['aluno/checkout'] = 'student/checkout/cart';
+$route['aluno/checkout/(:num)'] = 'student/checkout/index/$1';
+$route['aluno/cep/(:any)'] = 'student/checkout/lookup_cep/$1';
+$route['aluno/pedidos'] = 'student/orders/index';
+$route['aluno/pedidos/(:num)'] = 'student/orders/detail/$1';
+$route['aluno/pedidos/(:num)/status'] = 'student/orders/status/$1';
+$route['aluno/certificados'] = 'student/certificates/index';
+$route['aluno/certificados/emitir/(:num)'] = 'student/certificates/issue/$1';
+$route['aluno/certificados/(:num)/pdf'] = 'student/certificates/download_pdf/$1';
+$route['aluno/avisos'] = 'student/announcements/index';
+$route['aluno/avisos/nao-lidas'] = 'student/announcements/unread_count';
+$route['aluno/avisos/marcar-lido/(:num)'] = 'student/announcements/mark_as_read/$1';
+$route['aluno/avisos/(:num)'] = 'student/announcements/detail/$1';
 
 // Public Catalog routes
 $route['cursos'] = 'courses/index';
 $route['cursos/detalhes/(:num)'] = 'courses/detail/$1';
+
+// Public Certificate Validation routes
+$route['certificados/validar'] = 'certificates/verify';
+$route['certificados/validar/(:any)'] = 'certificates/verify/$1';
+
+// Webhooks
+$route['webhooks/pagamento/(:any)'] = 'webhooks/payments/handle/$1';

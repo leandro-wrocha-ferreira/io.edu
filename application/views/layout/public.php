@@ -102,6 +102,20 @@
 					</button>
 
 					<?php if ($this->session->userdata('user_id')): ?>
+						<?php
+						$cart_items_count = isset($cart_items_count) ? (int) $cart_items_count : 0;
+						?>
+						<a href="<?= base_url('aluno/carrinho') ?>"
+						   class="edu-btn edu-btn-ghost p-2 position-relative"
+						   aria-label="Meu Carrinho"
+						   title="Meu Carrinho">
+							<i class="bi bi-cart3 fs-5" aria-hidden="true"></i>
+							<span class="badge rounded-pill position-absolute top-0 start-100 translate-middle <?= $cart_items_count > 0 ? '' : 'd-none' ?>"
+							      data-cart-badge
+							      style="background-color: var(--edu-primary); color: var(--edu-text-inverted); font-size: 0.65rem;">
+								<?= $cart_items_count > 99 ? '99+' : $cart_items_count ?>
+							</span>
+						</a>
 						<a href="<?= base_url('aluno/painel') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
 							<i class="bi bi-speedometer2" aria-hidden="true"></i> Meu Painel
 						</a>
@@ -155,7 +169,7 @@
 					<h6 class="text-edu-heading fw-bold mb-3">Jornadas</h6>
 					<ul class="list-unstyled d-flex flex-column gap-2 fs-7 mb-0">
 						<li><a href="<?= base_url('aluno/jornadas') ?>" class="text-edu-muted">Trilhas de Carreira</a></li>
-						<li><a href="#" class="text-edu-muted">Certificação Oficial</a></li>
+						<li><a href="<?= base_url('certificados/validar') ?>" class="text-edu-muted">Validar Certificado</a></li>
 						<li><a href="#" class="text-edu-muted">Prazos e Requisitos</a></li>
 					</ul>
 				</div>

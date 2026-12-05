@@ -1,7 +1,7 @@
 <!-- Hero Discovery Section -->
-<section class="py-5 bg-edu-surface border-bottom border-edu position-relative overflow-hidden" aria-labelledby="catalog-hero-title">
-	<div class="container py-4">
-		<div class="row align-items-center g-5">
+<section class="py-4 py-lg-5 bg-edu-surface border-bottom border-edu position-relative overflow-hidden" aria-labelledby="catalog-hero-title">
+	<div class="container py-2 py-lg-4">
+		<div class="row align-items-center g-4 g-lg-5">
 			<div class="col-lg-7 animate-fade-up">
 				<span class="edu-badge edu-badge-primary mb-3">
 					<i class="bi bi-mortarboard-fill me-1" aria-hidden="true"></i> Formação Profissional de Elite
@@ -12,12 +12,12 @@
 				<p class="lead text-edu-muted mb-4 fs-6">
 					Cursos estruturados com rigor pedagógico, foco prático e certificações aceitas no mercado corporativo e acadêmico.
 				</p>
-				<div class="d-flex align-items-center gap-3 flex-wrap">
-					<a href="#catalogo" class="edu-btn edu-btn-primary edu-btn-lg">
+				<div class="d-grid d-sm-flex align-items-center gap-2 gap-sm-3">
+					<a href="#catalogo" class="edu-btn edu-btn-primary edu-btn-lg justify-content-center">
 						<i class="bi bi-compass" aria-hidden="true"></i> Explorar Catálogo
 					</a>
-					<a href="<?= base_url('aluno/jornadas') ?>" class="edu-btn edu-btn-secondary edu-btn-lg">
-						Conhecer Trilhas & Prazos
+					<a href="<?= base_url('aluno/jornadas') ?>" class="edu-btn edu-btn-secondary edu-btn-lg justify-content-center">
+						Conhecer Trilhas &amp; Prazos
 					</a>
 				</div>
 			</div>
@@ -33,11 +33,11 @@
 						</div>
 					</div>
 					<p class="fs-7 text-white-50 mb-3">
-						Estude online com o suporte de mestres e doutores, materiais em PDF e sala de aula virtual com acesso 24h.
+						Estude online com o suporte de especialistas, materiais completos e sala de aula virtual com acesso 24h.
 					</p>
 					<div class="d-flex align-items-center justify-content-between pt-3 border-top border-white-50 fs-7">
-						<span><i class="bi bi-people-fill me-1"></i> +5.000 Alunos</span>
-						<span><i class="bi bi-star-fill text-warning me-1"></i> Nota 4.9/5</span>
+						<span><i class="bi bi-collection-play-fill me-1"></i> <?= (int) ($total_courses ?? 0) ?> Cursos Ativos</span>
+						<span><i class="bi bi-shield-check me-1"></i> Matrícula Imediata</span>
 					</div>
 				</div>
 			</div>
@@ -46,333 +46,160 @@
 </section>
 
 <!-- Filter & Courses Grid Section -->
-<section class="py-5" id="catalogo" aria-labelledby="catalog-courses-title">
+<section class="py-4 py-lg-5" id="catalogo" aria-labelledby="catalog-courses-title">
 	<div class="container">
-		<!-- Section Header -->
-		<div class="d-flex align-items-end justify-content-between mb-4 flex-wrap gap-3">
+		<div class="d-flex align-items-end justify-content-between mb-3 mb-lg-4 flex-wrap gap-2">
 			<div>
 				<span class="edu-badge edu-badge-neutral mb-2">Vitrine de Cursos</span>
 				<h2 class="h3 fw-bold text-edu-heading mb-1" id="catalog-courses-title">Explore Nossas Especializações</h2>
 				<p class="text-edu-muted fs-7 mb-0">Selecione uma área de conhecimento para filtrar os cursos disponíveis.</p>
 			</div>
 			<div class="fs-7 text-edu-muted">
-				Mostrando <strong>6</strong> cursos selecionados
+				Mostrando <strong><?= (int) ($total_courses ?? 0) ?></strong> curso(s) disponível(is)
 			</div>
 		</div>
 
 		<!-- Faceted Filter Bar -->
-		<div class="edu-filter-bar animate-fade-up animate-delay-1">
+		<form method="get" action="<?= base_url('cursos') ?>" class="edu-filter-bar animate-fade-up animate-delay-1">
+			<?php if (!empty($filters['category_id'])): ?>
+				<input type="hidden" name="categoria" value="<?= (int) $filters['category_id'] ?>">
+			<?php endif; ?>
 			<div class="edu-filter-row-top">
-				<!-- Search Input -->
 				<div class="edu-search-wrap">
 					<i class="bi bi-search edu-search-icon" aria-hidden="true"></i>
 					<input type="text"
-					       class="edu-form-control edu-search-input"
-					       placeholder="Buscar por nome do curso, instrutor ou tema..."
-					       aria-label="Buscar cursos">
+						name="busca"
+						class="edu-form-control edu-search-input"
+						placeholder="Buscar por nome do curso ou tema..."
+						value="<?= html_escape($filters['search'] ?? '') ?>"
+						aria-label="Buscar cursos">
 				</div>
 
-				<!-- Select Filters -->
 				<div class="edu-filter-selects">
-					<select class="edu-form-select edu-filter-select" aria-label="Filtrar por Nível">
-						<option value="">Todos os Níveis</option>
-						<option value="iniciante">Iniciante</option>
-						<option value="intermediario">Intermediário</option>
-						<option value="avancado">Avançado</option>
+					<select name="ordenar" class="edu-form-select edu-filter-select" aria-label="Ordenar por" onchange="this.form.submit()">
+						<option value="recentes" <?= ($filters['sort'] ?? '') === 'recentes' ? 'selected' : '' ?>>Lançamentos</option>
+						<option value="menor-preco" <?= ($filters['sort'] ?? '') === 'menor-preco' ? 'selected' : '' ?>>Menor Preço</option>
 					</select>
-
-					<select class="edu-form-select edu-filter-select" aria-label="Ordenar por">
-						<option value="populares">Mais Populares</option>
-						<option value="recentes">Lançamentos</option>
-						<option value="menor-preco">Menor Preço</option>
-					</select>
+					<button type="submit" class="edu-btn edu-btn-primary">Filtrar</button>
 				</div>
 			</div>
 
-			<!-- Quick Category Pills -->
-			<div class="edu-filter-pills" role="tablist" aria-label="Categorias de cursos">
-				<a href="#" class="edu-filter-pill active" role="tab" aria-selected="true">
-					<i class="bi bi-grid-fill" aria-hidden="true"></i> Todos os Cursos
-				</a>
-				<a href="#" class="edu-filter-pill" role="tab" aria-selected="false">
-					<i class="bi bi-code-slash" aria-hidden="true"></i> Tecnologia & Software
-				</a>
-				<a href="#" class="edu-filter-pill" role="tab" aria-selected="false">
-					<i class="bi bi-shield-check" aria-hidden="true"></i> Direito & Compliance
-				</a>
-				<a href="#" class="edu-filter-pill" role="tab" aria-selected="false">
-					<i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Gestão & Finanças
-				</a>
-				<a href="#" class="edu-filter-pill" role="tab" aria-selected="false">
-					<i class="bi bi-people" aria-hidden="true"></i> Liderança & Pessoas
-				</a>
-				<a href="#" class="edu-filter-pill" role="tab" aria-selected="false">
-					<i class="bi bi-award" aria-hidden="true"></i> Certificações Oficiais
-				</a>
-			</div>
-		</div>
+			<?php if (!empty($categories)): ?>
+				<div class="edu-filter-pills" role="tablist" aria-label="Categorias de cursos">
+					<a href="<?= base_url('cursos') ?>" class="edu-filter-pill <?= empty($filters['category_id']) ? 'active' : '' ?>" role="tab">
+						<i class="bi bi-grid-fill" aria-hidden="true"></i> Todos os Cursos
+					</a>
+					<?php foreach ($categories as $category): ?>
+						<a href="<?= base_url('cursos?categoria=' . (int) $category->get_id()) ?>"
+							class="edu-filter-pill <?= (int) ($filters['category_id'] ?? 0) === (int) $category->get_id() ? 'active' : '' ?>"
+							role="tab">
+							<?= html_escape($category->get_name()) ?>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+		</form>
 
 		<!-- Courses Cards Grid -->
-		<div class="row g-4 mb-5">
-			<!-- Course 1 -->
-			<div class="col-lg-4 col-md-6 animate-fade-up animate-delay-1">
-				<div class="edu-course-card">
-					<div class="edu-course-media">
-						<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
-							<i class="bi bi-laptop fs-1" aria-hidden="true"></i>
-						</div>
-						<span class="edu-badge edu-badge-primary edu-course-category-badge">Tecnologia</span>
-						<button class="edu-course-wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritar">
-							<i class="bi bi-bookmark" aria-hidden="true"></i>
-						</button>
-					</div>
-					<div class="edu-course-body">
-						<div class="edu-course-meta">
-							<span class="edu-course-meta-item"><i class="bi bi-clock" aria-hidden="true"></i> 40h</span>
-							<span class="edu-course-meta-item"><i class="bi bi-collection-play" aria-hidden="true"></i> 28 aulas</span>
-							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.9</span>
-						</div>
-						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/1') ?>">Desenvolvimento Web Moderno com Arquitetura Limpa</a>
-						</h3>
-						<div class="edu-course-instructor">
-							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #4f46e5;">
-								JS
-							</div>
-							<span class="edu-course-instructor-name">Prof. João Silva</span>
-						</div>
-						<div class="edu-course-footer">
-							<div class="edu-course-price-box">
-								<span class="edu-course-installments">12x de R$ 39,90</span>
-								<span class="edu-course-cash-price">ou R$ 399,00 à vista</span>
-							</div>
-							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
-								Ver Detalhes
-							</a>
-						</div>
-					</div>
-				</div>
+		<?php if (empty($courses)): ?>
+			<div class="edu-card p-5 text-center animate-fade-up animate-delay-1">
+				<i class="bi bi-journal-x fs-1 text-edu-muted d-block mb-3"></i>
+				<h3 class="h5 fw-bold text-edu-heading mb-2">Nenhum curso disponível no momento</h3>
+				<p class="text-edu-muted fs-7 mb-3">Tente ajustar os filtros ou volte mais tarde para conferir novos lançamentos.</p>
+				<a href="<?= base_url('cursos') ?>" class="edu-btn edu-btn-secondary">Limpar Filtros</a>
 			</div>
+		<?php else: ?>
+			<div class="row g-3 g-md-4 mb-5">
+				<?php foreach ($courses as $item): ?>
+					<?php
+						$course = $item['course'];
+						$product = $item['product'];
+						$is_logged_in = (bool) $this->session->userdata('logged_in');
+						$checkout_url = $is_logged_in
+							? base_url('aluno/checkout/' . (int) $course->get_id())
+							: base_url('entrar?redirect=' . urlencode('aluno/checkout/' . (int) $course->get_id()));
+						$detail_url = base_url('cursos/detalhes/' . (int) $course->get_id());
+					?>
+					<div class="col-12 col-md-6 col-lg-4 animate-fade-up animate-delay-1">
+						<div class="edu-course-card">
+							<div class="edu-course-media">
+								<?php if ($course->get_image_url()): ?>
+									<img src="<?= html_escape($course->get_image_url()) ?>" alt="<?= html_escape($course->get_title()) ?>" class="edu-course-img">
+								<?php else: ?>
+									<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: var(--edu-primary-gradient);">
+										<i class="bi bi-mortarboard-fill fs-1" aria-hidden="true"></i>
+									</div>
+								<?php endif; ?>
+							</div>
+							<div class="edu-course-body">
+								<div class="d-flex align-items-center justify-content-between gap-2 mb-2 flex-wrap">
+									<span class="edu-badge edu-badge-primary">
+										<?= html_escape($course->get_category_name() ?? 'Formação') ?>
+									</span>
+									<?php if ($product->is_free()): ?>
+										<span class="edu-badge edu-badge-success">Gratuito</span>
+									<?php elseif ($product->get_billing_model()->is_subscription()): ?>
+										<span class="edu-badge edu-badge-accent">Assinatura</span>
+									<?php endif; ?>
+								</div>
 
-			<!-- Course 2 -->
-			<div class="col-lg-4 col-md-6 animate-fade-up animate-delay-2">
-				<div class="edu-course-card">
-					<div class="edu-course-media">
-						<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%);">
-							<i class="bi bi-shield-check fs-1" aria-hidden="true"></i>
-						</div>
-						<span class="edu-badge edu-badge-accent edu-course-category-badge">Compliance</span>
-						<button class="edu-course-wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritar">
-							<i class="bi bi-bookmark" aria-hidden="true"></i>
-						</button>
-					</div>
-					<div class="edu-course-body">
-						<div class="edu-course-meta">
-							<span class="edu-course-meta-item"><i class="bi bi-clock" aria-hidden="true"></i> 24h</span>
-							<span class="edu-course-meta-item"><i class="bi bi-collection-play" aria-hidden="true"></i> 16 aulas</span>
-							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.8</span>
-						</div>
-						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/1') ?>">Segurança da Informação e Proteção de Dados</a>
-						</h3>
-						<div class="edu-course-instructor">
-							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #10b981;">
-								MC
-							</div>
-							<span class="edu-course-instructor-name">Dra. Mariana Costa</span>
-						</div>
-						<div class="edu-course-footer">
-							<div class="edu-course-price-box">
-								<span class="edu-course-installments">12x de R$ 29,90</span>
-								<span class="edu-course-cash-price">ou R$ 299,00 à vista</span>
-							</div>
-							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
-								Ver Detalhes
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+								<h3 class="edu-course-title mb-2">
+									<a href="<?= $detail_url ?>">
+										<?= html_escape($course->get_title()) ?>
+									</a>
+								</h3>
 
-			<!-- Course 3 -->
-			<div class="col-lg-4 col-md-6 animate-fade-up animate-delay-3">
-				<div class="edu-course-card">
-					<div class="edu-course-media">
-						<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%);">
-							<i class="bi bi-briefcase fs-1" aria-hidden="true"></i>
-						</div>
-						<span class="edu-badge edu-badge-warning edu-course-category-badge">Gestão</span>
-						<button class="edu-course-wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritar">
-							<i class="bi bi-bookmark" aria-hidden="true"></i>
-						</button>
-					</div>
-					<div class="edu-course-body">
-						<div class="edu-course-meta">
-							<span class="edu-course-meta-item"><i class="bi bi-clock" aria-hidden="true"></i> 30h</span>
-							<span class="edu-course-meta-item"><i class="bi bi-collection-play" aria-hidden="true"></i> 20 aulas</span>
-							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 5.0</span>
-						</div>
-						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/1') ?>">Gestão de Riscos e Governança Corporativa</a>
-						</h3>
-						<div class="edu-course-instructor">
-							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #ea580c;">
-								RA
-							</div>
-							<span class="edu-course-instructor-name">Prof. Roberto Alves</span>
-						</div>
-						<div class="edu-course-footer">
-							<div class="edu-course-price-box">
-								<span class="edu-course-installments">12x de R$ 34,90</span>
-								<span class="edu-course-cash-price">ou R$ 349,00 à vista</span>
-							</div>
-							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
-								Ver Detalhes
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
+								<p class="text-edu-muted fs-7 mb-3 edu-course-desc">
+									<?= html_escape($course->get_short_description() ?? 'Curso completo com acesso estruturado e certificação.') ?>
+								</p>
 
-			<!-- Course 4 -->
-			<div class="col-lg-4 col-md-6 animate-fade-up animate-delay-1">
-				<div class="edu-course-card">
-					<div class="edu-course-media">
-						<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%);">
-							<i class="bi bi-award fs-1" aria-hidden="true"></i>
-						</div>
-						<span class="edu-badge edu-badge-primary edu-course-category-badge">Liderança</span>
-						<button class="edu-course-wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritar">
-							<i class="bi bi-bookmark" aria-hidden="true"></i>
-						</button>
-					</div>
-					<div class="edu-course-body">
-						<div class="edu-course-meta">
-							<span class="edu-course-meta-item"><i class="bi bi-clock" aria-hidden="true"></i> 18h</span>
-							<span class="edu-course-meta-item"><i class="bi bi-collection-play" aria-hidden="true"></i> 12 aulas</span>
-							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.9</span>
-						</div>
-						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/1') ?>">Liderança Estratégica e Gestão de Pessoas</a>
-						</h3>
-						<div class="edu-course-instructor">
-							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #8b5cf6;">
-								AL
+								<div class="edu-course-footer">
+									<div class="edu-course-price-box">
+										<?php if ($product->is_free()): ?>
+											<strong class="edu-course-installments text-edu-success">Gratuito</strong>
+										<?php else: ?>
+											<strong class="edu-course-installments">
+												<?= html_escape($product->get_price()->format()) ?>
+											</strong>
+											<?php if ($product->get_billing_model()->is_subscription()): ?>
+												<span class="edu-course-cash-price">/ <?= html_escape((string) $product->get_subscription_interval()) ?></span>
+											<?php elseif ($product->get_max_installments()->get_value() > 1): ?>
+												<span class="edu-course-cash-price">em até <?= (int) $product->get_max_installments()->get_value() ?>x</span>
+											<?php endif; ?>
+										<?php endif; ?>
+									</div>
+									<div class="edu-course-actions">
+										<a href="<?= $detail_url ?>" class="edu-btn edu-btn-secondary btn-sm">
+											Detalhes
+										</a>
+										<?php if ($is_logged_in): ?>
+											<form method="post" action="<?= base_url('aluno/carrinho/adicionar') ?>" class="js-add-to-cart-form d-inline m-0">
+												<input type="hidden" name="course_id" value="<?= (int) $course->get_id() ?>">
+												<button type="submit"
+												        class="edu-btn edu-btn-outline btn-sm"
+												        aria-label="Adicionar <?= html_escape($course->get_title()) ?> ao carrinho"
+												        title="Adicionar ao Carrinho">
+													<i class="bi bi-cart-plus" aria-hidden="true"></i>
+												</button>
+											</form>
+										<?php else: ?>
+											<a href="<?= base_url('entrar?redirect=' . urlencode('cursos')) ?>"
+											   class="edu-btn edu-btn-outline btn-sm"
+											   aria-label="Entrar para adicionar <?= html_escape($course->get_title()) ?> ao carrinho"
+											   title="Adicionar ao Carrinho">
+												<i class="bi bi-cart-plus" aria-hidden="true"></i>
+											</a>
+										<?php endif; ?>
+										<a href="<?= $checkout_url ?>" class="edu-btn edu-btn-primary btn-sm">
+											<?= $product->is_free() ? 'Matricular' : 'Comprar' ?>
+										</a>
+									</div>
+								</div>
 							</div>
-							<span class="edu-course-instructor-name">Dra. Ana Luiza Prado</span>
-						</div>
-						<div class="edu-course-footer">
-							<div class="edu-course-price-box">
-								<span class="edu-course-installments">12x de R$ 24,90</span>
-								<span class="edu-course-cash-price">ou R$ 249,00 à vista</span>
-							</div>
-							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
-								Ver Detalhes
-							</a>
 						</div>
 					</div>
-				</div>
+				<?php endforeach; ?>
 			</div>
-
-			<!-- Course 5 -->
-			<div class="col-lg-4 col-md-6 animate-fade-up animate-delay-2">
-				<div class="edu-course-card">
-					<div class="edu-course-media">
-						<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #0f172a 0%, #334155 100%);">
-							<i class="bi bi-diagram-3 fs-1" aria-hidden="true"></i>
-						</div>
-						<span class="edu-badge edu-badge-neutral edu-course-category-badge">Arquitetura</span>
-						<button class="edu-course-wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritar">
-							<i class="bi bi-bookmark" aria-hidden="true"></i>
-						</button>
-					</div>
-					<div class="edu-course-body">
-						<div class="edu-course-meta">
-							<span class="edu-course-meta-item"><i class="bi bi-clock" aria-hidden="true"></i> 36h</span>
-							<span class="edu-course-meta-item"><i class="bi bi-collection-play" aria-hidden="true"></i> 26 aulas</span>
-							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.7</span>
-						</div>
-						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/1') ?>">Microsserviços e Sistemas Distribuídos</a>
-						</h3>
-						<div class="edu-course-instructor">
-							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #334155;">
-								FM
-							</div>
-							<span class="edu-course-instructor-name">Eng. Felipe Mendes</span>
-						</div>
-						<div class="edu-course-footer">
-							<div class="edu-course-price-box">
-								<span class="edu-course-installments">12x de R$ 44,90</span>
-								<span class="edu-course-cash-price">ou R$ 449,00 à vista</span>
-							</div>
-							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
-								Ver Detalhes
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<!-- Course 6 -->
-			<div class="col-lg-4 col-md-6 animate-fade-up animate-delay-3">
-				<div class="edu-course-card">
-					<div class="edu-course-media">
-						<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white" style="background: linear-gradient(135deg, #155e75 0%, #06b6d4 100%);">
-							<i class="bi bi-cpu fs-1" aria-hidden="true"></i>
-						</div>
-						<span class="edu-badge edu-badge-accent edu-course-category-badge">Inovação</span>
-						<button class="edu-course-wishlist-btn" aria-label="Adicionar aos favoritos" title="Favoritar">
-							<i class="bi bi-bookmark" aria-hidden="true"></i>
-						</button>
-					</div>
-					<div class="edu-course-body">
-						<div class="edu-course-meta">
-							<span class="edu-course-meta-item"><i class="bi bi-clock" aria-hidden="true"></i> 25h</span>
-							<span class="edu-course-meta-item"><i class="bi bi-collection-play" aria-hidden="true"></i> 18 aulas</span>
-							<span class="edu-course-meta-item ms-auto text-warning"><i class="bi bi-star-fill" aria-hidden="true"></i> 4.9</span>
-						</div>
-						<h3 class="edu-course-title">
-							<a href="<?= base_url('cursos/detalhes/1') ?>">Inteligência Artificial Aplicada a Negócios</a>
-						</h3>
-						<div class="edu-course-instructor">
-							<div class="edu-course-instructor-avatar d-flex align-items-center justify-content-center text-white fw-bold fs-7" style="background: #06b6d4;">
-								CR
-							</div>
-							<span class="edu-course-instructor-name">Dra. Camila Rocha</span>
-						</div>
-						<div class="edu-course-footer">
-							<div class="edu-course-price-box">
-								<span class="edu-course-installments">12x de R$ 38,90</span>
-								<span class="edu-course-cash-price">ou R$ 389,00 à vista</span>
-							</div>
-							<a href="<?= base_url('cursos/detalhes/1') ?>" class="edu-btn edu-btn-primary edu-btn-sm">
-								Ver Detalhes
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Learning Tracks Callout Banner -->
-		<div class="edu-card p-4 p-md-5 bg-edu-surface border-edu shadow-sm animate-fade-up">
-			<div class="row align-items-center g-4">
-				<div class="col-lg-8">
-					<span class="edu-badge edu-badge-warning mb-2">
-						<i class="bi bi-compass" aria-hidden="true"></i> Trilhas & Jornadas
-					</span>
-					<h3 class="h4 fw-bold text-edu-heading mb-2">Prefere uma formação estruturada com certificação completa?</h3>
-					<p class="text-edu-muted mb-0 fs-6">
-						Conheça nossas Jornadas Integradas com acompanhamento de prazos, módulos complementares e certificação única de especialista.
-					</p>
-				</div>
-				<div class="col-lg-4 text-lg-end">
-					<a href="<?= base_url('aluno/jornadas') ?>" class="edu-btn edu-btn-primary edu-btn-lg">
-						Ver Trilhas Disponíveis <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-					</a>
-				</div>
-			</div>
-		</div>
+		<?php endif; ?>
 	</div>
 </section>

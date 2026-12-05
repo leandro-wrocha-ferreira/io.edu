@@ -76,6 +76,13 @@
 		}
 	</style>
 
+	<!-- Vendor Styles -->
+	<?php if (!empty($vendor_css)): ?>
+		<?php foreach ((array)$vendor_css as $css): ?>
+			<link rel="stylesheet" href="<?= base_url('public/assets/css/' . $css) ?>">
+		<?php endforeach; ?>
+	<?php endif; ?>
+
 	<!-- Page-Specific Styles -->
 	<?php if (!empty($page_css)): ?>
 		<?php foreach ((array)$page_css as $css): ?>
@@ -108,6 +115,31 @@
 					   <?= ($this->uri->segment(2) == 'jornadas') ? 'aria-current="page"' : '' ?>>
 						<i class="bi bi-compass" aria-hidden="true"></i> Trilhas & Jornadas
 					</a>
+					<a href="<?= base_url('aluno/pedidos') ?>"
+					   class="edu-student-nav-link <?= ($this->uri->segment(2) == 'pedidos') ? 'active' : '' ?>"
+					   <?= ($this->uri->segment(2) == 'pedidos') ? 'aria-current="page"' : '' ?>>
+						<i class="bi bi-receipt" aria-hidden="true"></i> Meus Pedidos
+					</a>
+					<a href="<?= base_url('aluno/certificados') ?>"
+					   class="edu-student-nav-link <?= ($this->uri->segment(2) == 'certificados') ? 'active' : '' ?>"
+					   <?= ($this->uri->segment(2) == 'certificados') ? 'aria-current="page"' : '' ?>>
+						<i class="bi bi-award" aria-hidden="true"></i> Meus Certificados
+					</a>
+					<?php
+					$unread_announcements_count = isset($unread_announcements_count)
+						? (int) $unread_announcements_count
+						: 0;
+					?>
+					<a href="<?= base_url('aluno/avisos') ?>"
+					   class="edu-student-nav-link <?= ($this->uri->segment(2) == 'avisos') ? 'active' : '' ?>"
+					   <?= ($this->uri->segment(2) == 'avisos') ? 'aria-current="page"' : '' ?>>
+						<i class="bi bi-megaphone" aria-hidden="true"></i> Avisos
+						<span class="badge rounded-pill ms-1 <?= $unread_announcements_count > 0 ? '' : 'd-none' ?>"
+						      data-unread-badge
+						      style="background-color: var(--edu-danger); color: var(--edu-text-inverted); font-size: 0.7rem;">
+							<?= $unread_announcements_count > 99 ? '99+' : $unread_announcements_count ?>
+						</span>
+					</a>
 					<a href="<?= base_url('cursos') ?>"
 					   class="edu-student-nav-link <?= ($this->uri->segment(1) == 'cursos') ? 'active' : '' ?>">
 						<i class="bi bi-journal-bookmark" aria-hidden="true"></i> Catálogo
@@ -116,6 +148,22 @@
 
 				<!-- User Actions & Theme Toggle -->
 				<div class="d-flex align-items-center gap-2">
+					<?php
+					$cart_items_count = isset($cart_items_count) ? (int) $cart_items_count : 0;
+					?>
+					<!-- Shopping Cart -->
+					<a href="<?= base_url('aluno/carrinho') ?>"
+					   class="edu-btn edu-btn-ghost p-2 position-relative"
+					   aria-label="Meu Carrinho"
+					   title="Meu Carrinho">
+						<i class="bi bi-cart3 fs-5" aria-hidden="true"></i>
+						<span class="badge rounded-pill position-absolute top-0 start-100 translate-middle <?= $cart_items_count > 0 ? '' : 'd-none' ?>"
+						      data-cart-badge
+						      style="background-color: var(--edu-primary); color: var(--edu-text-inverted); font-size: 0.65rem;">
+							<?= $cart_items_count > 99 ? '99+' : $cart_items_count ?>
+						</span>
+					</a>
+
 					<!-- Theme Toggler -->
 					<button class="edu-btn edu-btn-ghost p-2" id="theme-toggle" aria-label="Alternar entre tema claro e escuro" title="Alternar Tema">
 						<i class="bi bi-moon-stars fs-5" aria-hidden="true"></i>
@@ -148,8 +196,32 @@
 								</a>
 							</li>
 							<li>
-								<a class="dropdown-item d-flex align-items-center gap-2" href="<?= base_url('aluno/jornadas') ?>">
-									<i class="bi bi-award text-edu-primary" aria-hidden="true"></i> Minhas Certificações
+								<a class="dropdown-item d-flex align-items-center justify-content-between gap-2" href="<?= base_url('aluno/avisos') ?>">
+									<span class="d-flex align-items-center gap-2">
+										<i class="bi bi-megaphone text-edu-primary" aria-hidden="true"></i> Mural de Avisos
+									</span>
+									<span class="badge rounded-pill <?= $unread_announcements_count > 0 ? '' : 'd-none' ?>"
+									      data-unread-badge="nav"
+									      style="background-color: var(--edu-danger); color: var(--edu-text-inverted); font-size: 0.7rem;">
+										<?= $unread_announcements_count > 99 ? '99+' : $unread_announcements_count ?>
+									</span>
+								</a>
+							</li>
+							<li>
+								<a class="dropdown-item d-flex align-items-center justify-content-between gap-2" href="<?= base_url('aluno/carrinho') ?>">
+									<span class="d-flex align-items-center gap-2">
+										<i class="bi bi-cart3 text-edu-primary" aria-hidden="true"></i> Meu Carrinho
+									</span>
+									<span class="badge rounded-pill <?= $cart_items_count > 0 ? '' : 'd-none' ?>"
+									      data-cart-badge="nav"
+									      style="background-color: var(--edu-primary); color: var(--edu-text-inverted); font-size: 0.7rem;">
+										<?= $cart_items_count > 99 ? '99+' : $cart_items_count ?>
+									</span>
+								</a>
+							</li>
+							<li>
+								<a class="dropdown-item d-flex align-items-center gap-2" href="<?= base_url('aluno/certificados') ?>">
+									<i class="bi bi-award text-edu-primary" aria-hidden="true"></i> Meus Certificados
 								</a>
 							</li>
 							<?php if ($this->session->userdata('is_admin')): ?>
@@ -199,6 +271,38 @@
 	<!-- Main Student Content -->
 	<main class="flex-grow-1 py-4" id="main-content">
 		<div class="container">
+			<?php if ($this->session->flashdata('error')): ?>
+				<div class="edu-alert edu-alert-danger alert-dismissible fade show animate-fade-up mb-3" role="alert" aria-live="polite">
+					<i class="bi bi-exclamation-circle-fill edu-alert-icon" aria-hidden="true"></i>
+					<div class="edu-alert-body"><?= html_escape($this->session->flashdata('error')) ?></div>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+				</div>
+			<?php endif; ?>
+
+			<?php if ($this->session->flashdata('success')): ?>
+				<div class="edu-alert edu-alert-success alert-dismissible fade show animate-fade-up mb-3" role="alert" aria-live="polite">
+					<i class="bi bi-check-circle-fill edu-alert-icon" aria-hidden="true"></i>
+					<div class="edu-alert-body"><?= html_escape($this->session->flashdata('success')) ?></div>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+				</div>
+			<?php endif; ?>
+
+			<?php if ($this->session->flashdata('warning')): ?>
+				<div class="edu-alert edu-alert-warning alert-dismissible fade show animate-fade-up mb-3" role="alert" aria-live="polite">
+					<i class="bi bi-exclamation-triangle-fill edu-alert-icon" aria-hidden="true"></i>
+					<div class="edu-alert-body"><?= html_escape($this->session->flashdata('warning')) ?></div>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+				</div>
+			<?php endif; ?>
+
+			<?php if ($this->session->flashdata('info')): ?>
+				<div class="edu-alert edu-alert-info alert-dismissible fade show animate-fade-up mb-3" role="alert" aria-live="polite">
+					<i class="bi bi-info-circle-fill edu-alert-icon" aria-hidden="true"></i>
+					<div class="edu-alert-body"><?= html_escape($this->session->flashdata('info')) ?></div>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+				</div>
+			<?php endif; ?>
+
 			<?php if (isset($page_name)) { $this->load->view($page_name); } ?>
 		</div>
 	</main>
@@ -233,6 +337,13 @@
 	<!-- Scripts -->
 	<script src="<?= base_url('public/assets/js/bootstrap.bundle.min.js') ?>"></script>
 	<script src="<?= base_url('public/assets/js/http.js') ?>"></script>
+
+	<!-- Vendor Scripts -->
+	<?php if (!empty($vendor_js)): ?>
+		<?php foreach ((array)$vendor_js as $js): ?>
+			<script src="<?= base_url('public/assets/js/' . $js) ?>"></script>
+		<?php endforeach; ?>
+	<?php endif; ?>
 
 	<!-- Page-Specific Scripts -->
 	<?php if (!empty($page_js)): ?>
