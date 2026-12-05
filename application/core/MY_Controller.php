@@ -3,6 +3,9 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 use app\domain\exceptions\AppException;
+use app\factories\ModelFactory;
+use app\usecases\notification\CountUnreadAnnouncementsUseCase;
+use app\usecases\sales\CountCartItemsUseCase;
 
 /**
  * Base Controller for the Application.
@@ -24,6 +27,13 @@ class MY_Controller extends CI_Controller
 		if (!method_exists($this, $method)) {
 			show_404();
 			return;
+		}
+
+		if (!$this->wants_json() && isset($this->load) && isset($this->session) && $this->session->userdata('logged_in')) {
+			$this->load->vars([
+				'unread_announcements_count' => $this->get_unread_announcements_count(),
+				'cart_items_count' => $this->get_cart_items_count(),
+			]);
 		}
 
 		try {
@@ -206,5 +216,45 @@ class MY_Controller extends CI_Controller
 	{
 		$referer = $this->input->server('HTTP_REFERER');
 		return $referer ?: site_url('admin/painel');
+	}
+
+	/**
+	 * Resolve unread announcements count for the currently authenticated user.
+	 *
+	 * @return int
+	 */
+	public function get_unread_announcements_count(): int
+	{
+		if (!isset($this->session) || !$this->session->userdata('logged_in')) {
+			return 0;
+		}
+
+		$user_id = (int) $this->session->userdata('user_id');
+		if ($user_id <= 0) {
+			return 0;
+		}
+
+		$use_case = new CountUnreadAnnouncementsUseCase(ModelFactory::make('announcement_model'));
+		return $use_case->execute($user_id);
+	}
+
+	/**
+	 * Resolve active shopping cart item count for the currently authenticated user.
+	 *
+	 * @return int
+	 */
+	public function get_cart_items_count(): int
+	{
+		if (!isset($this->session) || !$this->session->userdata('logged_in')) {
+			return 0;
+		}
+
+		$user_id = (int) $this->session->userdata('user_id');
+		if ($user_id <= 0) {
+			return 0;
+		}
+
+		$use_case = new CountCartItemsUseCase(ModelFactory::make('cart_model'));
+		return $use_case->execute($user_id);
 	}
 }
