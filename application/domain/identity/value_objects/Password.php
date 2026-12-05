@@ -2,6 +2,7 @@
 
 namespace app\domain\identity\value_objects;
 
+use app\domain\exceptions\ValidationException;
 use InvalidArgumentException;
 
 /**
@@ -62,6 +63,52 @@ class Password
 	 */
 	public static function from_plain_text(string $plain_text): self
 	{
+		return new self($plain_text);
+	}
+
+	/**
+	 * Validate password strength requirements.
+	 *
+	 * Requires at least 8 characters, 1 uppercase letter, 1 lowercase letter,
+	 * 1 numeric digit, and 1 special character.
+	 *
+	 * @param string $plain_text Plain text password
+	 * @return void
+	 * @throws ValidationException When password does not meet strength requirements
+	 */
+	public static function validate_strength(string $plain_text): void
+	{
+		$has_no_edge_whitespace = $plain_text === trim($plain_text);
+		$has_min_length = mb_strlen($plain_text) >= 8;
+		$has_uppercase = preg_match('/[A-Z]/', $plain_text) === 1;
+		$has_lowercase = preg_match('/[a-z]/', $plain_text) === 1;
+		$has_digit = preg_match('/[0-9]/', $plain_text) === 1;
+		$has_special = preg_match('/[^a-zA-Z0-9\s]/', $plain_text) === 1;
+
+		if (
+			!$has_no_edge_whitespace
+			|| !$has_min_length
+			|| !$has_uppercase
+			|| !$has_lowercase
+			|| !$has_digit
+			|| !$has_special
+		) {
+			throw new ValidationException(
+				'Password must be at least 8 characters long and include uppercase, lowercase, number, and special character'
+			);
+		}
+	}
+
+	/**
+	 * Create a Password VO from plain text after enforcing strength rules.
+	 *
+	 * @param string $plain_text Plain text password
+	 * @return self
+	 * @throws ValidationException When password does not meet strength requirements
+	 */
+	public static function from_strong_plain_text(string $plain_text): self
+	{
+		self::validate_strength($plain_text);
 		return new self($plain_text);
 	}
 

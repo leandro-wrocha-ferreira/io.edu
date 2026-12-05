@@ -170,7 +170,7 @@ $config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
 | DO NOT CHANGE THIS UNLESS YOU FULLY UNDERSTAND THE REPERCUSSIONS!!
 |
 */
-$config['permitted_uri_chars'] = 'a-z 0-9~%.:_\-';
+$config['permitted_uri_chars'] = (function_exists('is_cli') && is_cli()) ? 'a-z 0-9~%.:_\-=,' : 'a-z 0-9~%.:_\-';
 
 /*
 |--------------------------------------------------------------------------
@@ -540,3 +540,13 @@ $config['rewrite_short_tags'] = FALSE;
 | Array:		array('10.0.1.200', '192.168.5.0/24')
 */
 $config['proxy_ips'] = '';
+
+/*
+|--------------------------------------------------------------------------
+| Password Reset Expiration
+|--------------------------------------------------------------------------
+|
+| Lifetime in minutes for password reset tokens.
+|
+*/
+$config['password_reset_expiration_minutes'] = (int) (getenv('PASSWORD_RESET_EXPIRATION_MINUTES') ?: 60);
