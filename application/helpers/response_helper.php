@@ -52,3 +52,31 @@ if (!function_exists('wants_json_response')) {
 		return false;
 	}
 }
+
+if (!function_exists('response_pdf')) {
+	/**
+	 * Send a standardized PDF binary response.
+	 *
+	 * @param string $pdf_binary Raw PDF binary payload
+	 * @param string $filename Download filename (e.g. certificado-CERT-XXXX.pdf)
+	 * @param bool $inline Render inline in browser instead of forcing attachment download
+	 * @return void
+	 */
+	function response_pdf(string $pdf_binary, string $filename, bool $inline = false): void
+	{
+		$safe_filename = preg_replace('/[^a-zA-Z0-9._-]/', '_', basename($filename));
+		if ($safe_filename === '' || $safe_filename === '.' || $safe_filename === '..') {
+			$safe_filename = 'certificate.pdf';
+		}
+
+		$disposition = $inline ? 'inline' : 'attachment';
+
+		$CI =& get_instance();
+		$CI->output
+			->set_status_header(200)
+			->set_header('Content-Type: application/pdf', TRUE)
+			->set_header('Content-Disposition: ' . $disposition . '; filename="' . $safe_filename . '"', TRUE)
+			->set_header('Content-Length: ' . strlen($pdf_binary), TRUE)
+			->set_output($pdf_binary);
+	}
+}
