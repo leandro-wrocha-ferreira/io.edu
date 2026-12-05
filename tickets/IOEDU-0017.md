@@ -1,6 +1,6 @@
 TITULO: Fluxo de Pedidos, Compras, Matrículas e Processamento de Pagamentos
 
-STATUS: BACKLOG_FUTURO
+STATUS: CONCLUÍDO
 DEPENDÊNCIA: IOEDU-0013
 
 DESCRIÇÃO:

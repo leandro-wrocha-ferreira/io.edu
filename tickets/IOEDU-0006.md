@@ -1,4 +1,5 @@
 TITULO: Investigação Arquitetural de Rotas Bilíngues no CodeIgniter 3 (EN / PT-BR)
+STATUS: BACKLOG
 
 DESCRIÇÃO:
 Realizar uma investigação técnica e arquitetural detalhada sobre o funcionamento do roteamento de URIs no CodeIgniter 3 (`CI_Router`, `CI_URI`, `application/config/routes.php`), avaliando estratégias viáveis para suportar rotas duplas/bilíngues apontando para o mesmo controller (uma rota canônica em inglês e outra em português brasileiro para usuários do Brasil).

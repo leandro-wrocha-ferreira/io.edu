@@ -1,6 +1,6 @@
 TITULO: Estrutura de Conteúdo do Curso (Módulos, Aulas e Blocos de Aprendizagem)
 
-STATUS: BACKLOG
+STATUS: CONCLUÍDO
 DEPENDÊNCIA: IOEDU-0011
 
 DESCRIÇÃO:
@@ -156,9 +156,9 @@ Exemplo prático de blocos em uma aula:
 ---
 
 ### CRITÉRIOS DE ACEITE:
-- [ ] Migration cria tabelas `course_modules`, `course_lessons` e `lesson_blocks` com integridade referencial, índices e triggers de timestamp.
-- [ ] CRUD e reordenação de módulos funcionando de forma isolada por curso.
-- [ ] CRUD e reordenação de aulas funcionando de forma isolada por módulo.
-- [ ] Adição, edição, remoção e reordenação atômica de blocos de conteúdo (vídeo, texto, anexo, quiz) por aula.
-- [ ] Endpoints assíncronos respondendo com tratamento semântico de erros e HTTP status codes via `MY_Controller`.
-- [ ] Suite de testes unitários cobrindo todas as regras de negócio dos use cases e entidades (cobertura >= 80%).
+- [x] Migration cria tabelas `course_modules`, `course_lessons` e `lesson_blocks` com integridade referencial, índices e triggers de timestamp.
+- [x] CRUD e reordenação de módulos funcionando de forma isolada por curso.
+- [x] CRUD e reordenação de aulas funcionando de forma isolada por módulo.
+- [x] Adição, edição, remoção e reordenação atômica de blocos de conteúdo (vídeo, texto, anexo, quiz) por aula.
+- [x] Endpoints assíncronos respondendo com tratamento semântico de erros e HTTP status codes via `MY_Controller`.
+- [x] Suite de testes unitários cobrindo todas as regras de negócio dos use cases e entidades (cobertura >= 80%).
