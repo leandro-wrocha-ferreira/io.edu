@@ -155,6 +155,65 @@ class Course_class_model extends MY_Model implements ClassRepositoryInterface
 	}
 
 	/**
+	 * Find a class by ID with a pessimistic row lock for update.
+	 *
+	 * @param int $id Class ID
+	 * @return CourseClass|null
+	 */
+	public function find_by_id_for_update(int $id): ?CourseClass
+	{
+		$sql = "SELECT course_classes.*, courses.title AS course_title
+			FROM `course_classes`
+			LEFT JOIN `courses` ON `courses`.`id` = `course_classes`.`course_id`
+			WHERE `course_classes`.`id` = ?
+			AND `course_classes`.`deleted_at` IS NULL
+			LIMIT 1
+			FOR UPDATE";
+
+		$row = $this->db->query($sql, [$id])->row_array();
+		if (!$row) {
+			return null;
+		}
+
+		return CourseClassMapper::to_entity(new CourseClassDatabase($row));
+	}
+
+	/**
+	 * Find all classes with open_enrollment status for a course.
+	 *
+	 * @param int $course_id Course ID
+	 * @return array<CourseClass>
+	 */
+	public function find_open_by_course_id(int $course_id): array
+	{
+		$rows = $this->db->select('course_classes.*, courses.title AS course_title')
+			->from($this->table)
+			->join('courses', 'courses.id = course_classes.course_id', 'left')
+			->where('course_classes.course_id', $course_id)
+			->where('course_classes.status', 'open_enrollment')
+			->where('course_classes.deleted_at IS NULL', null, false)
+			->order_by('course_classes.starts_at', 'ASC')
+			->get()
+			->result_array();
+
+		return CourseClassMapper::to_entities($rows);
+	}
+
+	/**
+	 * Count non-deleted classes linked to a course.
+	 *
+	 * @param int $course_id Course ID
+	 * @return int
+	 */
+	public function count_by_course_id(int $course_id): int
+	{
+		return (int) $this->db
+			->where('course_id', $course_id)
+			->where('deleted_at IS NULL', null, false)
+			->count_all_results($this->table);
+	}
+
+	/**
 	 * Count filtered classes for DataTables pagination.
 	 *
 	 * @param string $search Global search term

@@ -201,6 +201,42 @@ class Course_model extends MY_Model implements CourseRepositoryInterface
 	}
 
 	/**
+	 * Find active courses available for sale in the public catalog.
+	 *
+	 * @param array<string, mixed> $filters Optional filters (search, category_id)
+	 * @return array<Course>
+	 */
+	public function find_active_catalog(array $filters = []): array
+	{
+		$this->db->select('courses.*, categories.name AS category_name')
+			->from($this->table)
+			->join('categories', 'categories.id = courses.category_id', 'left')
+			->where('courses.status', 'active')
+			->where('courses.is_available_for_sale', 1)
+			->where('courses.deleted_at IS NULL', null, false);
+
+		if (!empty($filters['category_id'])) {
+			$this->db->where('courses.category_id', (int) $filters['category_id']);
+		}
+
+		if (!empty($filters['search'])) {
+			$search = trim((string) $filters['search']);
+			$this->db->group_start()
+				->like('courses.title', $search)
+				->or_like('courses.short_description', $search)
+				->or_like('categories.name', $search)
+				->group_end();
+		}
+
+		$rows = $this->db
+			->order_by('courses.created_at', 'DESC')
+			->get()
+			->result_array();
+
+		return CourseMapper::to_entities($rows);
+	}
+
+	/**
 	 * Count filtered courses for DataTables pagination.
 	 *
 	 * @param string $search Global search term

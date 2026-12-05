@@ -111,4 +111,29 @@ interface UserRepositoryInterface
 	 * @return array<int> List of role IDs
 	 */
 	public function find_role_ids_by_user_id(int $user_id): array;
+
+	/**
+	 * Find all active, non-deleted user IDs assigned to a specific role slug.
+	 *
+	 * @param string $role_slug Role slug (e.g. 'student')
+	 * @return array<int> List of active user IDs
+	 */
+	public function find_active_ids_by_role_slug(string $role_slug): array;
+
+	/**
+	 * Find all active, non-deleted user IDs assigned to a specific role ID.
+	 *
+	 * @param int $role_id Role ID
+	 * @return array<int> List of active user IDs
+	 */
+	public function find_active_ids_by_role_id(int $role_id): array;
+
+	/**
+	 * Search active, non-deleted student users by name or email.
+	 *
+	 * @param string $search Optional search term
+	 * @param int $limit Maximum results to return
+	 * @return array<User> Matching active student entities
+	 */
+	public function search_active_students(string $search = '', int $limit = 50): array;
 }

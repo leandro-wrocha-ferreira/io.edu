@@ -13,34 +13,25 @@ use tests\feature\FeatureTestCase;
 class DetailFeatureTest extends FeatureTestCase
 {
 	/**
-	 * Test that GET /cursos/detalhes/{slug} renders landing page for valid course.
+	 * Test that GET /cursos/detalhes/{id} renders landing page for valid active course.
 	 *
 	 * @return void
 	 */
 	public function test_course_detail_landing_page_renders_successfully(): void
 	{
-		$category = $this->db->get('categories')->row_array();
-		if (!$category) {
-			$category_id = $this->haveInDatabase('categories', [
-				'name' => 'Categoria Landing ' . time(),
-				'status' => 'active',
-				'created_at' => date('Y-m-d H:i:s'),
-				'updated_at' => date('Y-m-d H:i:s'),
-			]);
-		} else {
-			$category_id = (int) $category['id'];
-		}
+		$category_id = $this->haveInDatabase('categories', [
+			'name' => 'Categoria Landing ' . time(),
+			'status' => 'active',
+		]);
 
-		$slug = 'curso-publico-' . time();
 		$title = 'Curso Público ' . time();
 
 		$course_id = $this->haveInDatabase('courses', [
 			'category_id' => $category_id,
 			'title' => $title,
 			'status' => 'active',
+			'is_available_for_sale' => 1,
 			'access_period_type' => 'lifetime',
-			'created_at' => date('Y-m-d H:i:s'),
-			'updated_at' => date('Y-m-d H:i:s'),
 		]);
 
 		$this->haveInDatabase('products', [
@@ -49,26 +40,65 @@ class DetailFeatureTest extends FeatureTestCase
 			'currency' => 'BRL',
 			'billing_model' => 'one_time',
 			'max_installments' => 1,
-			'created_at' => date('Y-m-d H:i:s'),
-			'updated_at' => date('Y-m-d H:i:s'),
+			'payment_methods' => json_encode([]),
 		]);
 
 		$response = $this->get('cursos/detalhes/' . $course_id);
 
 		$response->assertOk();
-		$response->assertSee('Desenvolvimento Web Moderno');
+		$response->assertSee($title);
 	}
 
 	/**
-	 * Test that accessing course detail with default or custom slug renders successfully.
+	 * Test that paid course detail renders formatted BRL price and buy/enroll button.
 	 *
 	 * @return void
 	 */
-	public function test_course_detail_with_custom_slug_renders_page(): void
+	public function test_paid_course_detail_renders_price_and_enroll_button(): void
 	{
-		$response = $this->get('cursos/detalhes/999');
+		$category_id = $this->haveInDatabase('categories', [
+			'name' => 'Categoria Pago ' . time(),
+			'status' => 'active',
+		]);
+		$course_id = $this->haveInDatabase('courses', [
+			'category_id' => $category_id,
+			'title' => 'Curso Pago Detalhes',
+			'status' => 'active',
+			'is_available_for_sale' => 1,
+			'access_period_type' => 'lifetime',
+		]);
+		$this->haveInDatabase('products', [
+			'course_id' => $course_id,
+			'is_free' => 0,
+			'price_in_cents' => 19900,
+			'currency' => 'BRL',
+			'billing_model' => 'one_time',
+			'max_installments' => 3,
+			'payment_methods' => json_encode(['pix', 'credit_card']),
+		]);
+
+		$response = $this->get('cursos/detalhes/' . $course_id);
 
 		$response->assertOk();
-		$response->assertSee('Desenvolvimento Web Moderno');
+		$response->assertSee('R$ 199,00');
+		$response->assertSee(urlencode('aluno/checkout/' . $course_id));
+		$response->assertSee('Entrar para Matricular-se');
+
+		$logged_response = $this->actingAsStudent()->get('cursos/detalhes/' . $course_id);
+		$logged_response->assertOk();
+		$logged_response->assertSee('aluno/checkout/' . $course_id);
+		$logged_response->assertSee('Matricular-se Agora');
+	}
+
+	/**
+	 * Test that accessing nonexistent course detail returns 404.
+	 *
+	 * @return void
+	 */
+	public function test_nonexistent_course_detail_returns_404(): void
+	{
+		$response = $this->withHeader('X-App-Json', 'application/json')->get('cursos/detalhes/999999');
+
+		$response->assertStatus(404);
 	}
 }
