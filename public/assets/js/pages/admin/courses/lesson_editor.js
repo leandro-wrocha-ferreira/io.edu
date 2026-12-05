@@ -1,5 +1,5 @@
 /**
- * Lesson & Content Blocks Inline Editor with Plyr and Quill — io.edu LMS
+ * Lesson & Content Blocks Inline Editor with Video.js and Quill — io.edu LMS
  * File: public/assets/js/pages/admin/courses/lesson_editor.js
  */
 (function (global) {
@@ -13,7 +13,47 @@
 	const lessonId = parseInt(rootContainer.dataset.lessonId, 10);
 
 	const LessonEditorApp = {
-		plyrInstances: new Map(),
+		videoPlayers: new Map(),
+
+		disposeContainerPlayer: function (container) {
+			if (!container) {
+				return;
+			}
+			const existingPlayer = this.videoPlayers.get(container);
+			if (existingPlayer) {
+				try {
+					existingPlayer.dispose();
+				} catch (error) {
+					console.warn('Falha ao destruir instância anterior do Video.js:', error);
+				}
+				this.videoPlayers.delete(container);
+			}
+		},
+
+		disposePlayersInElement: function (rootElement) {
+			if (!rootElement) {
+				return;
+			}
+			rootElement.querySelectorAll('.edu-video-preview-container').forEach(function (container) {
+				LessonEditorApp.disposeContainerPlayer(container);
+			});
+		},
+
+		pausePlayersInElement: function (rootElement) {
+			if (!rootElement) {
+				return;
+			}
+			rootElement.querySelectorAll('.edu-video-preview-container').forEach(function (container) {
+				const existingPlayer = LessonEditorApp.videoPlayers.get(container);
+				if (existingPlayer && typeof existingPlayer.pause === 'function') {
+					try {
+						existingPlayer.pause();
+					} catch (error) {
+						console.warn('Falha ao pausar instância do Video.js:', error);
+					}
+				}
+			});
+		},
 
 		init: function () {
 			if (global.LessonBlocksReorder) {
@@ -40,12 +80,50 @@
 				});
 			}
 
-			// Initialize Plyr on pre-rendered videos
-			document.querySelectorAll('.js-uploaded-plyr-video').forEach(function (videoEl) {
-				if (typeof Plyr !== 'undefined') {
-					new Plyr(videoEl, {
-						controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen']
+			// Initialize Video.js on pre-rendered uploaded videos
+			document.querySelectorAll('.js-uploaded-preview-video').forEach(function (videoEl) {
+				if (typeof videojs !== 'undefined') {
+					const container = videoEl.closest('.edu-video-preview-container');
+					const player = videojs(videoEl, {
+						controls: true,
+						fluid: false,
+						responsive: true,
 					});
+					if (container) {
+						LessonEditorApp.videoPlayers.set(container, player);
+					}
+				}
+			});
+
+			// Initialize Video.js on pre-rendered YouTube preview videos
+			document.querySelectorAll('.js-youtube-preview-video').forEach(function (videoEl) {
+				if (typeof videojs !== 'undefined') {
+					const rawSource = videoEl.dataset.youtubeId || '';
+					const videoId = global.LessonUploader ? global.LessonUploader.extractYoutubeId(rawSource) : rawSource.trim();
+					if (!videoId) {
+						return;
+					}
+					const container = videoEl.closest('.edu-video-preview-container');
+					const player = videojs(videoEl, {
+						techOrder: ['youtube', 'html5'],
+						controls: true,
+						fluid: false,
+						responsive: true,
+						sources: [{
+							type: 'video/youtube',
+							src: `https://www.youtube.com/watch?v=${videoId}`,
+						}],
+						youtube: {
+							ytControls: 0,
+							enablePrivacyEnhancedMode: true,
+							rel: 0,
+							iv_load_policy: 3,
+							disablekb: 1,
+						},
+					});
+					if (container) {
+						LessonEditorApp.videoPlayers.set(container, player);
+					}
 				}
 			});
 		},
@@ -167,10 +245,12 @@
 			if (mode === 'youtube') {
 				providerInput.value = 'youtube';
 				sectionYoutube.classList.remove('d-none');
+				this.pausePlayersInElement(sectionUpload);
 				sectionUpload.classList.add('d-none');
 			} else {
 				providerInput.value = 'custom';
 				sectionUpload.classList.remove('d-none');
+				this.pausePlayersInElement(sectionYoutube);
 				sectionYoutube.classList.add('d-none');
 			}
 		},
@@ -207,6 +287,11 @@
 
 			if (!videoId) {
 				urlHiddenInput.value = '';
+				const emptyContainer = previewWrapper ? previewWrapper.querySelector('.edu-video-preview-container') : null;
+				if (emptyContainer) {
+					this.disposeContainerPlayer(emptyContainer);
+					emptyContainer.innerHTML = '';
+				}
 				previewWrapper.classList.add('d-none');
 				return;
 			}
@@ -214,29 +299,43 @@
 			urlHiddenInput.value = videoId;
 			previewWrapper.classList.remove('d-none');
 
-			const container = previewWrapper.querySelector('.edu-plyr-container');
-			container.className = 'edu-plyr-container is-youtube';
-			container.innerHTML = `<div class="js-plyr-embed" data-plyr-provider="youtube" data-plyr-embed-id="${videoId}"></div>`;
+			const container = previewWrapper.querySelector('.edu-video-preview-container');
+			if (!container) return;
 
-			const embedElement = container.querySelector('.js-plyr-embed');
-			if (typeof Plyr !== 'undefined' && embedElement) {
-				const playerInstance = new Plyr(embedElement, {
-					controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],
+			this.disposeContainerPlayer(container);
+			container.innerHTML = '<video class="video-js vjs-edu-theme vjs-big-play-centered" playsinline></video>';
+
+			const videoElement = container.querySelector('video');
+			if (typeof videojs !== 'undefined' && videoElement) {
+				const playerInstance = videojs(videoElement, {
+					techOrder: ['youtube', 'html5'],
+					controls: true,
+					fluid: false,
+					responsive: true,
+					sources: [{
+						type: 'video/youtube',
+						src: `https://www.youtube.com/watch?v=${videoId}`,
+					}],
 					youtube: {
-						noCookie: true,
+						ytControls: 0,
+						enablePrivacyEnhancedMode: true,
 						rel: 0,
-						showinfo: 0,
 						iv_load_policy: 3,
-						modestbranding: 1
-					}
+						disablekb: 1,
+					},
 				});
 
-				playerInstance.on('ready', function () {
-					const detectedDuration = Math.round(playerInstance.duration) || 0;
+				this.videoPlayers.set(container, playerInstance);
+
+				const syncDuration = function () {
+					const detectedDuration = Math.round(Number(playerInstance.duration()) || 0);
 					if (detectedDuration > 0 && durationHiddenInput) {
 						durationHiddenInput.value = detectedDuration;
 					}
-				});
+				};
+
+				playerInstance.on('loadedmetadata', syncDuration);
+				playerInstance.on('durationchange', syncDuration);
 			}
 		},
 
@@ -280,19 +379,26 @@
 				urlHiddenInput.value = videoUrl;
 
 				if (existingVideoWrapper) {
+					this.disposePlayersInElement(existingVideoWrapper);
 					existingVideoWrapper.classList.add('d-none');
 				}
 
-				// Render instant Plyr preview for uploaded video
+				// Render instant Video.js preview for uploaded video
 				if (previewDynamic) {
 					previewDynamic.classList.remove('d-none');
-					const plyrContainer = previewDynamic.querySelector('.edu-plyr-container');
-					plyrContainer.innerHTML = `<video class="js-new-video" playsinline controls src="${videoUrl}"></video>`;
-					const videoTag = plyrContainer.querySelector('.js-new-video');
-					if (typeof Plyr !== 'undefined' && videoTag) {
-						new Plyr(videoTag, {
-							controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen']
-						});
+					const previewContainer = previewDynamic.querySelector('.edu-video-preview-container');
+					if (previewContainer) {
+						this.disposeContainerPlayer(previewContainer);
+						previewContainer.innerHTML = `<video class="video-js vjs-edu-theme vjs-big-play-centered js-new-video" playsinline controls src="${videoUrl}"></video>`;
+						const videoTag = previewContainer.querySelector('.js-new-video');
+						if (typeof videojs !== 'undefined' && videoTag) {
+							const playerInstance = videojs(videoTag, {
+								controls: true,
+								fluid: false,
+								responsive: true,
+							});
+							this.videoPlayers.set(previewContainer, playerInstance);
+						}
 					}
 				}
 			} catch (uploadError) {
@@ -357,6 +463,7 @@
 
 			const isCurrentlyEditing = blockItem.classList.contains('is-editing');
 			if (isCurrentlyEditing) {
+				this.pausePlayersInElement(formContainer);
 				blockItem.classList.remove('is-editing', 'is-active-block');
 				blockItem.classList.add('is-collapsed');
 				formContainer.classList.add('d-none');
@@ -459,7 +566,7 @@
 							<small class="text-muted">Insira o ID ou cole o link do YouTube.</small>
 						</div>
 						<div class="youtube-player-preview-wrapper mt-2 d-none">
-							<div class="edu-plyr-container is-youtube"></div>
+							<div class="edu-video-preview-container"></div>
 						</div>
 					</div>
 
@@ -482,7 +589,7 @@
 							</div>
 						</div>
 						<div class="uploaded-video-preview-dynamic d-none mt-2">
-							<div class="edu-plyr-container"></div>
+							<div class="edu-video-preview-container"></div>
 						</div>
 					</div>
 				`;
@@ -566,7 +673,7 @@
 						${fieldsHtml}
 
 						<div class="d-flex justify-content-end gap-2 mt-3 pt-3 border-top">
-							<button type="button" class="edu-btn edu-btn-outline edu-btn-sm" onclick="this.closest('.edu-block-item').remove(); window.LessonEditorApp && window.LessonEditorApp.onBlockRemoved();">
+							<button type="button" class="edu-btn edu-btn-outline edu-btn-sm" onclick="window.LessonEditorApp && window.LessonEditorApp.cancelNewBlock(this)">
 								Cancelar
 							</button>
 							<button type="submit" class="edu-btn edu-btn-primary edu-btn-sm btn-save-block">
@@ -593,6 +700,15 @@
 			if (firstInput) {
 				firstInput.focus();
 			}
+		},
+
+		cancelNewBlock: function (buttonElement) {
+			const blockItem = buttonElement ? buttonElement.closest('.edu-block-item') : null;
+			if (blockItem) {
+				this.disposePlayersInElement(blockItem);
+				blockItem.remove();
+			}
+			this.onBlockRemoved();
 		},
 
 		onBlockRemoved: function () {
@@ -696,7 +812,7 @@
 						if (switchLabel) switchLabel.htmlFor = 'block-req-' + savedBlock.id;
 					}
 
-					const cancelBtn = formElement.querySelector('button[onclick*="onBlockRemoved"], button[onclick*="toggleEditBlock"]');
+					const cancelBtn = formElement.querySelector('button[onclick*="cancelNewBlock"], button[onclick*="onBlockRemoved"], button[onclick*="toggleEditBlock"]');
 					if (cancelBtn) {
 						cancelBtn.setAttribute('onclick', `window.LessonEditorApp && window.LessonEditorApp.toggleEditBlock(${savedBlock.id})`);
 					}
@@ -708,7 +824,10 @@
 					blockItem.classList.remove('is-editing', 'is-active-block');
 					blockItem.classList.add('is-collapsed');
 					const formContainer = blockItem.querySelector('.edu-block-form');
-					if (formContainer) formContainer.classList.add('d-none');
+					if (formContainer) {
+						LessonEditorApp.pausePlayersInElement(formContainer);
+						formContainer.classList.add('d-none');
+					}
 
 					// 4. Subtle success feedback pulse
 					blockItem.classList.add('is-saved-flash');
@@ -742,6 +861,7 @@
 				.then(function () {
 					const blockItem = document.querySelector(`.edu-block-item[data-block-id="${blockId}"]`);
 					if (blockItem) {
+						LessonEditorApp.disposePlayersInElement(blockItem);
 						blockItem.remove();
 					}
 					LessonEditorApp.renumberBlocks();
