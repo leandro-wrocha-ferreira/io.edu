@@ -93,6 +93,19 @@
 	color: var(--edu-primary-hover) !important;
 }
 
+/* Danger Button */
+.edu-btn-danger {
+	background-color: var(--edu-danger);
+	color: #ffffff !important;
+	border-color: var(--edu-danger);
+}
+
+.edu-btn-danger:hover {
+	filter: brightness(0.92);
+	color: #ffffff !important;
+	box-shadow: var(--edu-shadow-sm);
+}
+
 /* Light / On-Header Outline (for high-contrast banners) */
 .edu-btn-outline-white {
 	background: rgba(255, 255, 255, 0.15);
