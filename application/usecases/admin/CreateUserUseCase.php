@@ -72,6 +72,7 @@ class CreateUserUseCase
 		}
 
 		$user = User::create($name, $email_vo, $password);
+		$user->mark_email_verified();
 		$saved_user = $this->user_repository->save($user);
 
 		if (!empty($role_ids)) {

@@ -51,6 +51,7 @@ class CreateUserUseCaseTest extends \PHPUnit\Framework\TestCase
 		$this->assertInstanceOf(User::class, $created_user);
 		$this->assertEquals('Jane Doe', $created_user->get_name());
 		$this->assertEquals('jane@example.com', (string) $created_user->get_email());
+		$this->assertTrue($created_user->is_email_verified());
 		$this->assertEquals([1, 2], $this->mock_user_repository->find_role_ids_by_user_id($created_user->get_id()));
 		$this->assertCount(1, $this->mock_user_repository->find_all());
 	}
