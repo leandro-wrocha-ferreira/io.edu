@@ -200,4 +200,34 @@ class MockCourseRepository implements CourseRepositoryInterface
 		$course->delete();
 		return $this->save($course);
 	}
+
+	/**
+	 * Find active courses available for sale in the public catalog.
+	 *
+	 * @param array<string, mixed> $filters Optional filters
+	 * @return array<Course>
+	 */
+	public function find_active_catalog(array $filters = []): array
+	{
+		$filtered = array_filter($this->rows, function (array $row) use ($filters): bool {
+			if (!empty($row['deleted_at'])) {
+				return false;
+			}
+			if (($row['status'] ?? '') !== 'active' || empty($row['is_available_for_sale'])) {
+				return false;
+			}
+			if (!empty($filters['category_id']) && (int) $row['category_id'] !== (int) $filters['category_id']) {
+				return false;
+			}
+			if (!empty($filters['search'])) {
+				$search = strtolower(trim((string) $filters['search']));
+				if (!str_contains(strtolower((string) ($row['title'] ?? '')), $search)) {
+					return false;
+				}
+			}
+			return true;
+		});
+
+		return CourseMapper::to_entities(array_values($filtered));
+	}
 }

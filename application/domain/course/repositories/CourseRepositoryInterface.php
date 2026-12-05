@@ -84,4 +84,12 @@ interface CourseRepositoryInterface
 	 * @return Course
 	 */
 	public function delete(Course $course): Course;
+
+	/**
+	 * Find active courses available for sale in the public catalog.
+	 *
+	 * @param array<string, mixed> $filters Optional filters (search, category_id)
+	 * @return array<Course>
+	 */
+	public function find_active_catalog(array $filters = []): array;
 }

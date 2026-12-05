@@ -69,4 +69,28 @@ interface ClassRepositoryInterface
 	 * @return CourseClass
 	 */
 	public function delete(CourseClass $course_class): CourseClass;
+
+	/**
+	 * Find a class by ID with a pessimistic row lock for update.
+	 *
+	 * @param int $id Class ID
+	 * @return CourseClass|null
+	 */
+	public function find_by_id_for_update(int $id): ?CourseClass;
+
+	/**
+	 * Find all classes with open_enrollment status for a course.
+	 *
+	 * @param int $course_id Course ID
+	 * @return array<CourseClass>
+	 */
+	public function find_open_by_course_id(int $course_id): array;
+
+	/**
+	 * Count non-deleted classes linked to a course.
+	 *
+	 * @param int $course_id Course ID
+	 * @return int
+	 */
+	public function count_by_course_id(int $course_id): int;
 }

@@ -154,4 +154,51 @@ class MockClassRepository implements ClassRepositoryInterface
 		$course_class->delete();
 		return $this->save($course_class);
 	}
+
+	/**
+	 * Find a class by ID for update.
+	 *
+	 * @param int $id Class ID
+	 * @return CourseClass|null
+	 */
+	public function find_by_id_for_update(int $id): ?CourseClass
+	{
+		return $this->find_by_id($id);
+	}
+
+	/**
+	 * Find all classes with open_enrollment status for a course.
+	 *
+	 * @param int $course_id Course ID
+	 * @return array<CourseClass>
+	 */
+	public function find_open_by_course_id(int $course_id): array
+	{
+		$result = [];
+		foreach ($this->classes as $course_class) {
+			if (!$course_class->is_deleted() && $course_class->get_course_id() === $course_id && (string) $course_class->get_status() === 'open_enrollment') {
+				$result[] = $course_class;
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Count non-deleted classes linked to a course.
+	 *
+	 * @param int $course_id Course ID
+	 * @return int
+	 */
+	public function count_by_course_id(int $course_id): int
+	{
+		$count = 0;
+		foreach ($this->classes as $course_class) {
+			if (!$course_class->is_deleted() && $course_class->get_course_id() === $course_id) {
+				$count++;
+			}
+		}
+
+		return $count;
+	}
 }
