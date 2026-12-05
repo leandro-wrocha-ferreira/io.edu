@@ -3,6 +3,7 @@
 namespace tests\unit\mocks\repositories;
 
 use app\domain\identity\User;
+use app\domain\identity\constants\RoleSlug;
 use app\domain\identity\repositories\UserRepositoryInterface;
 use app\domain\identity\value_objects\Email;
 
@@ -96,7 +97,8 @@ class MockUserRepository implements UserRepositoryInterface
 				$user->get_updated_at(),
 				$user->get_deleted_at(),
 				$user->get_role(),
-				$user->get_roles()
+				$user->get_roles(),
+				$user->get_email_verified_at()
 			);
 			$this->users[] = $persisted;
 			return $persisted;
@@ -243,5 +245,76 @@ class MockUserRepository implements UserRepositoryInterface
 	public function find_role_ids_by_user_id(int $user_id): array
 	{
 		return $this->user_roles[$user_id] ?? [];
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function find_active_ids_by_role_slug(string $role_slug): array
+	{
+		$ids = [];
+		foreach ($this->users as $user) {
+			if (!$user->is_active() || $user->is_deleted()) {
+				continue;
+			}
+			$user_id = (int) $user->get_id();
+			$assigned_slugs = $this->find_role_slugs_by_user_id($user_id);
+			if ($user->has_role($role_slug) || in_array($role_slug, $assigned_slugs, true)) {
+				$ids[] = $user_id;
+			}
+		}
+
+		return array_values(array_unique($ids));
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function find_active_ids_by_role_id(int $role_id): array
+	{
+		$ids = [];
+		foreach ($this->users as $user) {
+			if (!$user->is_active() || $user->is_deleted()) {
+				continue;
+			}
+			$user_id = (int) $user->get_id();
+			if (in_array($role_id, $this->find_role_ids_by_user_id($user_id), true)) {
+				$ids[] = $user_id;
+			}
+		}
+
+		return array_values(array_unique($ids));
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function search_active_students(string $search = '', int $limit = 50): array
+	{
+		$trimmed = trim($search);
+		$matched = [];
+
+		foreach ($this->users as $user) {
+			if (!$user->is_active() || $user->is_deleted()) {
+				continue;
+			}
+			$user_id = (int) $user->get_id();
+			$assigned_slugs = $this->find_role_slugs_by_user_id($user_id);
+			if (!$user->has_role(RoleSlug::STUDENT) && !in_array(RoleSlug::STUDENT, $assigned_slugs, true)) {
+				continue;
+			}
+			if ($trimmed !== '') {
+				$name_match = stripos($user->get_name(), $trimmed) !== false;
+				$email_match = stripos((string) $user->get_email(), $trimmed) !== false;
+				if (!$name_match && !$email_match) {
+					continue;
+				}
+			}
+			$matched[] = $user;
+		}
+
+		usort($matched, static fn(User $first, User $second): int => strcmp($first->get_name(), $second->get_name()));
+
+		return array_slice($matched, 0, max(1, $limit));
 	}
 }

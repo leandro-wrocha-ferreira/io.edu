@@ -172,4 +172,40 @@ class UserTest extends \PHPUnit\Framework\TestCase
 		$this->assertEquals('student', $user->get_role());
 		$this->assertFalse($user->has_multiple_roles());
 	}
+
+	/**
+	 * Test email verification status, timestamp getter, and mark_email_verified lifecycle.
+	 *
+	 * @return void
+	 */
+	public function test_user_email_verification_lifecycle(): void
+	{
+		$user = User::create('Verify User', new Email('verify@example.com'), 'secret123');
+
+		$this->assertFalse($user->is_email_verified());
+		$this->assertNull($user->get_email_verified_at());
+
+		$verified_at = new \DateTime('2026-01-15 10:30:00');
+		$user->mark_email_verified($verified_at);
+
+		$this->assertTrue($user->is_email_verified());
+		$this->assertSame($verified_at, $user->get_email_verified_at());
+	}
+
+	/**
+	 * Test creating a passwordless user (OAuth2 or magic link) with null password.
+	 *
+	 * @return void
+	 */
+	public function test_create_passwordless_user_with_null_password(): void
+	{
+		$user = User::create('Social User', new Email('social@example.com'), null, null, true, null, null, null, 'student');
+
+		$this->assertNull($user->get_password());
+		$this->assertFalse($user->has_password());
+
+		$user->change_password('NewSecret123!');
+		$this->assertTrue($user->has_password());
+		$this->assertTrue($user->get_password()->verify('NewSecret123!'));
+	}
 }

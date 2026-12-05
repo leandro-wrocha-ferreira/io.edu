@@ -20,17 +20,20 @@ class UserMapper
 	 */
 	public static function to_entity(UserDatabase $row): User
 	{
+		$password = $row->password !== null ? Password::from_hash($row->password) : null;
+
 		return User::create(
 			$row->name,
 			new Email($row->email),
-			Password::from_hash($row->password),
+			$password,
 			$row->id ?? null,
 			(bool) $row->is_active,
 			$row->created_at,
 			$row->updated_at,
 			$row->deleted_at ?? null,
 			$row->role ?? null,
-			$row->roles ?? []
+			$row->roles ?? [],
+			$row->email_verified_at ?? null
 		);
 	}
 
@@ -65,8 +68,9 @@ class UserMapper
 		return [
 			'name' => $user->get_name(),
 			'email' => (string) $user->get_email(),
-			'password' => (string) $user->get_password(),
+			'password' => $user->get_password() !== null ? (string) $user->get_password() : null,
 			'is_active' => $user->is_active() ? 1 : 0,
+			'email_verified_at' => $user->get_email_verified_at() ? $user->get_email_verified_at()->format('Y-m-d H:i:s') : null,
 		];
 	}
 
@@ -81,8 +85,9 @@ class UserMapper
 		$data = [
 			'name' => $user->get_name(),
 			'email' => (string) $user->get_email(),
-			'password' => (string) $user->get_password(),
+			'password' => $user->get_password() !== null ? (string) $user->get_password() : null,
 			'is_active' => $user->is_active() ? 1 : 0,
+			'email_verified_at' => $user->get_email_verified_at() ? $user->get_email_verified_at()->format('Y-m-d H:i:s') : null,
 			'deleted_at' => $user->get_deleted_at() ? $user->get_deleted_at()->format('Y-m-d H:i:s') : null,
 		];
 

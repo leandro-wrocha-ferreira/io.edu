@@ -73,6 +73,12 @@ class Middleware
 		'admin/configuracoes-pagamento/editar' => PermissionSlug::COURSES_EDIT,
 		'admin/configuracoes-pagamento/excluir' => PermissionSlug::COURSES_DELETE,
 
+		// Configurações de Autenticação
+		'admin/configuracoes-autenticacao' => PermissionSlug::AUTH_SETTINGS_VIEW,
+		'admin/configuracoes-autenticacao/salvar' => PermissionSlug::AUTH_SETTINGS_EDIT,
+		'admin/auth_settings' => PermissionSlug::AUTH_SETTINGS_VIEW,
+		'admin/auth_settings/update' => PermissionSlug::AUTH_SETTINGS_EDIT,
+
 		// Controller Path Aliases & Future Modules
 		'admin/users' => PermissionSlug::USERS_VIEW,
 		'admin/roles' => PermissionSlug::ROLES_VIEW,
@@ -94,6 +100,15 @@ class Middleware
 		'admin/turmas/status' => PermissionSlug::COURSES_EDIT,
 		'admin/avaliacoes' => PermissionSlug::COURSES_VIEW,
 		'admin/relatorios' => PermissionSlug::DASHBOARD_VIEW,
+
+		// Mural de Avisos e Notificações
+		'admin/announcements' => PermissionSlug::NOTIFICATIONS_VIEW,
+		'admin/avisos' => PermissionSlug::NOTIFICATIONS_VIEW,
+		'admin/avisos/dados' => PermissionSlug::NOTIFICATIONS_VIEW,
+		'admin/avisos/novo' => PermissionSlug::NOTIFICATIONS_CREATE,
+		'admin/avisos/alunos-opcoes' => PermissionSlug::NOTIFICATIONS_CREATE,
+		'admin/avisos/excluir' => PermissionSlug::NOTIFICATIONS_DELETE,
+		'admin/avisos/recebidos' => null,
 	];
 
 	/**
@@ -111,7 +126,7 @@ class Middleware
 		$CI->load->library('session');
 
 		$primary_segment = $CI->uri->segment(1) ?? '';
-		$public_routes = ['', 'entrar', 'sair', 'cursos'];
+		$public_routes = ['', 'entrar', 'sair', 'cadastrar', 'confirmar-email', 'reenviar-confirmacao', 'esqueci-minha-senha', 'redefinir-senha', 'cursos', 'webhooks', 'certificados'];
 
 		if (in_array((string) $primary_segment, $public_routes, true)) {
 			return;
@@ -130,15 +145,19 @@ class Middleware
 		}
 
 		if ($primary_segment === 'admin') {
+			if ($user_role === RoleSlug::STUDENT) {
+				$this->_render_403();
+			}
+
 			$secondary_segment = $CI->uri->segment(2) ?? '';
 			$tertiary_segment = $CI->uri->segment(3) ?? '';
 
 			$full_path = trim("admin/{$secondary_segment}/{$tertiary_segment}", '/');
 			$base_path = trim("admin/{$secondary_segment}", '/');
 
-			$required_permission = $this->route_permission_map[$full_path]
-				?? $this->route_permission_map[$base_path]
-				?? null;
+			$required_permission = array_key_exists($full_path, $this->route_permission_map)
+				? $this->route_permission_map[$full_path]
+				: ($this->route_permission_map[$base_path] ?? null);
 
 			if ($required_permission !== null) {
 				/** @var \User_model $user_model */

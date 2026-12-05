@@ -30,6 +30,13 @@ final class PermissionSlug
 	public const CATEGORIES_EDIT = 'categories.edit';
 	public const CATEGORIES_DELETE = 'categories.delete';
 
+	public const NOTIFICATIONS_VIEW = 'notifications.view';
+	public const NOTIFICATIONS_CREATE = 'notifications.create';
+	public const NOTIFICATIONS_DELETE = 'notifications.delete';
+
+	public const AUTH_SETTINGS_VIEW = 'auth_settings.view';
+	public const AUTH_SETTINGS_EDIT = 'auth_settings.edit';
+
 	public const ALL = [
 		self::DASHBOARD_VIEW,
 		self::USERS_VIEW,
@@ -49,6 +56,11 @@ final class PermissionSlug
 		self::CATEGORIES_CREATE,
 		self::CATEGORIES_EDIT,
 		self::CATEGORIES_DELETE,
+		self::NOTIFICATIONS_VIEW,
+		self::NOTIFICATIONS_CREATE,
+		self::NOTIFICATIONS_DELETE,
+		self::AUTH_SETTINGS_VIEW,
+		self::AUTH_SETTINGS_EDIT,
 	];
 
 	/**

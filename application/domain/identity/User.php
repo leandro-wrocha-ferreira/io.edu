@@ -36,11 +36,11 @@ final class User
 	private Email $email;
 
 	/**
-	 * User's password (Value Object).
+	 * User's password (Value Object), or null for passwordless accounts.
 	 *
-	 * @var Password
+	 * @var Password|null
 	 */
-	private Password $password;
+	private ?Password $password = null;
 
 	/**
 	 * Whether the user account is active.
@@ -48,6 +48,13 @@ final class User
 	 * @var bool
 	 */
 	private bool $is_active = true;
+
+	/**
+	 * Email verification timestamp.
+	 *
+	 * @var DateTime|null
+	 */
+	private ?DateTime $email_verified_at = null;
 
 	/**
 	 * Creation timestamp.
@@ -89,7 +96,7 @@ final class User
 	 *
 	 * @param string $name User's name
 	 * @param Email $email User's email (Value Object)
-	 * @param Password|string $password Plain text password or Password Value Object
+	 * @param Password|string|null $password Plain text password, Password Value Object, or null for passwordless accounts
 	 * @param int|null $id User ID
 	 * @param bool $is_active Active status
 	 * @param DateTime|null $created_at Creation timestamp
@@ -97,30 +104,39 @@ final class User
 	 * @param DateTime|null $deleted_at Deletion timestamp
 	 * @param string|null $role Primary role slug
 	 * @param array<string> $roles All assigned role slugs
+	 * @param DateTime|null $email_verified_at Email verification timestamp
 	 * @return self
 	 */
 	public static function create(
 		string $name,
 		Email $email,
-		Password|string $password,
+		Password|string|null $password,
 		?int $id = null,
 		bool $is_active = true,
 		?DateTime $created_at = null,
 		?DateTime $updated_at = null,
 		?DateTime $deleted_at = null,
 		?string $role = null,
-		array $roles = []
+		array $roles = [],
+		?DateTime $email_verified_at = null
 	): self
 	{
 		$user = new self();
 		$user->id = $id;
 		$user->name = $name;
 		$user->email = $email;
-		$user->password = $password instanceof Password ? $password : new Password($password);
+		if ($password === null) {
+			$user->password = null;
+		} elseif ($password instanceof Password) {
+			$user->password = $password;
+		} else {
+			$user->password = new Password($password);
+		}
 		$user->is_active = $is_active;
 		$user->created_at = $created_at ?? new DateTime();
 		$user->updated_at = $updated_at ?? ($id === null ? new DateTime() : null);
 		$user->deleted_at = $deleted_at;
+		$user->email_verified_at = $email_verified_at;
 
 		$normalized_roles = array_values(array_unique(array_filter(array_map('strval', $roles))));
 		if (empty($normalized_roles) && $role !== null && $role !== '') {
@@ -257,13 +273,23 @@ final class User
 	}
 
 	/**
-	 * Get the password Value Object.
+	 * Get the password Value Object, if configured.
 	 *
-	 * @return Password
+	 * @return Password|null
 	 */
-	public function get_password(): Password
+	public function get_password(): ?Password
 	{
 		return $this->password;
+	}
+
+	/**
+	 * Check whether the user has a local password configured.
+	 *
+	 * @return bool
+	 */
+	public function has_password(): bool
+	{
+		return $this->password !== null;
 	}
 
 	/**
@@ -365,5 +391,36 @@ final class User
 	public function restore(): void
 	{
 		$this->deleted_at = null;
+	}
+
+	/**
+	 * Get email verification timestamp.
+	 *
+	 * @return DateTime|null
+	 */
+	public function get_email_verified_at(): ?DateTime
+	{
+		return $this->email_verified_at;
+	}
+
+	/**
+	 * Check whether the user's email address has been verified.
+	 *
+	 * @return bool
+	 */
+	public function is_email_verified(): bool
+	{
+		return $this->email_verified_at !== null;
+	}
+
+	/**
+	 * Mark the user's email address as verified.
+	 *
+	 * @param DateTime|null $verified_at Verification timestamp (defaults to now)
+	 * @return void
+	 */
+	public function mark_email_verified(?DateTime $verified_at = null): void
+	{
+		$this->email_verified_at = $verified_at ?? new DateTime();
 	}
 }

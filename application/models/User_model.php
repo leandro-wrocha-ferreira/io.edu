@@ -2,6 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 use app\domain\identity\User;
+use app\domain\identity\constants\RoleSlug;
 use app\domain\identity\repositories\UserRepositoryInterface;
 use app\domain\identity\value_objects\Email;
 use app\models\dtos\UserDatabase;
@@ -313,5 +314,77 @@ class User_model extends MY_Model implements UserRepositoryInterface
 			->result_array();
 
 		return array_map('intval', array_column($rows, 'role_id'));
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function find_active_ids_by_role_slug(string $role_slug): array
+	{
+		$rows = $this->db->distinct()
+			->select('users.id')
+			->from($this->table)
+			->join('user_roles', 'user_roles.user_id = users.id', 'inner')
+			->join('roles', 'roles.id = user_roles.role_id', 'inner')
+			->where('roles.slug', $role_slug)
+			->where('users.is_active', 1)
+			->where('users.deleted_at IS NULL', null, false)
+			->order_by('users.id', 'ASC')
+			->get()
+			->result_array();
+
+		return array_map('intval', array_column($rows, 'id'));
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function find_active_ids_by_role_id(int $role_id): array
+	{
+		$rows = $this->db->distinct()
+			->select('users.id')
+			->from($this->table)
+			->join('user_roles', 'user_roles.user_id = users.id', 'inner')
+			->where('user_roles.role_id', $role_id)
+			->where('users.is_active', 1)
+			->where('users.deleted_at IS NULL', null, false)
+			->order_by('users.id', 'ASC')
+			->get()
+			->result_array();
+
+		return array_map('intval', array_column($rows, 'id'));
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function search_active_students(string $search = '', int $limit = 50): array
+	{
+		$trimmed = trim($search);
+		$safe_limit = max(1, min(200, $limit));
+
+		$this->db->distinct()
+			->select('users.*')
+			->from($this->table)
+			->join('user_roles', 'user_roles.user_id = users.id', 'inner')
+			->join('roles', 'roles.id = user_roles.role_id', 'inner')
+			->where('roles.slug', RoleSlug::STUDENT)
+			->where('users.is_active', 1)
+			->where('users.deleted_at IS NULL', null, false);
+
+		if ($trimmed !== '') {
+			$this->db->group_start()
+				->like('users.name', $trimmed)
+				->or_like('users.email', $trimmed)
+				->group_end();
+		}
+
+		$rows = $this->db
+			->order_by('users.name', 'ASC')
+			->limit($safe_limit)
+			->get()
+			->result_array();
+
+		return UserMapper::to_entities($rows);
 	}
 }

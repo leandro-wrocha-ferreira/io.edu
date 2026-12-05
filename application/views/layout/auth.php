@@ -229,5 +229,12 @@
 	<!-- Scripts -->
 	<script src="<?= base_url('public/assets/js/bootstrap.bundle.min.js') ?>"></script>
 	<script src="<?= base_url('public/assets/js/http.js') ?>"></script>
+
+	<!-- Page-Specific Scripts -->
+	<?php if (!empty($page_js)): ?>
+		<?php foreach ((array) $page_js as $js_file): ?>
+			<script src="<?= base_url('public/assets/js/pages/' . $js_file . '?v=' . (file_exists(FCPATH . 'public/assets/js/pages/' . $js_file) ? filemtime(FCPATH . 'public/assets/js/pages/' . $js_file) : '1')) ?>"></script>
+		<?php endforeach; ?>
+	<?php endif; ?>
 </body>
 </html>
