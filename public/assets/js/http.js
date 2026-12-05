@@ -106,6 +106,10 @@
 				credentials: options.credentials || 'same-origin',
 			};
 
+			if (options.keepalive !== undefined) {
+				fetchOptions.keepalive = Boolean(options.keepalive);
+			}
+
 			if (body !== undefined && method !== 'GET' && method !== 'HEAD') {
 				fetchOptions.body = body;
 			}

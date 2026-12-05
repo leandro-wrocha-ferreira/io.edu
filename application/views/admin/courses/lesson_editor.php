@@ -8,8 +8,9 @@ $is_edit = $lesson !== null && $lesson->get_id() !== null;
 $lesson_blocks = $is_edit ? $lesson->get_blocks() : [];
 $total_blocks = count($lesson_blocks);
 ?>
-<link rel="stylesheet" href="<?= base_url('public/assets/css/plyr.css') ?>">
-<script src="<?= base_url('public/assets/js/plyr.js') ?>"></script>
+<link rel="stylesheet" href="<?= base_url('public/assets/css/video-js.css') ?>">
+<script src="<?= base_url('public/assets/js/video.min.js') ?>"></script>
+<script src="<?= base_url('public/assets/js/videojs-youtube.min.js') ?>"></script>
 
 <div class="container-fluid px-0">
 	<!-- Page Header -->
@@ -263,8 +264,10 @@ $total_blocks = count($lesson_blocks);
 												<small class="text-muted">Insira o ID ou cole o link do YouTube.</small>
 											</div>
 											<div class="youtube-player-preview-wrapper mt-2 <?= !empty($video_url) && $video_provider === 'youtube' ? '' : 'd-none' ?>">
-												<div class="edu-plyr-container is-youtube">
-													<div class="js-plyr-embed" data-plyr-provider="youtube" data-plyr-embed-id="<?= $video_provider === 'youtube' ? html_escape($video_url) : '' ?>"></div>
+												<div class="edu-video-preview-container">
+													<?php if ($video_provider === 'youtube' && !empty($video_url)): ?>
+														<video class="video-js vjs-edu-theme vjs-big-play-centered js-youtube-preview-video" playsinline data-youtube-id="<?= html_escape($video_url) ?>"></video>
+													<?php endif; ?>
 												</div>
 											</div>
 										</div>
@@ -273,8 +276,8 @@ $total_blocks = count($lesson_blocks);
 										<div class="video-section-upload <?= $video_provider === 'upload' ? '' : 'd-none' ?>">
 											<?php if ($video_provider === 'upload' && !empty($video_url)): ?>
 												<div class="existing-video-wrapper mb-3">
-													<div class="edu-plyr-container mb-2">
-														<video class="js-uploaded-plyr-video" playsinline controls src="<?= html_escape($video_url) ?>"></video>
+													<div class="edu-video-preview-container mb-2">
+														<video class="video-js vjs-edu-theme vjs-big-play-centered js-uploaded-preview-video" playsinline controls src="<?= html_escape($video_url) ?>"></video>
 													</div>
 													<div class="d-flex justify-content-between align-items-center p-2 rounded bg-body-tertiary border">
 														<span class="text-truncate small text-muted"><i class="bi bi-file-earmark-play me-1"></i> <?= html_escape(basename($video_url)) ?></span>
@@ -305,7 +308,7 @@ $total_blocks = count($lesson_blocks);
 											</div>
 
 											<div class="uploaded-video-preview-dynamic d-none mt-2">
-												<div class="edu-plyr-container"></div>
+												<div class="edu-video-preview-container"></div>
 											</div>
 										</div>
 

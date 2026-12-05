@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7cba5ba0440f3eec36ecf94f7c91c88a",
+    "content-hash": "c4a6436e7b7ac8006a7b21e8b9709491",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -613,6 +613,64 @@
             "time": "2026-07-06T18:56:19+00:00"
         },
         {
+            "name": "providers-sdk/providers-sdk",
+            "version": "v0.2.1",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:leandro-wrocha-ferreira/providers-sdk.git",
+                "reference": "c23901afece113abfd91b6f001ba6c157bf76b6c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/leandro-wrocha-ferreira/providers-sdk/zipball/c23901afece113abfd91b6f001ba6c157bf76b6c",
+                "reference": "c23901afece113abfd91b6f001ba6c157bf76b6c",
+                "shasum": ""
+            },
+            "require": {
+                "ext-curl": "*",
+                "ext-json": "*",
+                "php": "^8.2",
+                "psr/log": "^3.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "ProvidersSdk\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "ProvidersSdk\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Generic PHP 8.2 payment gateway abstraction SDK with unified Order, Charge, and Subscription contracts.",
+            "keywords": [
+                "asaas",
+                "boleto",
+                "credit-card",
+                "gateway",
+                "payments",
+                "pix",
+                "sdk"
+            ],
+            "support": {
+                "source": "https://github.com/leandro-wrocha-ferreira/providers-sdk/tree/v0.2.1",
+                "issues": "https://github.com/leandro-wrocha-ferreira/providers-sdk/issues"
+            },
+            "time": "2026-11-29T17:37:32+00:00"
+        },
+        {
             "name": "psr/http-client",
             "version": "1.0.3",
             "source": {
@@ -771,6 +829,57 @@
                 "source": "https://github.com/php-fig/http-message/tree/2.0"
             },
             "time": "2023-04-04T09:54:51+00:00"
+        },
+        {
+            "name": "psr/log",
+            "version": "3.0.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/log.git",
+                "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-fig/log/zipball/f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+                "reference": "f16e1d5863e37f8d8c2a01719f5b34baa2b714d3",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.0.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Psr\\Log\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "PHP-FIG",
+                    "homepage": "https://www.php-fig.org/"
+                }
+            ],
+            "description": "Common interface for logging libraries",
+            "homepage": "https://github.com/php-fig/log",
+            "keywords": [
+                "log",
+                "psr",
+                "psr-3"
+            ],
+            "support": {
+                "source": "https://github.com/php-fig/log/tree/3.0.2"
+            },
+            "time": "2024-09-11T13:17:53+00:00",
+            "published-time": "2024-09-11T13:21:14+00:00"
         },
         {
             "name": "quilljs/quill",
@@ -1232,6 +1341,24 @@
                 "source": "https://github.com/twbs/bootstrap/tree/v5.3.8"
             },
             "time": "2025-08-26T02:01:02+00:00"
+        },
+        {
+            "name": "videojs/video.js",
+            "version": "8.21.1",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/video.js/-/video.js-8.21.1.tgz"
+            },
+            "type": "library"
+        },
+        {
+            "name": "videojs/videojs-youtube",
+            "version": "3.0.1",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/videojs-youtube/-/videojs-youtube-3.0.1.tgz"
+            },
+            "type": "library"
         }
     ],
     "packages-dev": [

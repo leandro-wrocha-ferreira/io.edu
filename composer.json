@@ -21,6 +21,32 @@
 					"type": "tar"
 				}
 			}
+		},
+		{
+			"type": "package",
+			"package": {
+				"name": "videojs/video.js",
+				"version": "8.21.1",
+				"dist": {
+					"url": "https://registry.npmjs.org/video.js/-/video.js-8.21.1.tgz",
+					"type": "tar"
+				}
+			}
+		},
+		{
+			"type": "package",
+			"package": {
+				"name": "videojs/videojs-youtube",
+				"version": "3.0.1",
+				"dist": {
+					"url": "https://registry.npmjs.org/videojs-youtube/-/videojs-youtube-3.0.1.tgz",
+					"type": "tar"
+				}
+			}
+		},
+		{
+			"type": "vcs",
+			"url": "https://github.com/leandro-wrocha-ferreira/providers-sdk.git"
 		}
 	],
 	"require": {
@@ -28,7 +54,10 @@
 		"twbs/bootstrap": "5.3.8",
 		"ezyang/htmlpurifier": "^4.19",
 		"quilljs/quill": "2.0.3",
-		"aws/aws-sdk-php": "^3.400"
+		"videojs/video.js": "8.21.1",
+		"videojs/videojs-youtube": "3.0.1",
+		"aws/aws-sdk-php": "^3.400",
+		"providers-sdk/providers-sdk": "^0.2"
 	},
 	"suggest": {
 		"paragonie/random_compat": "Provides better randomness in PHP 5.x"
@@ -67,14 +96,20 @@
 			"cp vendor/twbs/bootstrap/dist/css/bootstrap.min.css public/assets/css/",
 			"cp vendor/twbs/bootstrap/dist/js/bootstrap.bundle.min.js public/assets/js/",
 			"cp vendor/quilljs/quill/dist/quill.snow.css public/assets/css/",
-			"cp vendor/quilljs/quill/dist/quill.js public/assets/js/"
+			"cp vendor/quilljs/quill/dist/quill.js public/assets/js/",
+			"cp vendor/videojs/video.js/dist/video-js.css public/assets/css/video-js.css",
+			"cp vendor/videojs/video.js/dist/video.min.js public/assets/js/video.min.js",
+			"cp vendor/videojs/videojs-youtube/dist/Youtube.min.js public/assets/js/videojs-youtube.min.js"
 		],
 		"post-update-cmd": [
 			"sed -i s/name{0}/name[0]/ vendor/mikey179/vfsstream/src/main/php/org/bovigo/vfs/vfsStream.php",
 			"cp vendor/twbs/bootstrap/dist/css/bootstrap.min.css public/assets/css/",
 			"cp vendor/twbs/bootstrap/dist/js/bootstrap.bundle.min.js public/assets/js/",
 			"cp vendor/quilljs/quill/dist/quill.snow.css public/assets/css/",
-			"cp vendor/quilljs/quill/dist/quill.js public/assets/js/"
+			"cp vendor/quilljs/quill/dist/quill.js public/assets/js/",
+			"cp vendor/videojs/video.js/dist/video-js.css public/assets/css/video-js.css",
+			"cp vendor/videojs/video.js/dist/video.min.js public/assets/js/video.min.js",
+			"cp vendor/videojs/videojs-youtube/dist/Youtube.min.js public/assets/js/videojs-youtube.min.js"
 		]
 	},
 	"require-dev": {
